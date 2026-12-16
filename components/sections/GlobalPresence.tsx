@@ -11,6 +11,7 @@ import {
 } from "@/components/ui";
 import { companyCountByCountry, countries } from "@/lib/content";
 import { PresenceMap } from "./PresenceMap";
+import { motion } from "@/lib/motion/attrs";
 
 export async function GlobalPresence() {
   const t = await getTranslations("Home.presence");
@@ -21,12 +22,14 @@ export async function GlobalPresence() {
       <Container>
         <Grid className="items-start gap-y-14">
           <div className="col-span-4 md:col-span-8 lg:col-span-5">
-            <Eyebrow className="mb-5">{t("eyebrow")}</Eyebrow>
+            <Eyebrow {...motion.reveal} className="mb-5">
+              {t("eyebrow")}
+            </Eyebrow>
             <Heading size="display-md">{t("heading")}</Heading>
-            <Text muted className="mt-6">
+            <Text {...motion.reveal} muted className="mt-6">
               {t("intro")}
             </Text>
-            <ul className="mt-10 border-b border-line">
+            <ul {...motion.stagger} className="mt-10 border-b border-line">
               {countries.map((c) => (
                 <li
                   key={c.slug}
@@ -49,11 +52,19 @@ export async function GlobalPresence() {
                 </li>
               ))}
             </ul>
-            <Button href="/global-presence" variant="text" className="mt-8">
+            <Button
+              {...motion.reveal}
+              href="/global-presence"
+              variant="text"
+              className="mt-8"
+            >
               {t("link")}
             </Button>
           </div>
-          <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6 lg:ps-8">
+          <div
+            {...motion.reveal}
+            className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6 lg:ps-8"
+          >
             <PresenceMap label={t("mapLabel")} />
           </div>
         </Grid>

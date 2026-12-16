@@ -32,7 +32,7 @@ The website is the group's **credibility layer**. It is not a sales site. It mus
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | Footprint                      | **5 countries**: UAE (HQ), Libya, Egypt, UK (Scotland), France (Château De Bouillon)                                      |
 | Main UI reference              | **varsity.vc**: layout, grid, list rows, cards, spacing, motion                                                           |
-| Palette                        | **Keep the current ghrghar.com colours** (off-white, cream, beige, black, deep forest green)                              |
+| Palette                        | **Brand navy** (`#1C3C75`, from the logo) with the off-white, cream, beige and black of ghrghar.com. No green             |
 | Logo                           | **Monochrome on screen**: black on light, off-white on dark. Navy is kept for print and official documents only           |
 | Stripes / pattern              | **None.** (The "striped black and white" note belonged to a different project)                                            |
 | Icons                          | Not part of the brand; use them sparingly (see 4.6)                                                                       |
@@ -51,25 +51,24 @@ The website is the group's **credibility layer**. It is not a sales site. It mus
 
 ### 3.1 Colour (from ghrghar.com)
 
-| Token               | Hex                      | Source on current site                                       | Use                                                                   |
-| ------------------- | ------------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------- |
-| `ink`               | `#000000`                | Text, dark sections                                          | Primary text, dark section backgrounds, primary buttons               |
-| `ink-soft`          | `#0A0A0A`                | Near-black surfaces                                          | Card overlays, footer                                                 |
-| `forest`            | `#16231B`                | Main brand dark (283 uses)                                   | Brand colour: topbar CTA, active filters, dark feature blocks, hovers |
-| `paper`             | `#FFFEFA`                | Main light surface (305 uses)                                | Default page background                                               |
-| `cream`             | `#F9F5EB`                | Body background on inner pages                               | Alternate section background (like Varsity's `#F6F6F6` bands)         |
-| `sand`              | `#ECE7D9`                | Beige accent                                                 | Value blocks, tags, subtle fills                                      |
-| `stone`             | `#D9DBD7`                | Neutral grey-green                                           | Hairline borders, dividers, disabled states                           |
-| `line`              | `rgba(22,35,27,0.2)`     | Derived from forest (Varsity uses the same 20% border trick) | List row dividers, grid lines, card borders                           |
-| `overlay`           | `rgba(2,2,3,0.37)`       | Image scrims on current site                                 | Darkening photos under text                                           |
-| `glass`             | `rgba(255,255,255,0.16)` | Current site                                                 | Grid lines and chips on top of photos                                 |
-| `navy` (print only) | `#012169`                | Logo                                                         | **Not used on screen**                                                |
+| Token      | Hex                      | Source on current site                                     | Use                                                                   |
+| ---------- | ------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------- |
+| `ink`      | `#000000`                | Text, dark sections                                        | Primary text, dark section backgrounds, primary buttons               |
+| `ink-soft` | `#0A0A0A`                | Near-black surfaces                                        | Card overlays, footer                                                 |
+| `navy`     | `#1C3C75`                | Brand colour, from the logo                                | Brand colour: topbar CTA, active filters, dark feature blocks, hovers |
+| `paper`    | `#FFFEFA`                | Main light surface (305 uses)                              | Default page background                                               |
+| `cream`    | `#F9F5EB`                | Body background on inner pages                             | Alternate section background (like Varsity's `#F6F6F6` bands)         |
+| `sand`     | `#ECE7D9`                | Beige accent                                               | Value blocks, tags, subtle fills                                      |
+| `stone`    | `#D9DBD7`                | Neutral grey-green                                         | Hairline borders, dividers, disabled states                           |
+| `line`     | `rgba(28,60,117,0.2)`    | Derived from navy (Varsity uses the same 20% border trick) | List row dividers, grid lines, card borders                           |
+| `overlay`  | `rgba(2,2,3,0.37)`       | Image scrims on current site                               | Darkening photos under text                                           |
+| `glass`    | `rgba(255,255,255,0.16)` | Current site                                               | Grid lines and chips on top of photos                                 |
 
 Rules:
 
-- The site is mostly `paper` and `cream`, with `ink`/`forest` sections for rhythm (Varsity alternates white and light grey bands; we alternate `paper` and `cream`, with one or two dark `forest` moments per page).
+- The site is mostly `paper` and `cream`, with `ink`/`navy` sections for rhythm (Varsity alternates white and light grey bands; we alternate `paper` and `cream`, with one or two dark `navy` moments per page).
 - No other accent colours. Colour comes from photography.
-- Contrast: body text is `ink` on `paper`/`cream`; on `forest`/`ink`, text is `paper`. Check AA for any text on photos (always over `overlay`).
+- Contrast: body text is `ink` on `paper`/`cream`; on `navy`/`ink`, text is `paper`. Check AA for any text on photos (always over `overlay`).
 
 ### 3.2 Typography (current site fonts)
 
@@ -108,15 +107,15 @@ Type scale (fluid, `clamp()`):
 
 | Component                        | Description                                                                                                                                                                      | Varsity origin                                                    |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Topbar**                       | Left: date + live clocks for group cities. Centre: monochrome logo. Right: `Contact` button (forest fill, paper text) + menu toggle                                              | Varsity topbar (date/time, centred wordmark, lime Contact button) |
+| **Topbar**                       | Left: date + live clocks for group cities. Centre: monochrome logo. Right: `Contact` button (navy fill, paper text) + menu toggle                                                | Varsity topbar (date/time, centred wordmark, lime Contact button) |
 | **Hero (grid + drifting words)** | Full-bleed photo, a 3×2 grid of thin `glass` lines over it, keywords drifting across, giant uppercase headline bottom-left                                                       | Varsity hero                                                      |
 | **List row**                     | Full-width row with top hairline: title (H3) + small label underneath (industry), description in the right column, country tag, `↗` arrow. Hover: row fills `cream`, arrow moves | Varsity portfolio list                                            |
-| **Filter bar**                   | `INDUSTRY ⌄` and `COUNTRY ⌄` dropdowns above the list, plus a result count; active filter in `forest`                                                                            | Varsity "SECTOR ⌄" filter                                         |
-| **Value block**                  | Full-width stacked block, large display word (e.g. INTEGRITY) bottom-left, one short line right; alternates `forest`, `sand`, `ink`, `cream`                                     | Varsity pillar blocks                                             |
+| **Filter bar**                   | `INDUSTRY ⌄` and `COUNTRY ⌄` dropdowns above the list, plus a result count; active filter in `navy`                                                                              | Varsity "SECTOR ⌄" filter                                         |
+| **Value block**                  | Full-width stacked block, large display word (e.g. INTEGRITY) bottom-left, one short line right; alternates `navy`, `sand`, `ink`, `cream`                                       | Varsity pillar blocks                                             |
 | **Image card**                   | Photo with `overlay` scrim, label + title at the bottom; used for industries, news, careers CTA                                                                                  | Varsity "Stay close" card and news card                           |
 | **Portrait card**                | Tall B&W portrait (colour on hover), name in H3, title in label style                                                                                                            | New (replaces checkerboard)                                       |
 | **Stat**                         | Big number (display-lg) + label + one line; counts up on scroll                                                                                                                  | Current site stats, fixed                                         |
-| **Buttons**                      | Primary: `forest` fill, paper text, uppercase label, 2px radius. Secondary: 1px `ink` outline. Text link: uppercase label + `↗`                                                  | Varsity buttons                                                   |
+| **Buttons**                      | Primary: `navy` fill, paper text, uppercase label, 2px radius. Secondary: 1px `ink` outline. Text link: uppercase label + `↗`                                                    | Varsity buttons                                                   |
 | **Newsletter card**              | Image card with centred uppercase headline, inline email field + `SUBSCRIBE`                                                                                                     | Varsity "Stay close to what's next"                               |
 | **Footer**                       | Minimal: nav links left (uppercase labels), socials right (LinkedIn, Instagram, Facebook), address, legal row                                                                    | Varsity footer                                                    |
 
@@ -175,19 +174,19 @@ Redirects: `/blogs` → `/news`, `/blogs/*` → `/news/*`. Keep the existing ind
 
 ### 5.1 Home
 
-| #   | Section                      | Content                                                                                                                                                                                                                                                                                                                     | Pattern                            |
-| --- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| 1   | **Topbar**                   | Date · DUBAI 14:34 · TRIPOLI 12:34 · CAIRO 12:34 · EDINBURGH 10:34 · PARIS 11:34 · Logo · Contact                                                                                                                                                                                                                           | Topbar with live clocks            |
-| 2   | **Hero**                     | Eyebrow "WE ARE GHRGHAR GROUP". Headline "BUILDING THE FUTURE ON A FOUNDATION OF EXCELLENCE". Drifting words: industries (AGRICULTURE, REAL ESTATE, LOGISTICS…), cities (DUBAI, TRIPOLI, CAIRO, BENGHAZI, EDINBURGH, PARIS…), values (INTEGRITY, EXCELLENCE, TRUST), "SINCE 1992". CTAs: About Ghrghar / Explore Industries | Hero grid + drifting words         |
-| 3   | **Who we are**               | Short paragraph + 4 stats: **5** countries · **18** companies · **9** industries · **30+** years (since 1992)                                                                                                                                                                                                               | Split text + stat row              |
-| 4   | **Industries & companies**   | "OUR DIVERSIFIED INDUSTRIES": the 9 industries as list rows (name, number of companies, countries, `↗`); link "View all companies"                                                                                                                                                                                          | List rows                          |
-| 5   | **Values**                   | MISSION · VISION · INTEGRITY · EXCELLENCE · INNOVATION · ACCOUNTABILITY                                                                                                                                                                                                                                                     | Stacked value blocks               |
-| 6   | **Chairman**                 | Portrait + quote "We are deeply grateful for what we've achieved…" + link to Leadership                                                                                                                                                                                                                                     | Feature split, `forest` background |
-| 7   | **Global presence**          | Map (outline) + country list with HQ city and number of companies                                                                                                                                                                                                                                                           | Split: map + list rows             |
-| 8   | **Partners & investors CTA** | "PARTNER WITH GHRGHAR" + one line + button                                                                                                                                                                                                                                                                                  | Full-width image card              |
-| 9   | **Newsroom**                 | Latest 3 items (Forbes ×2, Alkorayef partnership)                                                                                                                                                                                                                                                                           | Image cards, 3-up                  |
-| 10  | **Careers + newsletter**     | "EXPLORE GLOBAL OPPORTUNITIES" with careers link and inline newsletter signup                                                                                                                                                                                                                                               | Newsletter card                    |
-| 11  | **Footer**                   | Nav, socials, Dubai HQ address, legal                                                                                                                                                                                                                                                                                       | Footer                             |
+| #   | Section                      | Content                                                                                                                                                                                                                                                                                                                     | Pattern                          |
+| --- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| 1   | **Topbar**                   | Date · DUBAI 14:34 · TRIPOLI 12:34 · CAIRO 12:34 · EDINBURGH 10:34 · PARIS 11:34 · Logo · Contact                                                                                                                                                                                                                           | Topbar with live clocks          |
+| 2   | **Hero**                     | Eyebrow "WE ARE GHRGHAR GROUP". Headline "BUILDING THE FUTURE ON A FOUNDATION OF EXCELLENCE". Drifting words: industries (AGRICULTURE, REAL ESTATE, LOGISTICS…), cities (DUBAI, TRIPOLI, CAIRO, BENGHAZI, EDINBURGH, PARIS…), values (INTEGRITY, EXCELLENCE, TRUST), "SINCE 1992". CTAs: About Ghrghar / Explore Industries | Hero grid + drifting words       |
+| 3   | **Who we are**               | Short paragraph + 4 stats: **5** countries · **18** companies · **9** industries · **30+** years (since 1992)                                                                                                                                                                                                               | Split text + stat row            |
+| 4   | **Industries & companies**   | "OUR DIVERSIFIED INDUSTRIES": the 9 industries as list rows (name, number of companies, countries, `↗`); link "View all companies"                                                                                                                                                                                          | List rows                        |
+| 5   | **Values**                   | MISSION · VISION · INTEGRITY · EXCELLENCE · INNOVATION · ACCOUNTABILITY                                                                                                                                                                                                                                                     | Stacked value blocks             |
+| 6   | **Chairman**                 | Portrait + quote "We are deeply grateful for what we've achieved…" + link to Leadership                                                                                                                                                                                                                                     | Feature split, `navy` background |
+| 7   | **Global presence**          | Map (outline) + country list with HQ city and number of companies                                                                                                                                                                                                                                                           | Split: map + list rows           |
+| 8   | **Partners & investors CTA** | "PARTNER WITH GHRGHAR" + one line + button                                                                                                                                                                                                                                                                                  | Full-width image card            |
+| 9   | **Newsroom**                 | Latest 3 items (Forbes ×2, Alkorayef partnership)                                                                                                                                                                                                                                                                           | Image cards, 3-up                |
+| 10  | **Careers + newsletter**     | "EXPLORE GLOBAL OPPORTUNITIES" with careers link and inline newsletter signup                                                                                                                                                                                                                                               | Newsletter card                  |
+| 11  | **Footer**                   | Nav, socials, Dubai HQ address, legal                                                                                                                                                                                                                                                                                       | Footer                           |
 
 ### 5.2 About
 
@@ -366,19 +365,19 @@ Full sequencing is in [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md).
 
 ## Appendix A: Varsity → Ghrghar mapping
 
-| Varsity element                                                    | Used?        | Ghrghar version                                                |
-| ------------------------------------------------------------------ | ------------ | -------------------------------------------------------------- |
-| Topbar with date, time, centred wordmark, Contact button           | ✅           | Live clocks for group cities, mono logo, forest Contact button |
-| Hero photo + thin grid + drifting words + giant uppercase headline | ✅           | Group photography, keywords = industries, cities, values       |
-| "We back early / and stay useful" logo strip                       | ❌           | —                                                              |
-| Pillar colour blocks                                               | ✅ (adapted) | Value blocks in forest / sand / ink / cream                    |
-| Portfolio list with SECTOR filter and ↗ rows                       | ✅           | Companies list with Industry + Country filters                 |
-| Checkerboard team grid                                             | ❌           | Chairman feature + portrait cards                              |
-| "Stay close to what's next" newsletter image card                  | ✅           | Careers + newsletter card                                      |
-| Minimal two-column footer                                          | ✅           | Same, plus HQ address                                          |
-| 2px radius, hairline borders, uppercase labels                     | ✅           | Same                                                           |
-| Serif display font                                                 | ❌           | Inter Display uppercase                                        |
-| Lime / pink / orange accents                                       | ❌           | Site palette only                                              |
+| Varsity element                                                    | Used?        | Ghrghar version                                              |
+| ------------------------------------------------------------------ | ------------ | ------------------------------------------------------------ |
+| Topbar with date, time, centred wordmark, Contact button           | ✅           | Live clocks for group cities, mono logo, navy Contact button |
+| Hero photo + thin grid + drifting words + giant uppercase headline | ✅           | Group photography, keywords = industries, cities, values     |
+| "We back early / and stay useful" logo strip                       | ❌           | —                                                            |
+| Pillar colour blocks                                               | ✅ (adapted) | Value blocks in navy / sand / ink / cream                    |
+| Portfolio list with SECTOR filter and ↗ rows                       | ✅           | Companies list with Industry + Country filters               |
+| Checkerboard team grid                                             | ❌           | Chairman feature + portrait cards                            |
+| "Stay close to what's next" newsletter image card                  | ✅           | Careers + newsletter card                                    |
+| Minimal two-column footer                                          | ✅           | Same, plus HQ address                                        |
+| 2px radius, hairline borders, uppercase labels                     | ✅           | Same                                                         |
+| Serif display font                                                 | ❌           | Inter Display uppercase                                      |
+| Lime / pink / orange accents                                       | ❌           | Site palette only                                            |
 
 ## Appendix B: Downloaded assets (`assets/source/`, 94 files)
 

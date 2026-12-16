@@ -127,7 +127,7 @@ function ExplorerView({
               aria-pressed={filters.view === view}
               onClick={() => set({ view })}
               className={cn(
-                "rounded-xs px-4 py-2.5 font-label text-label uppercase transition-colors",
+                "rounded-xs px-4 py-2.5 font-label text-label uppercase transition-[color,background-color,transform] duration-200 active:scale-95",
                 filters.view === view ? "bg-ink text-paper" : "hover:bg-cream",
               )}
             >
@@ -178,7 +178,7 @@ function ExplorerView({
             <button
               type="button"
               onClick={clear}
-              className="font-label text-label uppercase underline underline-offset-4 hover:no-underline"
+              className="link-underline font-label text-label uppercase"
             >
               {t("filters.clear")}
             </button>
@@ -225,7 +225,7 @@ function ExplorerView({
                 </h2>
                 <Link
                   href={`/industries/${industry.slug}`}
-                  className="font-label text-label uppercase underline underline-offset-4 hover:no-underline"
+                  className="link-underline font-label text-label uppercase"
                 >
                   {t("viewIndustry")}
                   <span className="sr-only">: {industry.name}</span>
@@ -268,10 +268,10 @@ function ChipGroup({
       aria-pressed={pressed}
       onClick={() => onSelect(next)}
       className={cn(
-        "rounded-xs border px-3 py-2 font-label text-label uppercase transition-colors",
+        "rounded-xs border px-3 py-2 font-label text-label uppercase transition-[color,background-color,border-color,transform] duration-200 active:scale-95",
         pressed
-          ? "border-forest bg-forest text-paper"
-          : "border-line hover:border-forest",
+          ? "border-navy bg-navy text-paper"
+          : "border-line hover:border-navy",
       )}
     >
       {label}

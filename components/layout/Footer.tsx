@@ -5,14 +5,16 @@ import { footerNav, headquarters, routes, socials } from "@/lib/site";
 import { CurrentYear } from "./CurrentYear";
 
 const heading = "mb-5 font-label text-label uppercase opacity-60";
-const link = "transition-opacity hover:opacity-60";
+const link = "link-underline";
+const iconLink =
+  "inline-flex transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-70";
 
 export async function Footer() {
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
 
   return (
-    <footer className="bg-forest text-paper">
+    <footer className="bg-navy text-paper">
       <Container className="section-y-sm">
         <div className="grid gap-12 md:grid-cols-8 lg:grid-cols-12">
           <div className="flex flex-col items-start gap-6 md:col-span-8 lg:col-span-4">
@@ -79,7 +81,7 @@ export async function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={link}
+                      className={iconLink}
                     >
                       <Icon name={s.icon} label={s.name} className="size-5" />
                     </a>

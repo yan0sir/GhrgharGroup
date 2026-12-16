@@ -10,12 +10,12 @@
   --color-*: initial;
   --color-ink: #000000;
   --color-ink-soft: #0a0a0a;
-  --color-forest: #16231b;
+  --color-navy: #1c3c75;
   --color-paper: #fffefa;
   --color-cream: #f9f5eb;
   --color-sand: #ece7d9;
   --color-stone: #d9dbd7;
-  --color-line: rgb(22 35 27 / 0.2);
+  --color-line: rgb(28 60 117 / 0.2);
   --color-overlay: rgb(2 2 3 / 0.37);
   --color-glass: rgb(255 255 255 / 0.16);
   --color-transparent: transparent;
@@ -106,7 +106,7 @@
   }
 
   ::selection {
-    background-color: var(--color-forest);
+    background-color: var(--color-navy);
     color: var(--color-paper);
   }
 
@@ -124,5 +124,49 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Animated underline for text links: draws in from the start edge. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+  [dir="rtl"] & {
+    background-position: 100% 100%;
+  }
+}
+
+/*
+ * Motion starting states (lib/motion). The `motion` class is set by an inline
+ * script only when JS runs and reduced motion is off; MotionRoot animates
+ * everything in. Without it, all content shows as is.
+ */
+@layer base {
+  html.motion [data-m-scope] [data-m-lines] {
+    visibility: hidden;
+  }
+  /* Visibility only, so each element keeps its own designed opacity for
+     MotionScope to fade back to. */
+  html.motion [data-m-scope] [data-m-reveal],
+  html.motion [data-m-scope] [data-m-stagger] > *,
+  html.motion [data-m-scope] [data-m-drift] {
+    visibility: hidden;
+  }
+  html.motion [data-m-scope] [data-m-image] img {
+    opacity: 0;
+  }
+  /* SplitText line masks: room for accents above capitals. */
+  .m-line-mask {
+    padding-block-start: 0.08em;
+    margin-block-start: -0.08em;
   }
 }

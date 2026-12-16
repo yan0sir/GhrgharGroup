@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { countAttrs } from "@/lib/motion/attrs";
 
 type StatProps = {
   value: string;
@@ -7,7 +8,7 @@ type StatProps = {
   className?: string;
 };
 
-/** Big number + label (count-up animation is added in phase 10). */
+/** Big number + label; small integers count up when scrolled into view. */
 export function Stat({ value, label, caption, className }: StatProps) {
   return (
     <div
@@ -16,7 +17,12 @@ export function Stat({ value, label, caption, className }: StatProps) {
         className,
       )}
     >
-      <p className="font-display text-display-lg tabular-nums">{value}</p>
+      <p
+        className="font-display text-display-lg tabular-nums"
+        {...countAttrs(value)}
+      >
+        {value}
+      </p>
       <p className="font-label text-label uppercase">{label}</p>
       {caption && (
         <p className="max-w-[32ch] text-small opacity-70">{caption}</p>

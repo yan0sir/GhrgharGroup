@@ -42,7 +42,9 @@ export function ListRow({
             </span>
           )}
           <div>
-            <h3 className="font-display text-h3 uppercase">{title}</h3>
+            <h3 className="font-display text-h3 uppercase transition-transform duration-300 ease-out-expo group-hover/row:translate-x-1.5 rtl:group-hover/row:-translate-x-1.5">
+              {title}
+            </h3>
             {label && (
               <p className="mt-1.5 font-label text-label uppercase opacity-60">
                 {label}

@@ -39,10 +39,10 @@ const colours = [
     dark: true,
   },
   {
-    name: "forest",
+    name: "navy",
     hex: "#16231B",
     use: "Brand: buttons, active states, feature blocks",
-    swatch: "bg-forest",
+    swatch: "bg-navy",
     dark: true,
   },
   {
@@ -71,7 +71,7 @@ const colours = [
   },
   {
     name: "line",
-    hex: "forest 20%",
+    hex: "navy 20%",
     use: "Hairlines, list dividers",
     swatch: "bg-line",
   },
@@ -139,7 +139,7 @@ const typeScale = [
 
 const spacing = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160];
 
-const tones: Tone[] = ["paper", "cream", "sand", "forest", "ink"];
+const tones: Tone[] = ["paper", "cream", "sand", "navy", "ink"];
 
 const icons: IconName[] = [
   "arrow-up-right",
@@ -217,7 +217,7 @@ export default function StyleguidePage() {
             <div className="flex items-center justify-center rounded-xs bg-paper p-12 ring-1 ring-line">
               <Logo className="h-10" />
             </div>
-            <div className="flex items-center justify-center rounded-xs bg-forest p-12">
+            <div className="flex items-center justify-center rounded-xs bg-navy p-12">
               <Logo tone="paper" className="h-10" />
             </div>
             <div className="flex items-center justify-center gap-8 rounded-xs bg-cream p-12">
@@ -285,7 +285,7 @@ export default function StyleguidePage() {
                   {px}
                 </span>
                 <span
-                  className="h-3 rounded-xs bg-forest"
+                  className="h-3 rounded-xs bg-navy"
                   style={{ width: px }}
                 />
               </div>
@@ -311,7 +311,7 @@ export default function StyleguidePage() {
             </Button>
             <Button disabled>Disabled</Button>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xs bg-forest p-8 text-paper">
+          <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xs bg-navy p-8 text-paper">
             <Button href="/contact" variant="inverse">
               Inverse
             </Button>

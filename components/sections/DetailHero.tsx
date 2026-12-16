@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Container, Grid, Heading, Img, Text } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { ImageRef } from "@/lib/content";
+import { motion } from "@/lib/motion/attrs";
 
 /**
  * Hero for detail pages (industry, company): back-link eyebrow, title, tags and
@@ -23,11 +24,15 @@ export function DetailHero({
   image: ImageRef;
 }) {
   return (
-    <section className="bg-paper pt-10 pb-16 md:pt-14 lg:pb-24">
+    <section
+      {...motion.hero}
+      className="bg-paper pt-10 pb-16 md:pt-14 lg:pb-24"
+    >
       <Container>
         <Grid className="items-end gap-y-10">
           <div className="col-span-4 flex flex-col gap-6 md:col-span-8 lg:col-span-5">
             <Link
+              {...motion.reveal}
               href={backHref}
               className="inline-flex items-center gap-2 self-start font-label text-label uppercase opacity-70 transition-opacity hover:opacity-100"
             >
@@ -39,8 +44,16 @@ export function DetailHero({
             <Heading as="h1" size="display-lg" className="text-balance">
               {title}
             </Heading>
-            {tags && <div className="flex flex-wrap gap-1.5">{tags}</div>}
-            {intro && <Text size="lg">{intro}</Text>}
+            {tags && (
+              <div {...motion.reveal} className="flex flex-wrap gap-1.5">
+                {tags}
+              </div>
+            )}
+            {intro && (
+              <Text {...motion.reveal} size="lg">
+                {intro}
+              </Text>
+            )}
           </div>
           <Img
             src={image.src}

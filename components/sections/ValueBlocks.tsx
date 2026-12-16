@@ -10,9 +10,10 @@ import {
 } from "@/components/ui";
 import { values } from "@/lib/content";
 import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attrs";
 
 // Varsity's stacked pillar blocks, in the brand palette.
-const tones: Tone[] = ["ink", "sand", "forest", "cream", "sand", "ink"];
+const tones: Tone[] = ["ink", "sand", "navy", "cream", "sand", "ink"];
 
 export async function ValueBlocks() {
   const t = await getTranslations("Home.values");
@@ -29,7 +30,10 @@ export async function ValueBlocks() {
           )}
         >
           <Container className="flex flex-col justify-between gap-12 py-8 md:py-10">
-            <Eyebrow className="flex justify-between opacity-70">
+            <Eyebrow
+              {...motion.reveal}
+              className="flex justify-between opacity-70"
+            >
               <span>{t("eyebrow")}</span>
               <span className="tabular-nums">
                 {String(i + 1).padStart(2, "0")} / {total}
@@ -44,6 +48,7 @@ export async function ValueBlocks() {
                 {value.title}
               </Heading>
               <Text
+                {...motion.reveal}
                 size="lg"
                 className="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-9"
               >

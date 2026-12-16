@@ -79,11 +79,11 @@ Nothing below is blocked by these: use placeholders marked `TODO(client)` and tr
 **Tasks**
 
 1. Tailwind theme from the brief (§3.1–3.3):
-   - Colours: `ink`, `ink-soft`, `forest`, `paper`, `cream`, `sand`, `stone`, `line`, `overlay`, `glass`.
+   - Colours: `ink`, `ink-soft`, `navy`, `paper`, `cream`, `sand`, `stone`, `line`, `overlay`, `glass`.
    - Fluid type scale with `clamp()`: `display-xl/lg/md`, `h3`, `body-lg`, `body`, `label`.
    - Spacing scale, `rounded-[2px]` as default radius, container widths, 12-col grid.
 2. Fonts via `next/font`: Inter (variable, with the optical-size axis for display), Google Sans or Inter fallback for labels. `font-display: swap`, subset Latin (+ Arabic slot later).
-3. Primitives: `Container`, `Grid`, `Section` (background variants paper/cream/forest/ink), `Eyebrow`, `Heading` (display sizes, always uppercase), `Text`, `Button` (primary/secondary/text-link with `↗`), `Tag`, `Divider`, `ArrowLink`, `Img` (next/image + overlay option), `Icon` (only functional icons).
+3. Primitives: `Container`, `Grid`, `Section` (background variants paper/cream/navy/ink), `Eyebrow`, `Heading` (display sizes, always uppercase), `Text`, `Button` (primary/secondary/text-link with `↗`), `Tag`, `Divider`, `ArrowLink`, `Img` (next/image + overlay option), `Icon` (only functional icons).
 4. `/styleguide` route (non-indexed) showing every token and primitive.
 
 **Done when:** the styleguide matches the brief and is reviewed and signed off.

@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType } from "react";
 import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attrs";
 
 type Polymorphic<T extends ElementType, P = object> = P & {
   as?: T;
@@ -19,9 +20,17 @@ const headingSizes = {
 export function Heading<T extends ElementType = "h2">({
   as,
   size = "display-lg",
+  animate = size !== "h3",
   className,
   ...props
-}: Polymorphic<T, { size?: keyof typeof headingSizes }>) {
+}: Polymorphic<
+  T,
+  {
+    size?: keyof typeof headingSizes;
+    /** Masked line reveal on scroll (display sizes by default). */
+    animate?: boolean;
+  }
+>) {
   const Tag = as ?? "h2";
   return (
     <Tag
@@ -30,6 +39,7 @@ export function Heading<T extends ElementType = "h2">({
         headingSizes[size],
         className,
       )}
+      {...(animate ? motion.lines : {})}
       {...props}
     />
   );

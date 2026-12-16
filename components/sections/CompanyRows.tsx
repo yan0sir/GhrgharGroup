@@ -1,10 +1,11 @@
 import { ListRow, Tag } from "@/components/ui";
 import { countryBySlug, type Company } from "@/lib/content";
+import { motion } from "@/lib/motion/attrs";
 
 /** Company list rows (industry page, "more from" on company pages). */
 export function CompanyRows({ companies }: { companies: Company[] }) {
   return (
-    <ul className="border-b border-line">
+    <ul {...motion.stagger} className="border-b border-line">
       {companies.map((c) => (
         <ListRow
           key={c.slug}

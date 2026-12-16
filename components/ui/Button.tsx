@@ -6,18 +6,18 @@ import { Icon, type IconName } from "./Icon";
 type Variant = "primary" | "secondary" | "inverse" | "text";
 
 const base =
-  "group/button inline-flex items-center gap-2 font-label text-label uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-40";
+  "group/button inline-flex items-center gap-2 font-label text-label uppercase transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  // Forest fill (Varsity's lime "Contact" button, in our palette)
-  primary: "rounded-xs bg-forest px-5 py-3.5 text-paper hover:bg-ink",
+  // Navy fill (Varsity's lime "Contact" button, in our palette)
+  primary: "rounded-xs bg-navy px-5 py-3.5 text-paper hover:bg-ink",
   // 1px outline in the current text colour; works on light and dark tones
   secondary:
     "rounded-xs border border-current px-5 py-3.5 hover:bg-ink hover:text-paper hover:border-ink",
   // For dark backgrounds and photos
   inverse: "rounded-xs bg-paper px-5 py-3.5 text-ink hover:bg-sand",
   // Uppercase label + arrow, no box
-  text: "py-1 underline-offset-4 hover:underline",
+  text: "link-underline py-1",
 };
 
 type CommonProps = {

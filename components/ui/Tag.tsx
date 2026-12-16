@@ -12,7 +12,7 @@ export function Tag({
       className={cn(
         "inline-flex items-center rounded-xs border px-2 py-1 font-label text-label uppercase",
         active
-          ? "border-forest bg-forest text-paper"
+          ? "border-navy bg-navy text-paper"
           : "border-(--line,var(--color-line))",
         className,
       )}

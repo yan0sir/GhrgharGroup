@@ -6,7 +6,7 @@ export async function SkipLink() {
   return (
     <a
       href="#main"
-      className="fixed start-4 top-4 z-50 -translate-y-24 rounded-xs bg-forest px-4 py-3 font-label text-label text-paper uppercase transition-transform focus:translate-y-0"
+      className="fixed start-4 top-4 z-50 -translate-y-24 rounded-xs bg-navy px-4 py-3 font-label text-label text-paper uppercase transition-transform focus:translate-y-0"
     >
       {t("skipToContent")}
     </a>

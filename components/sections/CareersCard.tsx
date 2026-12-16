@@ -8,6 +8,7 @@ import {
   Text,
 } from "@/components/ui";
 import { NewsletterForm } from "./NewsletterForm";
+import { motion } from "@/lib/motion/attrs";
 
 /** Varsity's "Stay close to what's next" card: careers + newsletter. */
 export async function CareersCard() {
@@ -26,17 +27,25 @@ export async function CareersCard() {
             sizes="(min-width: 1440px) 1360px, 100vw"
           />
           <div className="flex min-h-[32rem] flex-col items-center justify-center gap-6 px-6 py-16 text-center md:min-h-[36rem]">
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <Eyebrow {...motion.reveal}>{t("eyebrow")}</Eyebrow>
             <Heading size="display-lg" className="max-w-[14ch]">
               {t("heading")}
             </Heading>
-            <Text size="lg" className="opacity-90">
+            <Text {...motion.reveal} size="lg" className="opacity-90">
               {t("body")}
             </Text>
-            <Button href="/careers" variant="inverse" icon="arrow-right">
+            <Button
+              {...motion.reveal}
+              href="/careers"
+              variant="inverse"
+              icon="arrow-right"
+            >
               {t("cta")}
             </Button>
-            <div className="mt-6 flex w-full justify-center text-start">
+            <div
+              {...motion.reveal}
+              className="mt-6 flex w-full justify-center text-start"
+            >
               <NewsletterForm />
             </div>
           </div>

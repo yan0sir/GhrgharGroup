@@ -8,6 +8,7 @@ import {
   Img,
   Text,
 } from "@/components/ui";
+import { motion } from "@/lib/motion/attrs";
 
 /** padTop: add top spacing when the section before is not paper. */
 export async function PartnersCta({
@@ -33,14 +34,19 @@ export async function PartnersCta({
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/75 via-ink/40 to-transparent rtl:bg-linear-to-l" />
           <div className="flex min-h-[28rem] flex-col justify-end gap-6 p-6 md:min-h-[32rem] md:p-12 lg:p-16">
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <Eyebrow {...motion.reveal}>{t("eyebrow")}</Eyebrow>
             <Heading size="display-lg" className="max-w-[16ch]">
               {t("heading")}
             </Heading>
-            <Text size="lg" className="max-w-[48ch] opacity-90">
+            <Text
+              {...motion.reveal}
+              size="lg"
+              className="max-w-[48ch] opacity-90"
+            >
               {t("body")}
             </Text>
             <Button
+              {...motion.reveal}
               href="/partners"
               variant="inverse"
               icon="arrow-right"

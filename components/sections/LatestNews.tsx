@@ -3,6 +3,7 @@ import { Button, Container, Img, Section, Tag } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { latestArticles } from "@/lib/content";
 import { SectionIntro } from "./SectionIntro";
+import { motion } from "@/lib/motion/attrs";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -27,7 +28,10 @@ export async function LatestNews() {
             </Button>
           }
         />
-        <ul className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <ul
+          {...motion.stagger}
+          className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-20 lg:grid-cols-3"
+        >
           {items.map((article) => (
             <li key={article.slug}>
               <Link

@@ -53,7 +53,7 @@ export function MobileMenu() {
         ref={dialog}
         aria-label={t("menuLabel")}
         onClose={() => setOpen(false)}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-forest p-0 text-paper backdrop:bg-ink/50 lg:hidden"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-navy p-0 text-paper backdrop:bg-ink/50 lg:hidden"
       >
         <div className="container-site flex min-h-full flex-col">
           <div className="flex h-16 items-center justify-between border-b border-paper/20">

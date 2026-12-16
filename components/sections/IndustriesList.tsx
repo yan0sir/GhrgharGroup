@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Button, Container, ListRow, Section, Tag } from "@/components/ui";
 import { industriesWithCompanies } from "@/lib/content";
 import { SectionIntro } from "./SectionIntro";
+import { motion } from "@/lib/motion/attrs";
 
 export async function IndustriesList() {
   const t = await getTranslations("Home.industries");
@@ -20,7 +21,7 @@ export async function IndustriesList() {
             </Button>
           }
         />
-        <ul className="mt-16 border-b border-line lg:mt-20">
+        <ul {...motion.stagger} className="mt-16 border-b border-line lg:mt-20">
           {rows.map((industry, i) => (
             <ListRow
               key={industry.slug}

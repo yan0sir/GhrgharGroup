@@ -13,6 +13,8 @@ import {
   industries,
   industryBySlug,
 } from "@/lib/content";
+import { motion } from "@/lib/motion/attrs";
+import { MotionScope } from "@/components/layout";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Industries");
@@ -39,17 +41,23 @@ export default async function IndustriesPage() {
   const t = await getTranslations("Industries");
 
   return (
-    <>
-      <section className="bg-paper pt-10 md:pt-14">
+    <MotionScope>
+      <section {...motion.hero} className="bg-paper pt-10 md:pt-14">
         <Container>
           <Grid className="items-end gap-y-6">
             <div className="col-span-4 md:col-span-8 lg:col-span-8">
-              <Eyebrow className="mb-5">{t("eyebrow")}</Eyebrow>
+              <Eyebrow {...motion.reveal} className="mb-5">
+                {t("eyebrow")}
+              </Eyebrow>
               <Heading as="h1" size="display-xl">
                 {t("title")}
               </Heading>
             </div>
-            <Text muted className="col-span-4 md:col-span-6 lg:col-span-4">
+            <Text
+              {...motion.reveal}
+              muted
+              className="col-span-4 md:col-span-6 lg:col-span-4"
+            >
               {t("intro")}
             </Text>
           </Grid>
@@ -69,6 +77,6 @@ export default async function IndustriesPage() {
           </Suspense>
         </Container>
       </section>
-    </>
+    </MotionScope>
   );
 }

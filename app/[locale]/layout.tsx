@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { Footer, Header, SkipLink } from "@/components/layout";
+import { motionBootScript } from "@/lib/motion/script";
 import { localeDirection, routing } from "@/i18n/routing";
 import "./globals.css";
 
@@ -48,7 +49,12 @@ export default async function RootLayout({
       lang={locale}
       dir={localeDirection[locale] ?? "ltr"}
       className={`${inter.variable} ${googleSans.variable} h-full antialiased`}
+      // The boot script adds a `motion` class before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <SkipLink />

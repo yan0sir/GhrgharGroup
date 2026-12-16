@@ -25,6 +25,8 @@ import {
   industryBySlug,
   industryGallery,
 } from "@/lib/content";
+import { motion } from "@/lib/motion/attrs";
+import { MotionScope } from "@/components/layout";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ industry: i.slug }));
@@ -56,7 +58,7 @@ export default async function IndustryPage({
   const next = industries[(index + 1) % industries.length];
 
   return (
-    <>
+    <MotionScope>
       <DetailHero
         backHref="/industries"
         backLabel={tNav("industries")}
@@ -89,10 +91,15 @@ export default async function IndustryPage({
         <Container>
           <Grid className="gap-y-10">
             <div className="col-span-4 md:col-span-8 lg:col-span-5">
-              <Eyebrow className="mb-5">{industry.name}</Eyebrow>
+              <Eyebrow {...motion.reveal} className="mb-5">
+                {industry.name}
+              </Eyebrow>
               <Heading size="display-md">{t("capabilities")}</Heading>
             </div>
-            <ul className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
+            <ul
+              {...motion.stagger}
+              className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7"
+            >
               {industry.capabilities.map((c) => (
                 <li
                   key={c}
@@ -100,14 +107,17 @@ export default async function IndustryPage({
                 >
                   <span
                     aria-hidden
-                    className="size-1.5 shrink-0 translate-y-[-0.2em] bg-forest"
+                    className="size-1.5 shrink-0 translate-y-[-0.2em] bg-navy"
                   />
                   {c}
                 </li>
               ))}
             </ul>
           </Grid>
-          <div className="mt-20 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-28">
+          <div
+            {...motion.stagger}
+            className="mt-20 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-28"
+          >
             {industry.pillars.map((p, i) => (
               <div
                 key={p.title}
@@ -128,9 +138,12 @@ export default async function IndustryPage({
 
       <Link
         href={`/industries/${next.slug}`}
-        className="group/next block bg-forest text-paper transition-colors hover:bg-ink"
+        className="group/next block bg-navy text-paper transition-colors hover:bg-ink"
       >
-        <Container className="flex items-end justify-between gap-6 py-16 md:py-24">
+        <Container
+          {...motion.reveal}
+          className="flex items-end justify-between gap-6 py-16 md:py-24"
+        >
           <div>
             <p className="mb-4 font-label text-label uppercase opacity-70">
               {t("next")}
@@ -145,6 +158,6 @@ export default async function IndustryPage({
           />
         </Container>
       </Link>
-    </>
+    </MotionScope>
   );
 }

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Button, Container, Eyebrow, Heading } from "@/components/ui";
 import { heroKeywords } from "@/lib/content";
 import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attrs";
 
 // Keyword positions inside the grid (percent of hero width/height). Static for
 // now; the drift animation is added in phase 10. Later ones show on larger screens.
@@ -30,7 +31,10 @@ export async function HomeHero() {
   const t = await getTranslations("Home.hero");
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ink text-paper lg:min-h-[calc(100svh-6.8rem)]">
+    <section
+      {...motion.hero}
+      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ink text-paper lg:min-h-[calc(100svh-6.8rem)]"
+    >
       <Image
         src="/images/home/hero-port.jpg"
         alt={t("image")}
@@ -59,6 +63,7 @@ export async function HomeHero() {
         {heroKeywords.map((word, i) => (
           <li
             key={word}
+            {...motion.drift}
             className={cn(
               "absolute font-label text-label whitespace-nowrap uppercase opacity-70",
               i >= 5 && "hidden md:block",
@@ -75,11 +80,11 @@ export async function HomeHero() {
       </ul>
 
       <Container className="relative flex flex-col gap-8 pt-8 pb-10 md:pb-14">
-        <Eyebrow>{t("eyebrow")}</Eyebrow>
+        <Eyebrow {...motion.reveal}>{t("eyebrow")}</Eyebrow>
         <Heading as="h1" size="display-xl" className="max-w-[14ch]">
           {t("headline")}
         </Heading>
-        <div className="flex flex-wrap gap-3">
+        <div {...motion.reveal} className="flex flex-wrap gap-3">
           <Button href="/about" variant="inverse">
             {t("ctaAbout")}
           </Button>

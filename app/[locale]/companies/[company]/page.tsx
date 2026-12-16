@@ -25,6 +25,8 @@ import {
   countryBySlug,
   industryBySlug,
 } from "@/lib/content";
+import { motion } from "@/lib/motion/attrs";
+import { MotionScope } from "@/components/layout";
 
 export function generateStaticParams() {
   return companies.map((c) => ({ company: c.slug }));
@@ -55,10 +57,10 @@ export default async function CompanyPage({
   const siblings = companies.filter(
     (c) => c.industry === company.industry && c.slug !== company.slug,
   );
-  const linkClass = "underline underline-offset-4 hover:no-underline";
+  const linkClass = "link-underline";
 
   return (
-    <>
+    <MotionScope>
       <DetailHero
         backHref="/industries?view=companies"
         backLabel={tNav("industries")}
@@ -83,12 +85,13 @@ export default async function CompanyPage({
                 {t("about", { company: company.name })}
               </Heading>
               {company.description.map((p) => (
-                <Text key={p} size="lg">
+                <Text {...motion.reveal} key={p} size="lg">
                   {p}
                 </Text>
               ))}
               {company.website && (
                 <Button
+                  {...motion.reveal}
                   href={company.website}
                   variant="primary"
                   icon="arrow-up-right"
@@ -175,6 +178,6 @@ export default async function CompanyPage({
       </Section>
 
       <PartnersCta padTop />
-    </>
+    </MotionScope>
   );
 }

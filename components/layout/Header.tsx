@@ -78,8 +78,7 @@ export function Header() {
             <li key={key}>
               <NavLink
                 href={routes[key]}
-                className="font-label text-label uppercase underline-offset-[6px] transition-opacity hover:opacity-60"
-                activeClassName="underline decoration-1"
+                className="link-underline font-label text-label uppercase"
               >
                 {nav(key)}
               </NavLink>

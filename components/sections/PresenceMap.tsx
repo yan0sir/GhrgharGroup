@@ -60,7 +60,7 @@ export function PresenceMap({ label }: { label: string }) {
       {/* Arcs from HQ */}
       <g
         fill="none"
-        className="stroke-forest"
+        className="stroke-navy"
         strokeWidth={1}
         strokeDasharray="3 4"
       >
@@ -86,15 +86,8 @@ export function PresenceMap({ label }: { label: string }) {
         const above = p.label === "above";
         return (
           <g key={p.name}>
-            {p.hq && (
-              <circle cx={px} cy={py} r={18} className="fill-forest/15" />
-            )}
-            <circle
-              cx={px}
-              cy={py}
-              r={p.hq ? 7 : 5.5}
-              className="fill-forest"
-            />
+            {p.hq && <circle cx={px} cy={py} r={18} className="fill-navy/15" />}
+            <circle cx={px} cy={py} r={p.hq ? 7 : 5.5} className="fill-navy" />
             <text
               x={above ? px : labelLeft ? px - 16 : px + 14}
               y={above ? py - 16 : py + 7}
