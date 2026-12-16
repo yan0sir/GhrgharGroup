@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { cn } from "@/lib/cn";
 import {
   Button,
   Container,
@@ -8,11 +9,19 @@ import {
   Text,
 } from "@/components/ui";
 
-export async function PartnersCta() {
+/** padTop: add top spacing when the section before is not paper. */
+export async function PartnersCta({
+  padTop = false,
+}: { padTop?: boolean } = {}) {
   const t = await getTranslations("Home.partners");
 
   return (
-    <section className="bg-paper pb-[clamp(6rem,4.667rem+5.926vw,10rem)]">
+    <section
+      className={cn(
+        "bg-paper pb-[clamp(6rem,4.667rem+5.926vw,10rem)]",
+        padTop && "pt-[clamp(6rem,4.667rem+5.926vw,10rem)]",
+      )}
+    >
       <Container>
         <div className="relative isolate overflow-hidden rounded-xs text-paper">
           <Img

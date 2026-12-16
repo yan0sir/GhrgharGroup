@@ -104,5 +104,51 @@
     "tagline": "A diversified holding company building lasting value across five countries and nine industries since 1992.",
     "rights": "Ghrghar Group. All rights reserved.",
     "footerNav": "Footer"
+  },
+  "Industries": {
+    "metaTitle": "Industries & Companies",
+    "metaDescription": "Nine industries and eighteen companies across the UAE, Libya, Egypt, the UK and France. Filter Ghrghar Group companies by industry and country.",
+    "eyebrow": "Industries",
+    "title": "Our diversified industries",
+    "intro": "Eighteen companies across nine industries and five countries. Filter by industry or country to find the business you are looking for.",
+    "heroAlt": "Farm workers harvesting a green field",
+    "view": {
+      "label": "View",
+      "industries": "By industry",
+      "companies": "All companies"
+    },
+    "filters": {
+      "label": "Filter companies",
+      "industry": "Industry",
+      "country": "Country",
+      "all": "All",
+      "clear": "Clear filters"
+    },
+    "results": "{count, plural, =0 {No companies} one {# company} other {# companies}}",
+    "empty": "No companies match these filters.",
+    "viewIndustry": "View industry"
+  },
+  "Industry": {
+    "eyebrow": "Industry",
+    "companies": "Companies",
+    "companiesIn": "Companies in {industry}",
+    "capabilities": "What we do",
+    "gallery": "Gallery",
+    "next": "Next industry",
+    "count": "{count, plural, one {# company} other {# companies}}"
+  },
+  "Company": {
+    "eyebrow": "Company",
+    "about": "About {company}",
+    "facts": "Company facts",
+    "industry": "Industry",
+    "hq": "Head office",
+    "phone": "Phone",
+    "email": "Email",
+    "website": "Website",
+    "visit": "Visit website",
+    "gallery": "Gallery",
+    "more": "More from {industry}",
+    "viewIndustry": "View {industry}"
   }
 }

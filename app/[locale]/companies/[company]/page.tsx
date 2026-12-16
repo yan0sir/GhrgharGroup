@@ -1,0 +1,180 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import {
+  CompanyRows,
+  DetailHero,
+  FactsPanel,
+  Gallery,
+  PartnersCta,
+  SectionIntro,
+} from "@/components/sections";
+import {
+  Button,
+  Container,
+  Grid,
+  Heading,
+  Section,
+  Tag,
+  Text,
+} from "@/components/ui";
+import { Link } from "@/i18n/navigation";
+import {
+  companies,
+  companyBySlug,
+  countryBySlug,
+  industryBySlug,
+} from "@/lib/content";
+
+export function generateStaticParams() {
+  return companies.map((c) => ({ company: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/companies/[company]">): Promise<Metadata> {
+  const company = companyBySlug[(await params).company];
+  if (!company) return {};
+  return { title: company.name, description: company.summary };
+}
+
+const displayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+export default async function CompanyPage({
+  params,
+}: PageProps<"/[locale]/companies/[company]">) {
+  const company = companyBySlug[(await params).company];
+  if (!company) notFound();
+
+  const t = await getTranslations("Company");
+  const tNav = await getTranslations("Nav");
+  const industry = industryBySlug[company.industry];
+  const country = company.country ? countryBySlug[company.country] : null;
+  const [hero, ...gallery] = company.images;
+  const siblings = companies.filter(
+    (c) => c.industry === company.industry && c.slug !== company.slug,
+  );
+  const linkClass = "underline underline-offset-4 hover:no-underline";
+
+  return (
+    <>
+      <DetailHero
+        backHref="/industries?view=companies"
+        backLabel={tNav("industries")}
+        title={company.name}
+        intro={company.summary}
+        image={hero}
+        tags={
+          <>
+            <Link href={`/industries/${industry.slug}`} className="rounded-xs">
+              <Tag active>{industry.name}</Tag>
+            </Link>
+            {country && <Tag>{country.short}</Tag>}
+          </>
+        }
+      />
+
+      <Section tone="paper" spacing="sm">
+        <Container>
+          <Grid className="gap-y-12">
+            <div className="col-span-4 flex flex-col items-start gap-6 md:col-span-8 lg:col-span-7">
+              <Heading size="display-md">
+                {t("about", { company: company.name })}
+              </Heading>
+              {company.description.map((p) => (
+                <Text key={p} size="lg">
+                  {p}
+                </Text>
+              ))}
+              {company.website && (
+                <Button
+                  href={company.website}
+                  variant="primary"
+                  icon="arrow-up-right"
+                >
+                  {t("visit")}
+                </Button>
+              )}
+            </div>
+            <div className="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-9">
+              <FactsPanel
+                title={t("facts")}
+                facts={[
+                  {
+                    label: t("industry"),
+                    value: (
+                      <Link
+                        href={`/industries/${industry.slug}`}
+                        className={linkClass}
+                      >
+                        {industry.name}
+                      </Link>
+                    ),
+                  },
+                  { label: t("hq"), value: company.hq },
+                  {
+                    label: t("phone"),
+                    value: company.phone && (
+                      <a
+                        href={`tel:${company.phone.replace(/\s/g, "")}`}
+                        className={linkClass}
+                        dir="ltr"
+                      >
+                        {company.phone}
+                      </a>
+                    ),
+                  },
+                  {
+                    label: t("email"),
+                    value: company.email && (
+                      <a href={`mailto:${company.email}`} className={linkClass}>
+                        {company.email}
+                      </a>
+                    ),
+                  },
+                  {
+                    label: t("website"),
+                    value: company.website && (
+                      <a
+                        href={company.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                      >
+                        {displayUrl(company.website)}
+                      </a>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+          </Grid>
+        </Container>
+      </Section>
+
+      <Gallery title={t("gallery")} images={gallery} />
+
+      <Section tone="cream" spacing="sm">
+        <Container>
+          <SectionIntro
+            eyebrow={industry.name}
+            heading={t("more", { industry: industry.name })}
+            action={
+              <Button href={`/industries/${industry.slug}`} variant="text">
+                {t("viewIndustry", { industry: industry.name })}
+              </Button>
+            }
+          />
+          {siblings.length > 0 && (
+            <div className="mt-12">
+              <CompanyRows companies={siblings} />
+            </div>
+          )}
+        </Container>
+      </Section>
+
+      <PartnersCta padTop />
+    </>
+  );
+}

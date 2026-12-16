@@ -8,3 +8,12 @@ export { PartnersCta } from "./PartnersCta";
 export { SectionIntro } from "./SectionIntro";
 export { ValueBlocks } from "./ValueBlocks";
 export { WhoWeAre } from "./WhoWeAre";
+export { CompanyRows } from "./CompanyRows";
+export { DetailHero } from "./DetailHero";
+export { FactsPanel } from "./FactsPanel";
+export { Gallery } from "./Gallery";
+export {
+  IndustriesExplorer,
+  IndustriesExplorerFallback,
+} from "./IndustriesExplorer";
+export type { ExplorerCompany } from "./IndustriesExplorer";

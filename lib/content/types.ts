@@ -22,11 +22,20 @@ export type Country = {
   }[];
 };
 
+export type ImageRef = { src: string; alt: string };
+
 export type Industry = {
   slug: string;
   name: string;
   /** One line for list rows. */
   summary: string;
+  /** Opening paragraph on the industry page. */
+  intro: string;
+  image: ImageRef;
+  /** Short bullet list ("solutions" on the current site). */
+  capabilities: string[];
+  /** Three short columns: expertise, partnerships, services. */
+  pillars: { title: string; body: string }[];
 };
 
 export type Company = {
@@ -36,7 +45,17 @@ export type Company = {
   /** null = not stated on the current site (open question for the client). */
   country: CountrySlug | null;
   city?: string;
+  /** One line for list rows. */
+  summary: string;
+  /** Paragraphs for the company page. */
+  description: string[];
+  /** Head office as written on the current site. */
+  hq?: string;
+  phone?: string;
+  email?: string;
   website?: string;
+  /** First image is the hero; the rest form the gallery. */
+  images: ImageRef[];
 };
 
 export type ArticleType = "press" | "partnership" | "announcement";
@@ -48,7 +67,7 @@ export type Article = {
   /** ISO date. */
   date: string;
   source?: string;
-  image: { src: string; alt: string };
+  image: ImageRef;
 };
 
 export type Value = {

@@ -31,3 +31,22 @@ export function companyCountByCountry() {
     return acc;
   }, {});
 }
+
+/**
+ * Industry gallery: up to `count` images from its companies, taking one from
+ * each company in turn and skipping the industry's hero image.
+ */
+export function industryGallery(slug: string, count = 4) {
+  const industry = industries.find((i) => i.slug === slug);
+  const sets = companies
+    .filter((c) => c.industry === slug)
+    .map((c) => c.images);
+  const depth = Math.max(0, ...sets.map((s) => s.length));
+  const interleaved = Array.from({ length: depth }, (_, i) =>
+    sets.flatMap((s) => s[i] ?? []),
+  );
+  return interleaved
+    .flat()
+    .filter((img) => img.src !== industry?.image.src)
+    .slice(0, count);
+}
