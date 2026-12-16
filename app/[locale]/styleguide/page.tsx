@@ -175,7 +175,7 @@ function Block({
 
 export default function StyleguidePage() {
   return (
-    <main>
+    <div>
       <Container className="pt-16 pb-8">
         <Eyebrow className="mb-6">
           Ghrghar Group · Design system · Phase 2
@@ -433,6 +433,6 @@ export default function StyleguidePage() {
           </Grid>
         </Block>
       </Container>
-    </main>
+    </div>
   );
 }

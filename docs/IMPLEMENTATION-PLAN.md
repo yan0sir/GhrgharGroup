@@ -94,7 +94,7 @@ Nothing below is blocked by these: use placeholders marked `TODO(client)` and tr
 
 **Tasks**
 
-1. **Topbar** (Varsity style): left = date + live clocks (`Intl.DateTimeFormat` with time zones `Asia/Dubai`, `Africa/Tripoli`, `Africa/Cairo`, `Europe/London`, `Europe/Paris`), updating each minute on the client and rendered without hydration mismatch (render the time after mount, reserve its width). Centre = mono logo. Right = `Contact` button + menu toggle. Clocks collapse to one city (Dubai) on mobile.
+1. **Topbar** (Varsity style): left = date + live clocks (`Intl.DateTimeFormat` with time zones `Asia/Dubai`, `Africa/Tripoli`, `Africa/Cairo`, `Europe/London`, `Europe/Paris`), updating each minute on the client and rendered without hydration mismatch (render the time after mount, reserve its width). Centre = mono logo. Right = `Contact` button + menu toggle. Clocks scale with width: Dubai only below 1024px, + Tripoli and Cairo from 1024px, + date (moved beside Contact) from 1280px, all five cities from 1536px.
 2. **Navigation**: desktop inline links; full-screen overlay menu on mobile (and optionally desktop, as Varsity does) with large uppercase links, socials and HQ address. Focus trap, `Esc` to close.
 3. Hide-on-scroll-down / show-on-scroll-up behaviour.
 4. **Footer**: nav columns, socials (LinkedIn, Instagram, Facebook), HQ address, legal row, Partners & Investors link.

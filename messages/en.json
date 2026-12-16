@@ -7,5 +7,38 @@
     "eyebrow": "We are Ghrghar Group",
     "headline": "Building the future on a foundation of excellence",
     "status": "New website in progress"
+  },
+  "Nav": {
+    "about": "About",
+    "leadership": "Leadership",
+    "industries": "Industries",
+    "globalPresence": "Global Presence",
+    "sustainability": "Sustainability",
+    "news": "Newsroom",
+    "careers": "Careers",
+    "partners": "Partners & Investors",
+    "contact": "Contact",
+    "privacy": "Privacy Policy"
+  },
+  "Header": {
+    "skipToContent": "Skip to content",
+    "home": "Ghrghar Group home",
+    "openMenu": "Menu",
+    "closeMenu": "Close",
+    "mainNav": "Main",
+    "menuLabel": "Site menu",
+    "clocksLabel": "Local time in our locations"
+  },
+  "Footer": {
+    "group": "Group",
+    "explore": "Explore",
+    "contact": "Contact",
+    "headquarters": "Headquarters",
+    "viewMap": "View on map",
+    "getInTouch": "Get in touch",
+    "follow": "Follow",
+    "tagline": "A diversified holding company building lasting value across five countries and nine industries since 1992.",
+    "rights": "Ghrghar Group. All rights reserved.",
+    "footerNav": "Footer"
   }
 }

@@ -2,7 +2,7 @@ import { Button, Container, Eyebrow, Heading } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <Container className="flex flex-1 flex-col justify-center gap-6 py-16">
         <Eyebrow>404</Eyebrow>
         <Heading as="h1" size="display-lg">
@@ -17,6 +17,6 @@ export default function NotFound() {
           Back to home
         </Button>
       </Container>
-    </main>
+    </div>
   );
 }
