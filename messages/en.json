@@ -4,9 +4,73 @@
     "description": "Ghrghar Group is a diversified holding company headquartered in Dubai, with companies across the UAE, Libya, Egypt, the UK and France."
   },
   "Home": {
-    "eyebrow": "We are Ghrghar Group",
-    "headline": "Building the future on a foundation of excellence",
-    "status": "New website in progress"
+    "hero": {
+      "eyebrow": "We are Ghrghar Group",
+      "headline": "Building the future on a foundation of excellence",
+      "ctaAbout": "About Ghrghar",
+      "ctaIndustries": "Explore industries",
+      "image": "Cranes at a port at dusk"
+    },
+    "whoWeAre": {
+      "eyebrow": "Who we are",
+      "heading": "A diversified group, built on discipline",
+      "body": "Ghrghar Group is a family-led, multinational holding company. Since 1992 we have grown a portfolio of businesses across real estate, construction, agriculture, hospitality, automotive, logistics, trading and digital solutions, built on integrity, disciplined leadership and long-term ownership.",
+      "link": "Our story"
+    },
+    "industries": {
+      "eyebrow": "Industries",
+      "heading": "Our diversified industries",
+      "intro": "Nine industries, eighteen companies, five countries. Each business is run for the long term.",
+      "viewAll": "View all companies",
+      "companies": "{count, plural, one {# company} other {# companies}}"
+    },
+    "values": {
+      "eyebrow": "Mission, vision and values"
+    },
+    "chairman": {
+      "eyebrow": "Our chairman",
+      "quote": "We are deeply grateful for what we have achieved, yet we remain focused on the possibilities ahead. Every milestone reflects our commitment to excellence, integrity and trust. Together, we will build a brighter future, delivering meaningful impact across industries, communities and generations.",
+      "title": "Chairman, Ghrghar Group",
+      "imageAlt": "Portrait of the Chairman of Ghrghar Group",
+      "link": "Meet our leadership"
+    },
+    "presence": {
+      "eyebrow": "Our locations",
+      "heading": "Our global jurisdiction",
+      "intro": "Headquartered in Dubai, with companies across North Africa, the Gulf and Europe.",
+      "hq": "HQ",
+      "companies": "{count, plural, one {# company} other {# companies}}",
+      "link": "Explore our presence",
+      "mapLabel": "Map of Ghrghar Group locations: Dubai (headquarters), Tripoli, Benghazi, Cairo, Scotland and France"
+    },
+    "partners": {
+      "eyebrow": "Partnerships",
+      "heading": "Partner with Ghrghar",
+      "body": "From distribution agreements to co-investment, we build long-term partnerships across our industries and markets.",
+      "cta": "Start a conversation",
+      "imageAlt": "Two people shaking hands across a meeting table"
+    },
+    "news": {
+      "eyebrow": "Newsroom",
+      "heading": "Latest news",
+      "viewAll": "All news",
+      "types": {
+        "press": "Press",
+        "partnership": "Partnership",
+        "announcement": "Announcement"
+      }
+    },
+    "careers": {
+      "eyebrow": "Discover more",
+      "heading": "Explore global opportunities",
+      "body": "Careers across five countries and nine industries.",
+      "cta": "Explore careers",
+      "imageAlt": "Ghrghar Group flag in front of the Dubai skyline",
+      "newsletter": "Subscribe to our newsletter",
+      "email": "Email address",
+      "subscribe": "Subscribe",
+      "soon": "Thank you. Newsletter sign-up opens soon; we have not stored your email."
+    }
   },
   "Nav": {
     "about": "About",

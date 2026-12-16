@@ -4,6 +4,7 @@ export { Divider } from "./Divider";
 export { Grid } from "./Grid";
 export { Icon, type IconName } from "./Icon";
 export { Img } from "./Img";
+export { ListRow } from "./ListRow";
 export { Logo } from "./Logo";
 export { Section, toneClasses, type Tone } from "./Section";
 export { Stat } from "./Stat";

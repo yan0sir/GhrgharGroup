@@ -1,0 +1,47 @@
+import { getTranslations } from "next-intl/server";
+import {
+  Button,
+  Container,
+  Eyebrow,
+  Heading,
+  Img,
+  Text,
+} from "@/components/ui";
+
+export async function PartnersCta() {
+  const t = await getTranslations("Home.partners");
+
+  return (
+    <section className="bg-paper pb-[clamp(6rem,4.667rem+5.926vw,10rem)]">
+      <Container>
+        <div className="relative isolate overflow-hidden rounded-xs text-paper">
+          <Img
+            src="/images/home/partners-handshake.jpg"
+            alt={t("imageAlt")}
+            overlay
+            frameClassName="absolute inset-0 -z-10"
+            sizes="(min-width: 1440px) 1360px, 100vw"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/75 via-ink/40 to-transparent rtl:bg-linear-to-l" />
+          <div className="flex min-h-[28rem] flex-col justify-end gap-6 p-6 md:min-h-[32rem] md:p-12 lg:p-16">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <Heading size="display-lg" className="max-w-[16ch]">
+              {t("heading")}
+            </Heading>
+            <Text size="lg" className="max-w-[48ch] opacity-90">
+              {t("body")}
+            </Text>
+            <Button
+              href="/partners"
+              variant="inverse"
+              icon="arrow-right"
+              className="self-start"
+            >
+              {t("cta")}
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
