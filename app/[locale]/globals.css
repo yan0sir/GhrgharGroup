@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/*
+ * Phase 1: minimal base using the brand palette from docs/WEBSITE-BRIEF.md §3.1.
+ * The full token set (type scale, spacing, components) arrives in phase 2.
+ */
+@theme inline {
+  --color-ink: #000000;
+  --color-forest: #16231b;
+  --color-paper: #fffefa;
+  --color-cream: #f9f5eb;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
