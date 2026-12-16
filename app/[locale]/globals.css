@@ -1,18 +1,128 @@
 @import "tailwindcss";
 
 /*
- * Phase 1: minimal base using the brand palette from docs/WEBSITE-BRIEF.md §3.1.
- * The full token set (type scale, spacing, components) arrives in phase 2.
+ * Ghrghar Group design tokens. Source of truth: docs/WEBSITE-BRIEF.md §3.
+ * Preview everything at /styleguide.
  */
-@theme inline {
+
+@theme {
+  /* Colour (brief §3.1, from the current ghrghar.com palette) */
+  --color-*: initial;
   --color-ink: #000000;
+  --color-ink-soft: #0a0a0a;
   --color-forest: #16231b;
   --color-paper: #fffefa;
   --color-cream: #f9f5eb;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-sand: #ece7d9;
+  --color-stone: #d9dbd7;
+  --color-line: rgb(22 35 27 / 0.2);
+  --color-overlay: rgb(2 2 3 / 0.37);
+  --color-glass: rgb(255 255 255 / 0.16);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Fluid type scale (brief §3.2), 360px → 1440px viewport */
+  --text-display-xl: clamp(2.75rem, 1.833rem + 4.074vw, 7rem); /* 44 → 112 */
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl--font-weight: 500;
+
+  --text-display-lg: clamp(2.25rem, 1.75rem + 2.222vw, 4.5rem); /* 36 → 72 */
+  --text-display-lg--line-height: 0.98;
+  --text-display-lg--letter-spacing: -0.015em;
+  --text-display-lg--font-weight: 500;
+
+  --text-display-md: clamp(1.75rem, 1.5rem + 1.111vw, 3rem); /* 28 → 48 */
+  --text-display-md--line-height: 1;
+  --text-display-md--letter-spacing: -0.01em;
+  --text-display-md--font-weight: 500;
+
+  --text-h3: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem); /* 20 → 24 */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: 0.03em;
+  --text-h3--font-weight: 500;
+
+  --text-body-lg: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20 */
+  --text-body-lg--line-height: 1.5;
+
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.55;
+
+  --text-small: 0.875rem; /* 14 */
+  --text-small--line-height: 1.5;
+
+  --text-label: clamp(0.6875rem, 0.646rem + 0.185vw, 0.8125rem); /* 11 → 13 */
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.07em;
+  --text-label--font-weight: 500;
+
+  /* Layout (brief §3.3) */
+  --container-site: 90rem; /* 1440px */
+  --radius-xs: 2px; /* the only radius: rounded-xs */
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+/* Fonts are loaded by next/font in app/[locale]/layout.tsx */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "opsz" 32; /* Inter Display cut */
+  --font-label:
+    var(--font-google-sans), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+/* Page gutters: 20px mobile → 40px desktop, max width 1440px */
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: clamp(1.25rem, 0.787rem + 2.058vw, 2.5rem);
+}
+
+/* Section rhythm: 96px mobile → 160px desktop */
+@utility section-y {
+  padding-block: clamp(6rem, 4.667rem + 5.926vw, 10rem);
+}
+
+@utility section-y-sm {
+  padding-block: clamp(4rem, 3.333rem + 2.963vw, 6rem);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  ::selection {
+    background-color: var(--color-forest);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

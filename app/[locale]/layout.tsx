@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Google_Sans, Inter } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,6 +12,15 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   axes: ["opsz"],
+  display: "swap",
+});
+
+// Google Sans for small uppercase labels, eyebrows, tags and clocks.
+// Open-licensed on Google Fonts; also covers Arabic for the future RTL version.
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin"],
+  weight: ["500"],
   display: "swap",
 });
 
@@ -37,7 +46,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={localeDirection[locale] ?? "ltr"}
-      className={`${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${googleSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

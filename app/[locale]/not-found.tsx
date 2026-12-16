@@ -1,18 +1,22 @@
-import { Link } from "@/i18n/navigation";
+import { Button, Container, Eyebrow, Heading } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col items-start justify-center gap-6 px-5 py-16 md:px-10">
-      <p className="text-xs font-medium tracking-[0.08em] uppercase">404</p>
-      <h1 className="text-4xl font-medium uppercase md:text-6xl">
-        Page not found
-      </h1>
-      <Link
-        href="/"
-        className="text-xs font-medium tracking-[0.08em] uppercase underline"
-      >
-        Back to home
-      </Link>
+    <main className="flex flex-1 flex-col">
+      <Container className="flex flex-1 flex-col justify-center gap-6 py-16">
+        <Eyebrow>404</Eyebrow>
+        <Heading as="h1" size="display-lg">
+          Page not found
+        </Heading>
+        <Button
+          href="/"
+          variant="text"
+          icon="arrow-left"
+          className="self-start"
+        >
+          Back to home
+        </Button>
+      </Container>
     </main>
   );
 }

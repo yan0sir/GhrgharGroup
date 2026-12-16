@@ -38,7 +38,6 @@ Phases 4 and 2–3 can run in parallel. Phases 6, 7 and 9 can run in parallel on
 - [ ] About-page timeline milestones
 - [ ] Missing HQs (Automotive, General Trading, Steel Fabrication); Logistics description
 - [ ] Inboxes for contact, partner/investor enquiries, CVs
-- [ ] Google Sans licence decision (else Inter only)
 - [ ] Newsletter provider
 - [ ] Access: domain DNS (currently pointing to Framer), Google Search Console, existing analytics
 

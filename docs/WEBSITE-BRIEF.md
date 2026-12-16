@@ -92,7 +92,7 @@ Type scale (fluid, `clamp()`):
 | `body`       | 16px             | Default                                        |
 | `label`      | 11 → 13px        | Eyebrows ("WHO WE ARE"), tags, filters, clocks |
 
-> **Licensing check:** Google Sans is Google's own typeface and may not be licensed for third-party web use. Confirm what the current Framer site is allowed to use. If it isn't cleared, use Inter for labels too; nothing else changes.
+> **Licensing:** resolved. Google Sans is now open-licensed on Google Fonts and is loaded via `next/font`. It also covers Arabic, which helps the future RTL version.
 >
 > **Arabic-ready:** reserve an Arabic pairing (e.g. IBM Plex Sans Arabic or Noto Kufi Arabic) for when Arabic is added. Arabic has no uppercase, so the uppercase rule becomes a weight/size rule in RTL.
 
@@ -359,9 +359,8 @@ Full sequencing is in [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md).
 4. **Timeline milestones** for the About page.
 5. **HQ city** for Automotive, General Trading and Steel Fabrication.
 6. **Who receives** partner/investor enquiries, contact messages and CVs (one inbox or several)?
-7. **Google Sans licence**, or use Inter only?
-8. **Newsletter:** which provider, and who sends it?
-9. **Own photography:** is a shoot planned to replace the stock images?
+7. **Newsletter:** which provider, and who sends it?
+8. **Own photography:** is a shoot planned to replace the stock images?
 
 ---
 
