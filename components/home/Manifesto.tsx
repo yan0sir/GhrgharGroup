@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { Helix } from "./Helix";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -16,9 +15,8 @@ type ManifestoProps = {
 };
 
 /**
- * Two statements either side of a column of company names, framed by two
- * twisting ribbons. While it is on screen the names scroll and the ribbons
- * turn with the page.
+ * Two statements either side of a column of company names that scrolls
+ * with the page.
  */
 export function Manifesto({ left, right, names }: ManifestoProps) {
   const root = useRef<HTMLElement>(null);
@@ -33,11 +31,6 @@ export function Manifesto({ left, right, names }: ManifestoProps) {
         end: "bottom top",
         scrub: true,
       };
-      gsap.fromTo(
-        el.querySelectorAll("[data-helix]"),
-        { yPercent: 0 },
-        { yPercent: -50, ease: "none", scrollTrigger: scrub },
-      );
       gsap.fromTo(
         el.querySelector("[data-names]"),
         { yPercent: 10 },
@@ -68,12 +61,6 @@ export function Manifesto({ left, right, names }: ManifestoProps) {
         </p>
 
         <div className="relative flex h-full w-[min(100%,22rem)] justify-between justify-self-center md:w-[min(44vw,26rem)]">
-          <div className="h-full overflow-hidden">
-            <div data-helix>
-              <Helix colors={["#1c3c75", "#b4cbe6"]} />
-            </div>
-          </div>
-
           <div className="absolute inset-x-16 inset-y-0 overflow-hidden [mask-image:linear-gradient(transparent,black_18%,black_82%,transparent)]">
             <ul
               data-names

@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef } from "react";
 import { Button } from "@/components/ui";
-import { Helix } from "./Helix";
 import { Signature } from "./Signature";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -26,8 +25,7 @@ type ChairmanMessageProps = {
 };
 
 /**
- * The chairman's message as a narrow column between two ribbons: a stacked
- * title, the quote in short paragraphs that darken from pale grey as they
+ * The chairman's message as a narrow column: a stacked title, the quote in short paragraphs that darken from pale grey as they
  * scroll through the screen, then the signature and sign-off.
  */
 export function ChairmanMessage({
@@ -70,20 +68,6 @@ export function ChairmanMessage({
           once: true,
         },
       });
-      gsap.fromTo(
-        el.querySelectorAll("[data-helix]"),
-        { yPercent: 0 },
-        {
-          yPercent: -30,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        },
-      );
     },
     { scope: root },
   );
@@ -92,15 +76,6 @@ export function ChairmanMessage({
 
   return (
     <section ref={root} className="relative overflow-hidden bg-paper">
-      <div
-        aria-hidden
-        className="absolute inset-y-0 start-[6%] hidden overflow-hidden md:block"
-      >
-        <div data-helix>
-          <Helix colors={["#1c3c75", "#e9e1cf"]} />
-        </div>
-      </div>
-
       <div className="relative container-site section-y">
         <figure className="mx-auto max-w-[36rem] md:ms-[28%] md:me-auto">
           <p className="mb-6 font-label text-label uppercase opacity-60">
