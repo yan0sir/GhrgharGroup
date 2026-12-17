@@ -70,7 +70,16 @@ export function Signature({
       viewBox={signatureViewBox}
       className={cn("text-navy", className)}
     >
-      <mask id={maskId} maskUnits="userSpaceOnUse">
+      {/* Explicit bounds: a userSpaceOnUse mask otherwise defaults to a box
+          measured from 0,0 that cuts off the lower part of the signature. */}
+      <mask
+        id={maskId}
+        maskUnits="userSpaceOnUse"
+        x={0}
+        y={0}
+        width={1365}
+        height={768}
+      >
         {signatureStrokes.map((d) => (
           <path
             key={d.slice(0, 24)}

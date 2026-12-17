@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import { ChairmanMessage } from "@/components/home/ChairmanMessage";
-import { CompanyPortfolio } from "@/components/home/CompanyPortfolio";
 import { ExploreBand } from "@/components/home/ExploreBand";
 import { HeroSequence } from "@/components/home/HeroSequence";
 import { IndustriesGrid } from "@/components/home/IndustriesGrid";
@@ -12,9 +11,7 @@ import { MotionScope } from "@/components/layout";
 import {
   companies,
   heroKeywords,
-  industries,
   industriesWithCompanies,
-  industryBySlug,
   latestArticles,
   values,
 } from "@/lib/content";
@@ -72,22 +69,6 @@ export default async function HomePage() {
             v.key,
           ),
         )}
-      />
-      <CompanyPortfolio
-        title={t("portfolio.title")}
-        rows={companies.map((c) => ({
-          slug: c.slug,
-          name: c.name,
-          industry: c.industry,
-          industryName: industryBySlug[c.industry]?.name ?? "",
-          summary: c.summary,
-        }))}
-        industries={industries.map((i) => ({ slug: i.slug, name: i.name }))}
-        labels={{
-          filter: t("portfolio.filter"),
-          all: t("portfolio.all"),
-          view: t("portfolio.view"),
-        }}
       />
       <IndustriesGrid
         title={t("industries.heading")}

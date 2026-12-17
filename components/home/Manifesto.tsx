@@ -84,12 +84,6 @@ export function Manifesto({ left, right, names }: ManifestoProps) {
               ))}
             </ul>
           </div>
-
-          <div className="h-full overflow-hidden">
-            <div data-helix>
-              <Helix colors={["#5a7fb8", "#e9e1cf"]} />
-            </div>
-          </div>
         </div>
 
         <p

@@ -100,14 +100,6 @@ export function ChairmanMessage({
           <Helix colors={["#1c3c75", "#e9e1cf"]} />
         </div>
       </div>
-      <div
-        aria-hidden
-        className="absolute inset-y-0 end-[6%] hidden overflow-hidden md:block"
-      >
-        <div data-helix>
-          <Helix colors={["#e3ebf5", "#5a7fb8"]} />
-        </div>
-      </div>
 
       <div className="relative container-site section-y">
         <figure className="mx-auto max-w-[36rem] md:ms-[28%] md:me-auto">
