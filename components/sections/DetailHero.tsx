@@ -1,12 +1,13 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { Container, Grid, Heading, Img, Text } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { ImageRef } from "@/lib/content";
 import { motion } from "@/lib/motion/attrs";
 
 /**
- * Hero for detail pages (industry, company): back-link eyebrow, title, tags and
- * intro on one side, a large image on the other.
+ * Hero for inner pages, after the home page opening: a full-bleed photo split
+ * by thin grid lines, an optional back link top-left, the title bottom-left
+ * and tags bottom-right. An intro, if given, follows in a narrow column.
  */
 export function DetailHero({
   backHref,
@@ -16,54 +17,88 @@ export function DetailHero({
   tags,
   image,
 }: {
-  backHref: string;
-  backLabel: string;
+  backHref?: string;
+  backLabel?: string;
   title: string;
   intro?: string;
   tags?: ReactNode;
   image: ImageRef;
 }) {
   return (
-    <section
-      {...motion.hero}
-      className="bg-paper pt-10 pb-16 md:pt-14 lg:pb-24"
-    >
-      <Container>
-        <Grid className="items-end gap-y-10">
-          <div className="col-span-4 flex flex-col gap-6 md:col-span-8 lg:col-span-5">
+    <>
+      <section
+        {...motion.hero}
+        className="relative isolate flex h-[min(calc(100svh-3.5rem),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden bg-ink text-paper"
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/60 via-ink/10 to-ink/25" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-2 grid-rows-2 md:grid-cols-3"
+        >
+          {Array.from({ length: 6 }, (_, i) => (
+            <span
+              key={i}
+              className="border-e border-b border-paper/50 max-md:[&:nth-child(n+5)]:hidden"
+            />
+          ))}
+        </div>
+
+        <div className="p-3 md:p-4">
+          {backHref && backLabel && (
             <Link
               {...motion.reveal}
               href={backHref}
-              className="inline-flex items-center gap-2 self-start font-label text-label uppercase opacity-70 transition-opacity hover:opacity-100"
+              className="group/back inline-flex items-center gap-2 font-label text-label uppercase"
             >
-              <span aria-hidden className="rtl:-scale-x-100">
+              <span
+                aria-hidden
+                className="transition-transform duration-300 ease-out-expo group-hover/back:-translate-x-1 rtl:-scale-x-100"
+              >
                 ←
               </span>
-              {backLabel}
+              <span className="link-underline">{backLabel}</span>
             </Link>
-            <Heading as="h1" size="display-lg" className="text-balance">
-              {title}
-            </Heading>
-            {tags && (
-              <div {...motion.reveal} className="flex flex-wrap gap-1.5">
-                {tags}
-              </div>
-            )}
-            {intro && (
-              <Text {...motion.reveal} size="lg">
-                {intro}
-              </Text>
-            )}
+          )}
+        </div>
+
+        <div className="flex flex-col gap-6 px-(--gutter) pb-6 md:flex-row md:items-end md:justify-between">
+          <h1
+            {...motion.lines}
+            className="max-w-[12ch] font-display text-display-xl text-balance uppercase"
+          >
+            {title}
+          </h1>
+          {tags && (
+            <div
+              {...motion.reveal}
+              className="flex flex-wrap gap-1.5 md:mb-2 md:max-w-[33%] md:justify-end"
+            >
+              {tags}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {intro && (
+        <section className="bg-paper">
+          <div className="container-site py-16 md:py-24">
+            <p
+              {...motion.reveal}
+              className="max-w-[38rem] text-body-lg text-pretty md:ms-[28%]"
+            >
+              {intro}
+            </p>
           </div>
-          <Img
-            src={image.src}
-            alt={image.alt}
-            priority
-            frameClassName="col-span-4 aspect-[4/3] rounded-xs md:col-span-8 lg:col-span-7"
-            sizes="(min-width: 1440px) 790px, (min-width: 1024px) 56vw, 100vw"
-          />
-        </Grid>
-      </Container>
-    </section>
+        </section>
+      )}
+    </>
   );
 }

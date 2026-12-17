@@ -1,91 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Logo } from "@/components/ui";
+import { Logo } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
-import { mainNav, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import { Clocks, TodayDate } from "./Clocks";
-import { MobileMenu } from "./MobileMenu";
-import { NavLink } from "./NavLink";
+import { SiteMenu } from "./SiteMenu";
 
 /**
- * Two-row header (Varsity-style):
- * 1. clocks · centred logo · date + Contact (+ Menu below lg)
- * 2. main navigation spread across the width (lg and up)
- * Hides when scrolling down, comes back when scrolling up.
+ * Varsity-style top bar: date and city clocks on the left, centred logo,
+ * menu and a filled Contact button on the right. Always visible.
  */
 export function Header() {
   const t = useTranslations("Header");
   const nav = useTranslations("Nav");
-  const ref = useRef<HTMLElement>(null);
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const delta = y - lastY;
-        const focusInside = ref.current?.contains(document.activeElement);
-        if (y < 120 || delta < -4 || focusInside) setHidden(false);
-        else if (delta > 4) setHidden(true);
-        lastY = y;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
 
   return (
-    <header
-      ref={ref}
-      onFocus={() => setHidden(false)}
-      className={cn(
-        "sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm transition-transform duration-300 ease-out-expo",
-        hidden && "-translate-y-full",
-      )}
-    >
-      <div className="container-site grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <Clocks />
+    <header className="sticky top-0 z-40 bg-paper text-ink">
+      <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 px-[var(--gutter)]">
+        <div className="flex flex-col leading-tight">
+          <TodayDate className="text-start" />
+          <Clocks />
+        </div>
         <Link href="/" aria-label={t("home")} className="justify-self-center">
-          <Logo priority className="h-7 md:h-8" />
+          <Logo priority className="h-6 md:h-7" />
         </Link>
-        <div className="flex items-center justify-end gap-6">
-          <TodayDate className="hidden xl:inline" />
-          <Button
+        <div className="flex items-center justify-end gap-3 md:gap-5">
+          <SiteMenu />
+          <Link
             href={routes.contact}
-            className="hidden px-4 py-2.5 sm:inline-flex"
+            className="hidden h-8 items-center bg-navy px-3 font-label text-label text-paper uppercase transition-colors duration-200 hover:bg-powder hover:text-ink active:scale-[0.97] sm:inline-flex"
           >
             {nav("contact")}
-          </Button>
-          <MobileMenu />
+          </Link>
         </div>
       </div>
-
-      <nav
-        aria-label={t("mainNav")}
-        className="hidden border-t border-line lg:block"
-      >
-        <ul className="container-site flex h-11 items-center justify-between">
-          {mainNav.map((key) => (
-            <li key={key}>
-              <NavLink
-                href={routes[key]}
-                className="link-underline font-label text-label uppercase"
-              >
-                {nav(key)}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

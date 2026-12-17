@@ -1,106 +1,86 @@
 import { getTranslations } from "next-intl/server";
-import { Button, Container, Icon, Logo } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { footerNav, headquarters, routes, socials } from "@/lib/site";
+import { headquarters, mainNav, routes, socials } from "@/lib/site";
 import { CurrentYear } from "./CurrentYear";
+import { FooterWordmark } from "./FooterWordmark";
 
-const heading = "mb-5 font-label text-label uppercase opacity-60";
-const link = "link-underline";
-const iconLink =
-  "inline-flex transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-70";
+const small = "font-label text-label uppercase";
+const link = `${small} transition-opacity duration-200 hover:opacity-55`;
 
+/** Varsity-style footer: link lists, the full-width wordmark, legal line. */
 export async function Footer() {
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
 
   return (
-    <footer className="bg-navy text-paper">
-      <Container className="section-y-sm">
-        <div className="grid gap-12 md:grid-cols-8 lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-6 md:col-span-8 lg:col-span-4">
-            <Logo tone="paper" className="h-9" />
-            <p className="max-w-[36ch] text-small opacity-80">{t("tagline")}</p>
-            <Button
-              href={routes.contact}
-              variant="inverse"
-              icon="arrow-up-right"
-            >
-              {t("getInTouch")}
-            </Button>
-          </div>
-
-          <nav
-            aria-label={t("footerNav")}
-            className="grid grid-cols-2 gap-8 md:col-span-4 lg:col-span-4 lg:col-start-6"
-          >
-            {footerNav.map((col) => (
-              <div key={col.heading}>
-                <h2 className={heading}>{t(col.heading)}</h2>
-                <ul className="flex flex-col gap-3 text-small">
-                  {col.items.map((key) => (
-                    <li key={key}>
-                      <Link href={routes[key]} className={link}>
-                        {nav(key)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <footer className="bg-paper text-ink">
+      <div className="grid gap-10 px-(--gutter) pt-10 pb-8 md:grid-cols-3">
+        <nav aria-label={t("footerNav")}>
+          <ul className="flex flex-col gap-1.5">
+            {[...mainNav, "partners" as const].map((key) => (
+              <li key={key}>
+                <Link href={routes[key]} className={link}>
+                  {nav(key)}
+                </Link>
+              </li>
             ))}
-          </nav>
+          </ul>
+        </nav>
 
-          <div className="flex flex-col gap-8 md:col-span-4 lg:col-span-3 lg:col-start-10">
-            <div>
-              <h2 className={heading}>{t("headquarters")}</h2>
-              <address className="text-small not-italic">
-                {headquarters.lines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
+        <div className="flex flex-col gap-3 md:items-center md:text-center">
+          <address className="text-small not-italic opacity-70">
+            {headquarters.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
+          <a
+            href={headquarters.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
+          >
+            {t("viewMap")}
+          </a>
+        </div>
+
+        <ul className="flex flex-col gap-1.5 md:items-end">
+          {socials.map((s) => (
+            <li key={s.name}>
               <a
-                href={headquarters.mapUrl}
+                href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-3 inline-flex items-center gap-1.5 font-label text-label uppercase ${link}`}
+                className={link}
               >
-                {t("viewMap")}
-                <Icon
-                  name="arrow-up-right"
-                  className="size-3.5 rtl:-scale-x-100"
-                />
+                {s.name}
               </a>
-            </div>
-            <div>
-              <h2 className={heading}>{t("follow")}</h2>
-              <ul className="flex gap-5">
-                {socials.map((s) => (
-                  <li key={s.name}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={iconLink}
-                    >
-                      <Icon name={s.icon} label={s.name} className="size-5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+          <li>
+            <Link href={routes.contact} className={link}>
+              {nav("contact")}
+            </Link>
+          </li>
+        </ul>
+      </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-paper/20 pt-6 font-label text-label uppercase opacity-70 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CurrentYear /> {t("rights")}
-          </p>
-          <Link href={routes.privacy} className={link}>
-            {nav("privacy")}
-          </Link>
-        </div>
-      </Container>
+      <div className="px-(--gutter)">
+        <FooterWordmark text="Ghrghar" />
+      </div>
+
+      <div className="flex flex-col gap-2 px-(--gutter) py-5 text-[0.6875rem] tracking-[0.06em] uppercase opacity-60 sm:flex-row sm:items-center sm:justify-between">
+        <Link
+          href={routes.privacy}
+          className="transition-opacity hover:opacity-60"
+        >
+          {nav("privacy")}
+        </Link>
+        <p>
+          © <CurrentYear /> {t("rights")}
+        </p>
+      </div>
     </footer>
   );
 }

@@ -60,12 +60,15 @@ export const values: Value[] = [
   },
 ];
 
-/** Words drifting across the hero grid (industries, places, values). */
+/**
+ * Words on the hero chips (industries, places, values). The first six are
+ * where the six menu tiles land as they shrink.
+ */
 export const heroKeywords = [
-  "Agriculture",
-  "Dubai",
-  "Real estate",
   "Integrity",
+  "Real estate",
+  "Dubai",
+  "Agriculture",
   "Tripoli",
   "Logistics",
   "Since 1992",
@@ -74,4 +77,16 @@ export const heroKeywords = [
   "Excellence",
   "Edinburgh",
   "Manufacturing",
+  "Construction",
+  "Innovation",
+  "Benghazi",
+  "Automotive",
+  "Paris",
+  "Trading",
+  "Digital solutions",
+  "Family-led",
+  "Accountability",
+  "Scotland",
+  "Long term",
+  "Five countries",
 ];

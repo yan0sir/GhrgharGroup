@@ -9,7 +9,8 @@
       "headline": "Building the future on a foundation of excellence",
       "ctaAbout": "About Ghrghar",
       "ctaIndustries": "Explore industries",
-      "image": "Cranes at a port at dusk"
+      "image": "Cranes at a port at dusk",
+      "statement": "A diversified group, built on discipline"
     },
     "whoWeAre": {
       "eyebrow": "Who we are",
@@ -58,7 +59,8 @@
         "press": "Press",
         "partnership": "Partnership",
         "announcement": "Announcement"
-      }
+      },
+      "title": "Stories and progress from across the group"
     },
     "careers": {
       "eyebrow": "Discover more",
@@ -70,6 +72,54 @@
       "email": "Email address",
       "subscribe": "Subscribe",
       "soon": "Thank you. Newsletter sign-up opens soon; we have not stored your email."
+    },
+    "manifesto": {
+      "left": "Family-led\nsince 1992",
+      "right": "Built for\nthe long term"
+    },
+    "story": {
+      "title": "The story of Ghrghar",
+      "paragraphs": [
+        "Ghrghar Group is a family-led, multinational holding company. Since 1992 we have grown a portfolio of businesses across real estate, construction, agriculture, hospitality, automotive, logistics, trading and digital solutions.",
+        "Every one of them is built on integrity, disciplined leadership and long-term ownership.",
+        "Our mission is to drive sustainable growth and innovation, rooted in our cultural values and a commitment to excellence.",
+        "Our vision is to be a leading force in our industries, recognised for our values and for creating positive change.",
+        "We are headquartered in Dubai, with companies across North Africa, the Gulf and Europe."
+      ],
+      "link": "Our story"
+    },
+    "portfolio": {
+      "title": "Eighteen companies, nine industries",
+      "filter": "Industry",
+      "all": "All industries",
+      "view": "View company"
+    },
+    "people": {
+      "title": "The people and places of Ghrghar",
+      "chairmanName": "Our chairman",
+      "chairmanRole": "Chairman, Ghrghar Group",
+      "dubaiName": "Dubai",
+      "dubaiRole": "Headquarters, United Arab Emirates",
+      "tripoliName": "Tripoli",
+      "tripoliRole": "Real estate, Libya",
+      "scotlandName": "Scotland",
+      "scotlandRole": "Lodge Hill Farms, United Kingdom",
+      "dubaiAlt": "Ghrghar Group flag in front of the Dubai skyline",
+      "tripoliAlt": "Tripoli Hills residential development",
+      "scotlandAlt": "Fields at Lodge Hill Farms in Scotland"
+    },
+    "explore": {
+      "title": "There is more to the group than its companies",
+      "partners": "From distribution agreements to co-investment, we build long-term partnerships across our industries and markets.",
+      "careers": "Careers across five countries and nine industries.",
+      "sustainability": "How we look after the people, communities and places where we work.",
+      "partnersLabel": "Partners & Investors",
+      "careersLabel": "Careers",
+      "sustainabilityLabel": "Sustainability"
+    },
+    "newsletter": {
+      "title": "Follow the group's next chapter",
+      "imageAlt": "Cranes at a port at dusk"
     }
   },
   "Nav": {

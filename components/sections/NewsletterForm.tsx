@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
  * Newsletter field. Not connected yet (provider is an open question; wired in
  * phase 9), so it doesn't send or store anything and says so.
  */
-export function NewsletterForm() {
+export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("Home.careers");
   const [done, setDone] = useState(false);
 
@@ -21,22 +21,24 @@ export function NewsletterForm() {
     >
       <label
         htmlFor="newsletter-email"
-        className="mb-3 block font-label text-label uppercase"
+        className={
+          compact ? "sr-only" : "mb-3 block font-label text-label uppercase"
+        }
       >
         {t("newsletter")}
       </label>
-      <div className="flex border border-paper/60 bg-ink/20 backdrop-blur-sm focus-within:border-paper">
+      <div className="flex gap-1.5">
         <input
           id="newsletter-email"
           type="email"
           required
           autoComplete="email"
           placeholder={t("email")}
-          className="min-w-0 flex-1 bg-transparent px-4 py-3 text-small text-paper placeholder:text-paper/60 focus:outline-none"
+          className="min-w-0 flex-1 border border-paper/70 bg-ink/10 px-3 py-2 text-small text-paper backdrop-blur-sm transition-colors placeholder:text-paper/60 focus:border-paper focus:outline-none"
         />
         <button
           type="submit"
-          className="bg-paper px-5 font-label text-label text-ink uppercase transition-colors hover:bg-sand"
+          className="bg-paper px-3 font-label text-label text-ink uppercase transition-colors hover:bg-powder active:scale-[0.97]"
         >
           {t("subscribe")}
         </button>

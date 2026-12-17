@@ -187,6 +187,28 @@ export function MotionScope({ children }: { children: ReactNode }) {
             );
         }
 
+        // Parallax: elements drift at their own speed (large screens only).
+        if (window.matchMedia("(min-width: 64rem)").matches) {
+          for (const el of q("[data-m-speed]")) {
+            const speed = Number(el.dataset.mSpeed);
+            if (!speed) continue;
+            gsap.fromTo(
+              el,
+              { yPercent: -speed * 100 },
+              {
+                yPercent: speed * 100,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
+          }
+        }
+
         // Layout can shift once fonts and images settle.
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
       });

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Google_Sans, Inter } from "next/font/google";
+import { Inter, Marcellus } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
-import { Footer, Header, SkipLink } from "@/components/layout";
+import { Footer, Header, SkipLink, SmoothScroll } from "@/components/layout";
 import { motionBootScript } from "@/lib/motion/script";
 import { localeDirection, routing } from "@/i18n/routing";
 import "./globals.css";
@@ -17,12 +17,11 @@ const inter = Inter({
   display: "swap",
 });
 
-// Google Sans for small uppercase labels, eyebrows, tags and clocks.
-// Open-licensed on Google Fonts; also covers Arabic for the future RTL version.
-const googleSans = Google_Sans({
-  variable: "--font-google-sans",
+// Marcellus: a flared serif for all-caps display type.
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: "400",
   display: "swap",
 });
 
@@ -48,7 +47,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={localeDirection[locale] ?? "ltr"}
-      className={`${inter.variable} ${googleSans.variable} h-full antialiased`}
+      className={`${inter.variable} ${marcellus.variable} h-full antialiased`}
       // The boot script adds a `motion` class before hydration.
       suppressHydrationWarning
     >
@@ -57,6 +56,7 @@ export default async function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
+          <SmoothScroll />
           <SkipLink />
           <Header />
           <main

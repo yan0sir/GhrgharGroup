@@ -89,3 +89,14 @@ export const socials = [
 
 /** Used as the deterministic first render of the footer year (updated in the browser). */
 export const BUILD_YEAR = 2026;
+
+/** Photo shown beside each link in the site menu. */
+export const menuImages: Partial<Record<NavKey, string>> = {
+  about: "/images/home/hero-port.jpg",
+  leadership: "/images/home/chairman.jpg",
+  industries: "/images/industries/hero.jpg",
+  globalPresence: "/images/home/careers-flag-dubai.jpg",
+  sustainability: "/images/industries/agriculture.jpg",
+  news: "/images/news/ghargrow-alkorayef.jpg",
+  careers: "/images/home/partners-handshake.jpg",
+};

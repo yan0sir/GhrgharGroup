@@ -15,7 +15,7 @@ const timeFormat = (timeZone: string) =>
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
-  month: "short",
+  month: "long",
   year: "numeric",
   timeZone: clocks[0].timeZone,
 });
@@ -51,7 +51,7 @@ function useNow() {
 // Fixed 11px (smaller than other labels on desktop), like Varsity's topbar,
 // so all five cities fit beside the centred logo.
 const labelClasses =
-  "font-label text-[0.6875rem] leading-[1.3] font-medium tracking-[0.07em] whitespace-nowrap uppercase tabular-nums";
+  "font-label text-[0.6875rem] leading-[1.35] whitespace-nowrap tabular-nums";
 
 /** Live times for the group's cities (Varsity-style topbar). */
 export function Clocks({ className }: { className?: string }) {
@@ -61,7 +61,7 @@ export function Clocks({ className }: { className?: string }) {
   return (
     <ul
       aria-label={t("clocksLabel")}
-      className={cn("flex items-center gap-x-4", labelClasses, className)}
+      className={cn("flex items-center gap-x-3", labelClasses, className)}
     >
       {clocks.map((clock, i) => (
         <li
@@ -73,7 +73,7 @@ export function Clocks({ className }: { className?: string }) {
             i >= 3 && "hidden 2xl:flex",
           )}
         >
-          <span className="opacity-60">{clock.city}</span>
+          <span className="opacity-55">{clock.city}</span>
           <span className="inline-block w-[5ch]">
             {now ? timeFormat(clock.timeZone).format(now) : "--:--"}
           </span>
