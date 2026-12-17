@@ -1,18 +1,19 @@
 import { getTranslations } from "next-intl/server";
+import { ChairmanMessage } from "@/components/home/ChairmanMessage";
 import { CompanyPortfolio } from "@/components/home/CompanyPortfolio";
 import { ExploreBand } from "@/components/home/ExploreBand";
 import { HeroSequence } from "@/components/home/HeroSequence";
+import { IndustriesGrid } from "@/components/home/IndustriesGrid";
 import { Manifesto } from "@/components/home/Manifesto";
 import { NewsletterBand } from "@/components/home/NewsletterBand";
 import { NewsScatter } from "@/components/home/NewsScatter";
-import { PeopleCross } from "@/components/home/PeopleCross";
-import { Principles } from "@/components/home/Principles";
 import { ValueStack } from "@/components/home/ValueStack";
 import { MotionScope } from "@/components/layout";
 import {
   companies,
   heroKeywords,
   industries,
+  industriesWithCompanies,
   industryBySlug,
   latestArticles,
   values,
@@ -50,10 +51,20 @@ export default async function HomePage() {
         right={t("manifesto.right")}
         names={companies.map((c) => c.name)}
       />
-      <Principles
-        title={t("story.title")}
-        paragraphs={t.raw("story.paragraphs") as string[]}
-        link={{ href: routes.about, label: t("story.link") }}
+      <ChairmanMessage
+        eyebrow={t("chairman.eyebrow")}
+        title={t("chairman.title")}
+        quote={t.raw("chairman.quoteParts") as string[]}
+        signOff={{
+          role: t("chairman.role"),
+          portrait: {
+            src: "/images/home/chairman.jpg",
+            alt: t("chairman.imageAlt"),
+          },
+          // TODO(client): add the chairman's signature file, e.g.
+          // signature: { src: "/images/home/chairman-signature.png", alt: "" },
+        }}
+        link={{ href: routes.leadership, label: t("chairman.link") }}
       />
       <ValueStack
         values={values.filter((v) =>
@@ -78,46 +89,18 @@ export default async function HomePage() {
           view: t("portfolio.view"),
         }}
       />
-      <PeopleCross
-        title={t("people.title")}
-        tiles={[
-          {
-            href: routes.leadership,
-            name: t("people.chairmanName"),
-            role: t("people.chairmanRole"),
-            image: {
-              src: "/images/home/chairman.jpg",
-              alt: t("chairman.imageAlt"),
-            },
-          },
-          {
-            href: routes.globalPresence,
-            name: t("people.dubaiName"),
-            role: t("people.dubaiRole"),
-            image: {
-              src: "/images/home/careers-flag-dubai.jpg",
-              alt: t("people.dubaiAlt"),
-            },
-          },
-          {
-            href: "/companies/tripoli-hills",
-            name: t("people.tripoliName"),
-            role: t("people.tripoliRole"),
-            image: {
-              src: "/images/companies/tripoli-hills-1.jpg",
-              alt: t("people.tripoliAlt"),
-            },
-          },
-          {
-            href: "/companies/lodge-hill-farms",
-            name: t("people.scotlandName"),
-            role: t("people.scotlandRole"),
-            image: {
-              src: "/images/companies/lodge-hill-farms-1.jpg",
-              alt: t("people.scotlandAlt"),
-            },
-          },
-        ]}
+      <IndustriesGrid
+        title={t("industries.heading")}
+        all={{ href: routes.industries, label: t("industries.viewAll") }}
+        tiles={industriesWithCompanies().map((i) => ({
+          slug: i.slug,
+          name: i.name,
+          meta: t("industries.grid", {
+            count: i.companies.length,
+            countries: i.countries.join(", "),
+          }),
+          image: i.image,
+        }))}
       />
       <ExploreBand
         title={t("explore.title")}

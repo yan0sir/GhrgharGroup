@@ -36,7 +36,7 @@ export async function ChairmanFeature() {
               {...motion.reveal}
               className="font-label text-label uppercase opacity-70"
             >
-              {t("title")}
+              {t("role")}
             </figcaption>
             <Button
               {...motion.reveal}
