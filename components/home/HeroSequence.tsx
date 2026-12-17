@@ -307,12 +307,16 @@ export function HeroSequence({
           })}
         </ul>
 
-        <h1
-          data-headline
-          className="hero-headline pointer-events-none absolute bottom-5 left-(--gutter) max-w-[11ch] font-display text-[2.5rem] leading-[0.9] uppercase md:bottom-6 md:text-display-xl"
-        >
-          {headline}
-        </h1>
+        {/* The headline sits inside the bottom-left tile, above its label;
+            container units size it to the tile at every width. */}
+        <div className="@container pointer-events-none absolute start-0 bottom-0 flex h-1/3 w-1/2 items-end p-3 pb-10 md:h-1/2 md:w-1/3 md:p-4 md:pb-14">
+          <h1
+            data-headline
+            className="hero-headline font-display text-[min(13cqw,calc((50svh-1.75rem-5rem)/6))] leading-[0.92] uppercase max-md:text-[min(11.5cqw,calc((33svh-1.2rem-3.5rem)/6))]"
+          >
+            {headline}
+          </h1>
+        </div>
       </div>
 
       {/* After-layer: the statement and its chips. In motion mode it sits

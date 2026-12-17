@@ -56,13 +56,13 @@ export default async function HomePage() {
         title={t("chairman.title")}
         quote={t.raw("chairman.quoteParts") as string[]}
         signOff={{
+          name: t("chairman.name"),
           role: t("chairman.role"),
           portrait: {
             src: "/images/home/chairman.jpg",
             alt: t("chairman.imageAlt"),
           },
-          // TODO(client): add the chairman's signature file, e.g.
-          // signature: { src: "/images/home/chairman-signature.png", alt: "" },
+          signatureLabel: t("chairman.signature"),
         }}
         link={{ href: routes.leadership, label: t("chairman.link") }}
       />

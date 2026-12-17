@@ -33,14 +33,16 @@
       "eyebrow": "Chairman's message",
       "quote": "We are deeply grateful for what we have achieved, yet we remain focused on the possibilities ahead. Every milestone reflects our commitment to excellence, integrity and trust. Together, we will build a brighter future, delivering meaningful impact across industries, communities and generations.",
       "title": "A message from our chairman",
-      "imageAlt": "Portrait of the Chairman of Ghrghar Group",
+      "imageAlt": "Portrait of Ismail Ghrghar, Chairman of Ghrghar Group",
       "link": "Meet our leadership",
       "quoteParts": [
         "We are deeply grateful for what we have achieved, yet we remain focused on the possibilities ahead.",
         "Every milestone reflects our commitment to excellence, integrity and trust.",
         "Together, we will build a brighter future, delivering meaningful impact across industries, communities and generations."
       ],
-      "role": "Chairman, Ghrghar Group"
+      "role": "Chairman, Ghrghar Group",
+      "name": "Ismail Ghrghar",
+      "signature": "Signature of Ismail Ghrghar"
     },
     "presence": {
       "eyebrow": "Our locations",

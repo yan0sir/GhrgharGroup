@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Button } from "@/components/ui";
 import { Helix } from "./Helix";
+import { Signature } from "./Signature";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -16,10 +17,10 @@ type ChairmanMessageProps = {
   /** The message, one sentence or short paragraph per entry. */
   quote: string[];
   signOff: {
+    name: string;
     role: string;
     portrait: { src: string; alt: string };
-    /** The chairman's signature (image file from the client). */
-    signature?: { src: string; alt: string };
+    signatureLabel: string;
   };
   link: { href: string; label: string };
 };
@@ -126,9 +127,14 @@ export function ChairmanMessage({
             ))}
           </blockquote>
 
+          <Signature
+            label={signOff.signatureLabel}
+            className="mt-8 h-auto w-[min(26rem,90%)]"
+          />
+
           <figcaption
             data-signoff
-            className="mt-12 flex items-end gap-5 border-t border-line pt-6"
+            className="mt-6 flex items-center gap-5 border-t border-line pt-6"
           >
             <span className="relative size-16 shrink-0 overflow-hidden bg-mist md:size-20">
               <Image
@@ -139,17 +145,11 @@ export function ChairmanMessage({
                 className="object-cover object-top"
               />
             </span>
-            <span className="flex flex-col gap-2">
-              {signOff.signature && (
-                <Image
-                  src={signOff.signature.src}
-                  alt={signOff.signature.alt}
-                  width={220}
-                  height={80}
-                  className="h-12 w-auto md:h-14"
-                />
-              )}
-              <span className="font-label text-label uppercase">
+            <span className="flex flex-col gap-1">
+              <span className="font-display text-h3 uppercase">
+                {signOff.name}
+              </span>
+              <span className="font-label text-label uppercase opacity-60">
                 {signOff.role}
               </span>
             </span>
