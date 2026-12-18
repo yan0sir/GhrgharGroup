@@ -7,16 +7,16 @@ import { useId, useRef } from "react";
 import { cn } from "@/lib/cn";
 import {
   signatureFill,
-  signatureStrokes,
+  signaturePen,
   signatureViewBox,
 } from "./signature-path";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * The chairman's signature, signed in front of the reader: a thick pen traces
- * each outline of the mark from left to right inside a mask, so the ink
- * appears stroke by stroke when the signature scrolls into view.
+ * The chairman's signature, signed in front of the reader. A pen inside a
+ * mask follows the route a hand would take: the letters join up, the pen
+ * lifts and pauses between strokes, and the i is dotted after the word.
  */
 export function Signature({
   label,
@@ -35,8 +35,6 @@ export function Signature({
         "[data-pen]",
         root.current,
       );
-      const lengths = strokes.map((p) => p.getTotalLength());
-      const total = lengths.reduce((a, b) => a + b, 0);
       gsap.set(strokes, { strokeDashoffset: 1 });
 
       const tl = gsap.timeline({
@@ -50,13 +48,17 @@ export function Signature({
           },
         },
       });
+      // A steady hand: each stroke takes time in proportion to its length,
+      // easing in as the pen lands and out as it lifts.
+      const SPEED = 1500; // signature units per second
       strokes.forEach((p, i) => {
         tl.to(p, {
           strokeDashoffset: 0,
-          // Long strokes take longer, like a real pen; ~2.6s in all.
-          duration: Math.max(0.12, (lengths[i] / total) * 2.6),
-          ease: "power1.inOut",
+          duration: Math.max(0.12, p.getTotalLength() / SPEED),
+          ease: "sine.inOut",
         });
+        if (signaturePen[i].pause)
+          tl.to({}, { duration: signaturePen[i].pause });
       });
     },
     { scope: root },
@@ -80,7 +82,7 @@ export function Signature({
         width={1365}
         height={768}
       >
-        {signatureStrokes.map((d) => (
+        {signaturePen.map(({ d }) => (
           <path
             key={d.slice(0, 24)}
             data-pen
@@ -88,7 +90,7 @@ export function Signature({
             pathLength={1}
             fill="none"
             stroke="#fff"
-            strokeWidth={26}
+            strokeWidth={18}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray="1 1"
