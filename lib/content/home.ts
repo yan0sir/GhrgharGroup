@@ -23,6 +23,25 @@ export const stats: Stat[] = [
   },
 ];
 
+// The three figures in the hero's coloured blocks.
+export const heroStats: Stat[] = [
+  {
+    value: "5",
+    label: "Countries",
+    caption: "The UAE, Libya, Egypt, the UK and France",
+  },
+  {
+    value: "18",
+    label: "Companies",
+    caption: "Operating businesses across nine industries",
+  },
+  {
+    value: "30+",
+    label: "Years of experience",
+    caption: "A family-led enterprise since 1992",
+  },
+];
+
 // Condensed from ghrghar.com/about.
 export const values: Value[] = [
   {
@@ -65,11 +84,11 @@ export const values: Value[] = [
  * where the six menu tiles land as they shrink.
  */
 export const heroKeywords = [
-  "Integrity",
+  "5 countries",
   "Real estate",
-  "Dubai",
+  "18 companies",
   "Agriculture",
-  "Tripoli",
+  "30+ years",
   "Logistics",
   "Since 1992",
   "Cairo",

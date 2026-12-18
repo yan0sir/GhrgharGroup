@@ -11,6 +11,7 @@ import { MotionScope } from "@/components/layout";
 import {
   companies,
   heroKeywords,
+  heroStats,
   industriesWithCompanies,
   latestArticles,
   values,
@@ -29,6 +30,7 @@ export default async function HomePage() {
         statement={t("hero.statement")}
         image={{ src: "/images/home/hero-port.jpg", alt: t("hero.image") }}
         words={heroKeywords}
+        stats={heroStats}
       />
       <Manifesto
         left={t("manifesto.left")}

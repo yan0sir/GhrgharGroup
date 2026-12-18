@@ -17,6 +17,8 @@ type HeroSequenceProps = {
   image: { src: string; alt: string };
   /** Words on the chips; the first six are where the tiles land. */
   words: string[];
+  /** Figures shown in the coloured blocks, in order. */
+  stats: { value: string; label: string; caption: string }[];
 };
 
 // The six blocks of the grid, in reading order (3×2 from tablets). Ticked
@@ -69,6 +71,7 @@ export function HeroSequence({
   statement,
   image,
   words,
+  stats,
 }: HeroSequenceProps) {
   const root = useRef<HTMLElement>(null);
 
@@ -84,6 +87,7 @@ export function HeroSequence({
       const tileEls = q("[data-tile]");
       const lines = q("[data-gridline]");
       const tileWords = q("[data-tile-word]");
+      const statEls = q("[data-stat]");
       const chips = q("[data-chip]");
       const ticked = tileEls.filter((_, i) => TICKED[i]);
       const blank = tileEls.filter((_, i) => !TICKED[i]);
@@ -122,7 +126,7 @@ export function HeroSequence({
         scrollTrigger: {
           trigger: el,
           start: "top top+=56",
-          end: () => `+=${window.innerHeight * 3.6}`,
+          end: () => `+=${window.innerHeight * 4.2}`,
           pin: true,
           // The parent is a flex column, where pinSpacing defaults to off.
           pinSpacing: true,
@@ -158,13 +162,25 @@ export function HeroSequence({
           stagger: { each: 0.12, from: "random" },
         },
         0.8,
-      ).to(tileWords, { opacity: 1, duration: 0.2 }, 1.35);
+      ).fromTo(
+        statEls,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, ease: "power2.out" },
+        1.15,
+      );
+
+      // The figures hold, then make way as the blocks start to shrink.
+      tl.to(statEls, { opacity: 0, duration: 0.15 }, 2.0).to(
+        tileWords,
+        { opacity: 1, duration: 0.15 },
+        2.85,
+      );
 
       // 3. The photo and grid go; coloured blocks shrink into chips.
-      tl.to(q("[data-photo]"), { opacity: 0, duration: 0.5 }, 1.45)
-        .to(lines, { opacity: 0, duration: 0.3 }, 1.45)
-        .to(stage, { backgroundColor: "#ffffff", duration: 0.5 }, 1.45)
-        .set(blank, { autoAlpha: 0 }, 1.95);
+      tl.to(q("[data-photo]"), { opacity: 0, duration: 0.5 }, 2.05)
+        .to(lines, { opacity: 0, duration: 0.3 }, 2.05)
+        .to(stage, { backgroundColor: "#ffffff", duration: 0.5 }, 2.05)
+        .set(blank, { autoAlpha: 0 }, 2.55);
       ticked.forEach((tile, i) => {
         const chip = landing[i];
         tl.to(
@@ -177,10 +193,10 @@ export function HeroSequence({
             duration: 1,
             ease: "power3.inOut",
           },
-          1.5 + i * 0.06,
+          2.1 + i * 0.06,
         );
       });
-      tl.set(ticked, { autoAlpha: 0 }, 2.7).set(landing, { autoAlpha: 1 }, 2.7);
+      tl.set(ticked, { autoAlpha: 0 }, 3.3).set(landing, { autoAlpha: 1 }, 3.3);
 
       // 4. The statement rises; more chips join and everything drifts.
       tl.to(
@@ -191,7 +207,7 @@ export function HeroSequence({
           duration: 0.6,
           ease: "power3.out",
         },
-        2.35,
+        2.95,
       )
         .to(
           moreChips,
@@ -202,7 +218,7 @@ export function HeroSequence({
             stagger: { each: 0.035, from: "random" },
             ease: "back.out(2)",
           },
-          2.3,
+          2.9,
         )
         .to(
           chips,
@@ -210,7 +226,7 @@ export function HeroSequence({
             y: (i: number) => -(30 + (i % 5) * 28),
             duration: 1.3,
           },
-          2.7,
+          3.3,
         )
         .to({}, { duration: 0.2 });
 
@@ -244,6 +260,10 @@ export function HeroSequence({
         <ul aria-hidden className="absolute inset-0">
           {TICKED.map((tick, i) => {
             const s = swatch(i);
+            // The n-th ticked block shows the n-th figure.
+            const stat = tick
+              ? stats[TICKED.slice(0, i).filter(Boolean).length]
+              : undefined;
             return (
               <li
                 key={i}
@@ -263,6 +283,25 @@ export function HeroSequence({
                   className="absolute inset-0 opacity-0"
                   style={{ backgroundColor: tick ? s.bg : "#ffffff" }}
                 />
+                {stat && (
+                  <span
+                    data-stat
+                    className="absolute inset-0 flex flex-col p-4 opacity-0 md:p-6"
+                    style={{ color: s.fg }}
+                  >
+                    <span className="font-display text-[clamp(2.75rem,1.5rem+4vw,6rem)] leading-none">
+                      {stat.value}
+                    </span>
+                    <span className="mt-auto border-t border-current/30 pt-3 md:pt-4">
+                      <span className="block text-[clamp(1rem,0.8rem+0.8vw,1.75rem)] leading-tight">
+                        {stat.label}
+                      </span>
+                      <span className="mt-1.5 block text-[0.8125rem] leading-snug opacity-80 max-md:hidden">
+                        {stat.caption}
+                      </span>
+                    </span>
+                  </span>
+                )}
                 {tick && (
                   <span
                     data-tile-word
