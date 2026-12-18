@@ -24,7 +24,7 @@
       "intro": "Nine industries, eighteen companies, five countries. Each business is run for the long term.",
       "viewAll": "View all companies",
       "companies": "{count, plural, one {# company} other {# companies}}",
-      "grid": "{count, plural, one {# company} other {# companies}} · {countries}"
+      "allIndustries": "All industries"
     },
     "values": {
       "eyebrow": "Mission, vision and values"

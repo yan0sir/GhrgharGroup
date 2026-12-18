@@ -72,14 +72,10 @@ export default async function HomePage() {
       />
       <IndustriesGrid
         title={t("industries.heading")}
-        all={{ href: routes.industries, label: t("industries.viewAll") }}
+        all={{ href: routes.industries, label: t("industries.allIndustries") }}
         tiles={industriesWithCompanies().map((i) => ({
           slug: i.slug,
           name: i.name,
-          meta: t("industries.grid", {
-            count: i.companies.length,
-            countries: i.countries.join(", "),
-          }),
           image: i.image,
         }))}
       />
