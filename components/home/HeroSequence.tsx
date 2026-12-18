@@ -6,24 +6,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { useRef } from "react";
-import { Icon } from "@/components/ui";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { swatch } from "@/lib/palette";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-export type HeroTile = { href: string; label: string };
-
 type HeroSequenceProps = {
   headline: string;
   statement: string;
   image: { src: string; alt: string };
-  /** Six navigation tiles over the photo. */
-  tiles: HeroTile[];
   /** Words on the chips; the first six are where the tiles land. */
   words: string[];
 };
+
+// The six blocks of the grid, in reading order (3×2 from tablets). Ticked
+// blocks flood with colour and become chips; the others turn the colour of
+// the page and drop away.
+const TICKED = [true, false, true, false, true, false];
 
 // Chip positions in % of the stage, clear of the centred statement. The
 // first six are the tiles' landing spots, near where each tile starts.
@@ -55,20 +54,20 @@ const CHIP_POSITIONS: [number, number][] = [
 ];
 
 /**
- * The home page opening, after Varsity's: a photo split into six menu tiles
- * with the headline over it. Scrolling pins the stage; the tiles fill with
- * colour one by one, the headline leaves, the photo fades, and the tiles
+ * The home page opening: a clear photo with the headline over it. Scrolling
+ * pins the stage; the headline leaves and grid lines draw across the photo,
+ * splitting it into six blocks. Three flood with colour while the others
+ * turn the colour of the page; the photo fades, and the coloured blocks
  * shrink into chips that scatter round the group's statement as more chips
  * join and drift.
  *
- * Without JS or with reduced motion it is two plain blocks: the tile grid,
- * then the statement among its chips.
+ * Without JS or with reduced motion it is two plain blocks: the photo under
+ * its grid, then the statement among its chips.
  */
 export function HeroSequence({
   headline,
   statement,
   image,
-  tiles,
   words,
 }: HeroSequenceProps) {
   const root = useRef<HTMLElement>(null);
@@ -83,12 +82,14 @@ export function HeroSequence({
       const stage = q("[data-stage]")[0];
       const after = q("[data-after]")[0];
       const tileEls = q("[data-tile]");
-      const fills = q("[data-fill]");
-      const tileText = q("[data-tile-text]");
+      const lines = q("[data-gridline]");
       const tileWords = q("[data-tile-word]");
       const chips = q("[data-chip]");
-      const tileChips = chips.slice(0, tileEls.length);
-      const moreChips = chips.slice(tileEls.length);
+      const ticked = tileEls.filter((_, i) => TICKED[i]);
+      const blank = tileEls.filter((_, i) => !TICKED[i]);
+      // Each ticked block lands on its own chip; the rest pop in later.
+      const landing = chips.filter((_, i) => i < tileEls.length && TICKED[i]);
+      const moreChips = chips.filter((c) => !landing.includes(c));
 
       const split = SplitText.create(q("[data-headline]"), {
         type: "lines",
@@ -99,7 +100,7 @@ export function HeroSequence({
         mask: "lines",
       });
 
-      // On load: headline lines rise, tile labels fade in.
+      // On load: the headline lines rise over the clear photo.
       gsap.set(q("[data-headline]"), { visibility: "visible" });
       gsap.from(split.lines, {
         yPercent: 110,
@@ -108,17 +109,10 @@ export function HeroSequence({
         ease: "expo.out",
         delay: 0.15,
       });
-      gsap.from(tileText, {
-        opacity: 0,
-        y: 12,
-        duration: 1,
-        stagger: 0.06,
-        ease: "expo.out",
-        delay: 0.5,
-      });
 
+      gsap.set(lines, { scale: 0 });
       gsap.set(after, { autoAlpha: 1 });
-      gsap.set(tileChips, { autoAlpha: 0 });
+      gsap.set(landing, { autoAlpha: 0 });
       gsap.set(moreChips, { autoAlpha: 0, scale: 0.6 });
       gsap.set(splitStatement.lines, { yPercent: 110 });
       gsap.set(q("[data-statement]"), { visibility: "visible" });
@@ -128,7 +122,7 @@ export function HeroSequence({
         scrollTrigger: {
           trigger: el,
           start: "top top+=56",
-          end: () => `+=${window.innerHeight * 3.2}`,
+          end: () => `+=${window.innerHeight * 3.6}`,
           pin: true,
           // The parent is a flex column, where pinSpacing defaults to off.
           pinSpacing: true,
@@ -137,7 +131,7 @@ export function HeroSequence({
         },
       });
 
-      // 1. Colour floods the tiles; the headline leaves.
+      // 1. The headline leaves and the grid draws across the photo.
       // `y` here, `yPercent` on load: separate properties, so the two
       // tweens never fight over the same value.
       tl.to(
@@ -149,25 +143,30 @@ export function HeroSequence({
           ease: "power2.in",
         },
         0,
-      )
-        .to(
-          fills,
-          {
-            opacity: 1,
-            duration: 0.35,
-            stagger: { each: 0.13, from: "random" },
-          },
-          0.1,
-        )
-        .to(q("[data-shade]"), { opacity: 0.55, duration: 0.6 }, 0.1)
-        .to(tileText, { opacity: 0, duration: 0.2 }, 0.85);
+      ).to(
+        lines,
+        { scale: 1, duration: 0.55, stagger: 0.08, ease: "power2.inOut" },
+        0.15,
+      );
 
-      // 2. The photo goes; tiles shrink into chips.
-      tl.to(q("[data-photo]"), { opacity: 0, duration: 0.5 }, 1.05)
-        .to(q("[data-shade]"), { opacity: 0, duration: 0.5 }, 1.05)
-        .to(stage, { backgroundColor: "#ffffff", duration: 0.6 }, 1.05);
-      tileEls.forEach((tile, i) => {
-        const chip = tileChips[i];
+      // 2. Ticked blocks flood with colour; the rest turn the page colour.
+      tl.to(
+        q("[data-fill]"),
+        {
+          opacity: 1,
+          duration: 0.35,
+          stagger: { each: 0.12, from: "random" },
+        },
+        0.8,
+      ).to(tileWords, { opacity: 1, duration: 0.2 }, 1.35);
+
+      // 3. The photo and grid go; coloured blocks shrink into chips.
+      tl.to(q("[data-photo]"), { opacity: 0, duration: 0.5 }, 1.45)
+        .to(lines, { opacity: 0, duration: 0.3 }, 1.45)
+        .to(stage, { backgroundColor: "#ffffff", duration: 0.5 }, 1.45)
+        .set(blank, { autoAlpha: 0 }, 1.95);
+      ticked.forEach((tile, i) => {
+        const chip = landing[i];
         tl.to(
           tile,
           {
@@ -175,18 +174,15 @@ export function HeroSequence({
             top: () => chip.offsetTop,
             width: () => chip.offsetWidth,
             height: () => chip.offsetHeight,
-            borderColor: "rgba(255,255,255,0)",
             duration: 1,
             ease: "power3.inOut",
           },
-          1 + i * 0.05,
+          1.5 + i * 0.06,
         );
       });
-      tl.to(tileWords, { opacity: 1, duration: 0.15 }, 1.9)
-        .set(tileEls, { autoAlpha: 0 }, 2.3)
-        .set(tileChips, { autoAlpha: 1 }, 2.3);
+      tl.set(ticked, { autoAlpha: 0 }, 2.7).set(landing, { autoAlpha: 1 }, 2.7);
 
-      // 3. The statement rises; more chips join and everything drifts.
+      // 4. The statement rises; more chips join and everything drifts.
       tl.to(
         splitStatement.lines,
         {
@@ -195,7 +191,7 @@ export function HeroSequence({
           duration: 0.6,
           ease: "power3.out",
         },
-        1.95,
+        2.35,
       )
         .to(
           moreChips,
@@ -206,7 +202,7 @@ export function HeroSequence({
             stagger: { each: 0.035, from: "random" },
             ease: "back.out(2)",
           },
-          1.9,
+          2.3,
         )
         .to(
           chips,
@@ -214,7 +210,7 @@ export function HeroSequence({
             y: (i: number) => -(30 + (i % 5) * 28),
             duration: 1.3,
           },
-          2.3,
+          2.7,
         )
         .to({}, { duration: 0.2 });
 
@@ -243,26 +239,16 @@ export function HeroSequence({
           />
           <div className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-ink/10" />
         </div>
-        <div
-          data-shade
-          className="pointer-events-none absolute inset-0 bg-ink opacity-0"
-        />
-
-        {/* Navigation tiles: 2×3 on phones, 3×2 from tablets */}
-        <ul className="absolute inset-0">
-          {tiles.map((tile, i) => {
+        {/* Six blocks: 2×3 on phones, 3×2 from tablets. No borders: the grid
+            is drawn by the lines below. */}
+        <ul aria-hidden className="absolute inset-0">
+          {TICKED.map((tick, i) => {
             const s = swatch(i);
             return (
               <li
-                key={tile.href}
+                key={i}
                 data-tile
-                className={cn(
-                  "hero-tile absolute overflow-hidden border-paper/70",
-                  "h-1/3 w-1/2 md:h-1/2 md:w-1/3",
-                  i % 2 === 0 ? "border-e" : "max-md:border-e-0 md:border-e",
-                  i % 3 === 2 && "md:border-e-0",
-                  "border-b",
-                )}
+                className="hero-tile absolute h-1/3 w-1/2 overflow-hidden md:h-1/2 md:w-1/3"
                 style={
                   {
                     "--col": i % 3,
@@ -275,41 +261,53 @@ export function HeroSequence({
                 <span
                   data-fill
                   className="absolute inset-0 opacity-0"
-                  style={{ backgroundColor: s.bg }}
+                  style={{ backgroundColor: tick ? s.bg : "#ffffff" }}
                 />
-                <span
-                  data-tile-word
-                  aria-hidden
-                  className="absolute inset-0 grid place-items-center font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase opacity-0"
-                  style={{ color: s.fg }}
-                >
-                  {words[i]}
-                </span>
-                <Link
-                  href={tile.href}
-                  className="group/tile absolute inset-0 flex items-end justify-between p-3 transition-colors duration-300 hover:bg-ink/25 md:p-4"
-                >
+                {tick && (
                   <span
-                    data-tile-text
-                    className="font-label text-label uppercase"
+                    data-tile-word
+                    className="absolute inset-0 grid place-items-center font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase opacity-0"
+                    style={{ color: s.fg }}
                   >
-                    {tile.label}
+                    {words[i]}
                   </span>
-                  <span data-tile-text>
-                    <Icon
-                      name="arrow-right"
-                      className="size-4 transition-transform duration-300 ease-out-expo group-hover/tile:translate-x-1 rtl:-scale-x-100"
-                    />
-                  </span>
-                </Link>
+                )}
               </li>
             );
           })}
         </ul>
 
-        {/* The headline sits inside the bottom-left tile, above its label;
-            container units size it to the tile at every width. */}
-        <div className="@container pointer-events-none absolute start-0 bottom-0 flex h-1/3 w-1/2 items-end p-3 pb-10 md:h-1/2 md:w-1/3 md:p-4 md:pb-14">
+        {/* Grid lines, drawn in on scroll */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <span
+            data-gridline
+            className="absolute inset-y-0 start-1/2 w-px origin-top bg-paper/70 md:hidden"
+          />
+          <span
+            data-gridline
+            className="absolute inset-x-0 top-1/3 h-px origin-[0_0] bg-paper/70 md:hidden"
+          />
+          <span
+            data-gridline
+            className="absolute inset-x-0 top-2/3 h-px origin-[0_0] bg-paper/70 md:hidden"
+          />
+          <span
+            data-gridline
+            className="absolute inset-y-0 start-1/3 hidden w-px origin-top bg-paper/70 md:block"
+          />
+          <span
+            data-gridline
+            className="absolute inset-y-0 start-2/3 hidden w-px origin-bottom bg-paper/70 md:block"
+          />
+          <span
+            data-gridline
+            className="absolute inset-x-0 top-1/2 hidden h-px origin-[0_0] bg-paper/70 md:block"
+          />
+        </div>
+
+        {/* The headline fits the bottom-left block; container units size it
+            to the block at every width. */}
+        <div className="@container pointer-events-none absolute start-0 bottom-0 flex h-1/3 w-1/2 items-end p-3 pb-6 md:h-1/2 md:w-1/3 md:p-4 md:pb-8">
           <h1
             data-headline
             className="hero-headline font-display text-[min(13cqw,calc((50svh-1.75rem-5rem)/6))] leading-[0.92] uppercase max-md:text-[min(11.5cqw,calc((33svh-1.2rem-3.5rem)/6))]"

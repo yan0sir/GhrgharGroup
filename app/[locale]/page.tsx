@@ -21,18 +21,6 @@ import { routes } from "@/lib/site";
 // messages/en.json until Sanity (phase 4).
 export default async function HomePage() {
   const t = await getTranslations("Home");
-  const nav = await getTranslations("Nav");
-
-  const tiles = (
-    [
-      "about",
-      "industries",
-      "leadership",
-      "globalPresence",
-      "news",
-      "contact",
-    ] as const
-  ).map((key) => ({ href: routes[key], label: nav(key) }));
 
   return (
     <MotionScope>
@@ -40,7 +28,6 @@ export default async function HomePage() {
         headline={t("hero.headline")}
         statement={t("hero.statement")}
         image={{ src: "/images/home/hero-port.jpg", alt: t("hero.image") }}
-        tiles={tiles}
         words={heroKeywords}
       />
       <Manifesto
