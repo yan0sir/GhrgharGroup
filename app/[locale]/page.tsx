@@ -73,11 +73,15 @@ export default async function HomePage() {
       <IndustriesGrid
         title={t("industries.heading")}
         all={{ href: routes.industries, label: t("industries.allIndustries") }}
-        tiles={industriesWithCompanies().map((i) => ({
-          slug: i.slug,
-          name: i.name,
-          image: i.image,
-        }))}
+        // The four industries with the most companies.
+        tiles={industriesWithCompanies()
+          .toSorted((a, b) => b.companies.length - a.companies.length)
+          .slice(0, 4)
+          .map((i) => ({
+            slug: i.slug,
+            name: i.name,
+            image: i.image,
+          }))}
       />
       <ExploreBand
         title={t("explore.title")}

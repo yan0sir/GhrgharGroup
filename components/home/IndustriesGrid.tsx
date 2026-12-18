@@ -10,22 +10,24 @@ export type IndustryTile = {
   image: { src: string; alt: string };
 };
 
-// Desktop placement on a 3×4 grid: photo tiles around the title in the
-// centre of the second row, with the last tile centred on its own row.
+// Desktop placement on a 3×3 grid: four photo tiles in a cross round the
+// title in the centre, with plain cards in the corners.
 const SPOTS = [
-  "lg:col-start-1 lg:row-start-1",
   "lg:col-start-2 lg:row-start-1",
-  "lg:col-start-3 lg:row-start-1",
   "lg:col-start-1 lg:row-start-2",
   "lg:col-start-3 lg:row-start-2",
-  "lg:col-start-1 lg:row-start-3",
   "lg:col-start-2 lg:row-start-3",
+];
+const CORNERS = [
+  "lg:col-start-1 lg:row-start-1",
+  "lg:col-start-3 lg:row-start-1",
+  "lg:col-start-1 lg:row-start-3",
   "lg:col-start-3 lg:row-start-3",
-  "lg:col-start-2 lg:row-start-4",
 ];
 
 /**
- * The industries as a wall of photo tiles around a centred title. Each tile
+ * Four industries as photo tiles in a cross round a centred title, with
+ * plain cards in the corners. Each tile
  * is labelled bottom-left with its name; on hover it floods with its own
  * brand colour, a rule draws across and an arrow appears.
  */
@@ -57,19 +59,10 @@ export function IndustriesGrid({
           </Link>
         </li>
 
-        {tiles.map((tile, i) => {
+        {tiles.slice(0, SPOTS.length).map((tile, i) => {
           const s = swatch(i);
           return (
-            <li
-              key={tile.slug}
-              className={cn(
-                SPOTS[i],
-                // An odd last tile spans both columns on tablets.
-                i === tiles.length - 1 &&
-                  tiles.length % 2 === 1 &&
-                  "sm:col-span-2 lg:col-span-1",
-              )}
-            >
+            <li key={tile.slug} className={SPOTS[i]}>
               <Link
                 href={`/industries/${tile.slug}`}
                 className="group/tile relative isolate flex aspect-[3/2] flex-col justify-end overflow-hidden bg-ink p-3 text-paper transition-colors duration-500 hover:text-(--tile-fg) focus-visible:text-(--tile-fg) md:p-4"
@@ -107,15 +100,9 @@ export function IndustriesGrid({
           );
         })}
 
-        {/* Empty corners either side of the last tile, as in the reference. */}
-        <li
-          aria-hidden
-          className="hidden lg:col-start-1 lg:row-start-4 lg:block"
-        />
-        <li
-          aria-hidden
-          className="hidden lg:col-start-3 lg:row-start-4 lg:block"
-        />
+        {CORNERS.map((spot) => (
+          <li key={spot} aria-hidden className={cn("hidden lg:block", spot)} />
+        ))}
       </ul>
     </section>
   );
