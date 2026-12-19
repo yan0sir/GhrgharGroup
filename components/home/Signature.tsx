@@ -14,13 +14,16 @@ import {
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Seconds to write the whole signature. */
-const WRITE_TIME = 4.2;
+const WRITE_TIME = 2.6;
+/** Seconds the finished signature stays before it is written again. */
+const HOLD_TIME = 3;
 
 /**
  * The chairman's signature, written in front of the reader in one unbroken
  * movement. A fine pen tip travels the route a hand would take and the real
  * ink, with its own thick and thin strokes, appears behind it. The pace is
  * even throughout, easing only as the hand sets off and comes to rest.
+ * Once signed it stays a few seconds, fades and is written again.
  */
 export function Signature({
   label,
@@ -53,17 +56,28 @@ export function Signature({
       }
 
       // ...then play that whole run with one gentle ease, like a hand that
-      // starts and finishes softly.
-      gsap.to(write, {
-        progress: 1,
-        duration: WRITE_TIME,
-        ease: "sine.inOut",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          once: true,
-        },
-      });
+      // starts and finishes softly. Hold, fade, clear and sign again, for as
+      // long as the signature is on screen.
+      const ink = el.querySelector("[data-ink]");
+      gsap
+        .timeline({
+          repeat: -1,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            end: "bottom top",
+            toggleActions: "play pause resume pause",
+          },
+        })
+        .to(write, { progress: 1, duration: WRITE_TIME, ease: "sine.inOut" })
+        .to(
+          ink,
+          { opacity: 0, duration: 0.4, ease: "power1.in" },
+          `+=${HOLD_TIME}`,
+        )
+        .set(write, { progress: 0 })
+        .set(ink, { opacity: 1 })
+        .to({}, { duration: 0.2 });
     },
     { scope: root },
   );
@@ -102,7 +116,12 @@ export function Signature({
           />
         ))}
       </mask>
-      <path d={signatureFill} fill="currentColor" mask={`url(#${maskId})`} />
+      <path
+        data-ink
+        d={signatureFill}
+        fill="currentColor"
+        mask={`url(#${maskId})`}
+      />
     </svg>
   );
 }
