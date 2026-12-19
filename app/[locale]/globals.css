@@ -108,6 +108,13 @@
   :root {
     /* Page gutter, 20px mobile → 40px desktop (also used by container-site) */
     --gutter: clamp(1.25rem, 0.787rem + 2.058vw, 2.5rem);
+    /* Sticky header: the top bar, plus the menu links row on desktop. */
+    --header-h: 3.5rem;
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 6rem;
+    }
   }
 
   /* Lenis smooth scrolling */
@@ -239,7 +246,7 @@
 }
 /* With motion, the statement layer sits over the pinned stage. */
 html.motion .hero-sequence {
-  height: calc(100svh - 3.5rem);
+  height: calc(100svh - var(--header-h));
   overflow: hidden;
 }
 html.motion .hero-after {

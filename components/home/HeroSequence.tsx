@@ -125,7 +125,10 @@ export function HeroSequence({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: el,
-          start: "top top+=56",
+          // Pin just under the sticky header, whose height changes with the
+          // screen (the menu links row shows on desktop).
+          start: () =>
+            `top top+=${document.querySelector("header")?.offsetHeight ?? 56}`,
           end: () => `+=${window.innerHeight * 4.2}`,
           pin: true,
           // The parent is a flex column, where pinSpacing defaults to off.
@@ -242,7 +245,7 @@ export function HeroSequence({
     <section ref={root} className="hero-sequence relative">
       <div
         data-stage
-        className="relative h-[calc(100svh-3.5rem)] overflow-hidden bg-ink text-paper"
+        className="relative h-[calc(100svh-var(--header-h))] overflow-hidden bg-ink text-paper"
       >
         <div data-photo className="absolute inset-0">
           <Image

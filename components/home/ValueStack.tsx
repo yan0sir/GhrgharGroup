@@ -40,7 +40,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 /** A large number sitting on a hairline rule, top end of a column. */
 function Numeral({ i }: { i: number }) {
   return (
-    <div className="flex items-start justify-end border-b border-sand/50 pb-4">
+    <div className="flex items-start justify-end border-b border-ink/20 pb-4">
       <span className="font-sans text-[clamp(3.5rem,2.6rem+3vw,5.5rem)] leading-none font-light tabular-nums">
         {num(i)}
       </span>
@@ -65,8 +65,8 @@ export function ValueStack({
   const last = rest[rest.length - 1];
 
   return (
-    <section className="flex min-h-svh flex-col bg-midnight px-(--gutter) pt-[calc(3.5rem+clamp(1.25rem,0.8rem+1.5vw,2.25rem))] pb-(--gutter) text-sand">
-      <div className="border-b border-sand/50 pb-[clamp(1rem,0.6rem+1.2vw,1.75rem)]">
+    <section className="flex min-h-svh flex-col bg-mist px-(--gutter) pt-[calc(var(--header-h)+clamp(1rem,0.6rem+1vw,1.5rem))] pb-(--gutter) text-ink">
+      <div className="border-b border-ink/20 pb-[clamp(1rem,0.6rem+1.2vw,1.75rem)]">
         <h2
           data-m-lines
           className="max-w-[18ch] font-display text-display-md uppercase"
@@ -117,7 +117,7 @@ export function ValueStack({
           <article
             key={v.key}
             style={grow(1)}
-            className={`flex flex-col border-t border-sand/50 py-8 lg:border-s lg:border-t-0 lg:px-6 lg:py-0 ${COL}`}
+            className={`flex flex-col border-t border-ink/20 py-8 lg:border-s lg:border-t-0 lg:px-6 lg:py-0 ${COL}`}
           >
             <Numeral i={k + 1} />
             <div className="mt-5">
@@ -129,7 +129,7 @@ export function ValueStack({
             <Link
               href={link.href}
               aria-label={`${v.title}: ${link.label}`}
-              className="mt-10 grid size-7 place-items-center self-center rounded-full bg-sand text-midnight transition-transform hover:scale-110 lg:mt-auto rtl:-scale-x-100"
+              className="mt-10 grid size-7 place-items-center self-center rounded-full bg-navy text-paper transition-transform hover:scale-110 lg:mt-auto rtl:-scale-x-100"
             >
               <Icon name="arrow-right" className="size-3.5" />
             </Link>
@@ -139,9 +139,9 @@ export function ValueStack({
         {/* Light photo card, inset after a last rule. */}
         <div
           style={grow(1.2)}
-          className={`border-t border-sand/50 pt-6 lg:border-s lg:border-t-0 lg:ps-3 lg:pt-0 ${COL}`}
+          className={`border-t border-ink/20 pt-6 lg:border-s lg:border-t-0 lg:ps-3 lg:pt-0 ${COL}`}
         >
-          <article className="flex h-full flex-col bg-sand p-2 text-midnight">
+          <article className="flex h-full flex-col bg-navy p-2 text-paper">
             <div
               data-m-image
               className="relative aspect-[4/3] overflow-hidden bg-ink lg:aspect-auto lg:min-h-[16rem] lg:flex-[1_1_0]"

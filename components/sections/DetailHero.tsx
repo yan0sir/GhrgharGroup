@@ -28,7 +28,7 @@ export function DetailHero({
     <>
       <section
         {...motion.hero}
-        className="relative isolate flex h-[min(calc(100svh-3.5rem),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden bg-ink text-paper"
+        className="relative isolate flex h-[min(calc(100svh-var(--header-h)),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden bg-ink text-paper"
       >
         <Image
           src={image.src}
