@@ -25,8 +25,10 @@ type ChairmanMessageProps = {
 };
 
 /**
- * The chairman's message as a narrow column: a stacked title, the quote in short paragraphs that darken from pale grey as they
- * scroll through the screen, then the signature and sign-off.
+ * The chairman's message in two columns: the stacked title with the
+ * sign-off below it on one side, and on the other the quote, in short
+ * paragraphs that darken from pale grey as they scroll through the screen,
+ * signed underneath.
  */
 export function ChairmanMessage({
   eyebrow,
@@ -77,54 +79,65 @@ export function ChairmanMessage({
   return (
     <section ref={root} className="relative overflow-hidden bg-paper">
       <div className="relative container-site section-y">
-        <figure className="mx-auto max-w-[36rem] md:ms-[28%] md:me-auto">
-          <p className="mb-6 font-label text-label uppercase opacity-60">
-            {eyebrow}
-          </p>
-          <h2 className="mb-10 max-w-[10ch] font-display text-display-md uppercase">
-            {title}
-          </h2>
-          <blockquote className="flex flex-col gap-5 font-display text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] leading-[1.3]">
-            {quote.map((p, i) => (
-              <p key={p} data-para>
-                {i === 0 && "“"}
-                {p}
-                {i === last && "”"}
-              </p>
-            ))}
-          </blockquote>
+        <figure className="grid gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-16 lg:gap-x-24">
+          {/* Left: title, then the sign-off and link. */}
+          <div className="flex flex-col max-md:contents">
+            <p className="-mb-4 font-label text-label uppercase opacity-60 md:mb-6">
+              {eyebrow}
+            </p>
+            <h2 className="max-w-[10ch] font-display text-display-md uppercase">
+              {title}
+            </h2>
 
-          <Signature
-            label={signOff.signatureLabel}
-            className="mt-8 h-auto w-[min(26rem,90%)]"
-          />
-
-          <figcaption
-            data-signoff
-            className="mt-6 flex items-center gap-5 border-t border-line pt-6"
-          >
-            <span className="relative size-16 shrink-0 overflow-hidden bg-mist md:size-20">
-              <Image
-                src={signOff.portrait.src}
-                alt={signOff.portrait.alt}
-                fill
-                sizes="80px"
-                className="object-cover object-top"
-              />
-            </span>
-            <span className="flex flex-col gap-1">
-              <span className="font-display text-h3 uppercase">
-                {signOff.name}
+            <figcaption
+              data-signoff
+              className="flex items-center gap-5 max-md:order-3 md:mt-auto md:pt-16"
+            >
+              <span className="relative size-16 shrink-0 overflow-hidden bg-mist md:size-20">
+                <Image
+                  src={signOff.portrait.src}
+                  alt={signOff.portrait.alt}
+                  fill
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
               </span>
-              <span className="font-label text-label uppercase opacity-60">
-                {signOff.role}
+              <span className="flex flex-col gap-1">
+                <span className="font-display text-h3 uppercase">
+                  {signOff.name}
+                </span>
+                <span className="font-label text-label uppercase opacity-60">
+                  {signOff.role}
+                </span>
               </span>
-            </span>
-          </figcaption>
+            </figcaption>
 
-          <Button href={link.href} variant="text" className="mt-10">
-            {link.label}
-          </Button>
+            <Button
+              href={link.href}
+              variant="text"
+              className="self-start max-md:order-4 md:mt-8"
+            >
+              {link.label}
+            </Button>
+          </div>
+
+          {/* Right: the message, signed underneath. */}
+          <div className="max-md:order-2 md:pt-10">
+            <blockquote className="flex flex-col gap-5 font-display text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] leading-[1.3]">
+              {quote.map((p, i) => (
+                <p key={p} data-para>
+                  {i === 0 && "“"}
+                  {p}
+                  {i === last && "”"}
+                </p>
+              ))}
+            </blockquote>
+
+            <Signature
+              label={signOff.signatureLabel}
+              className="mt-10 h-auto w-[min(26rem,90%)]"
+            />
+          </div>
         </figure>
       </div>
     </section>
