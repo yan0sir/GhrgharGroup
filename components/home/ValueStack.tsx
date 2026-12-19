@@ -16,6 +16,15 @@ type ValueStackProps = {
   };
 };
 
+/**
+ * How much of the row each column takes at rest, and when hovered. On wide
+ * screens the columns share the row by these weights; the hovered one grows
+ * and the others give way.
+ */
+const COL =
+  "lg:min-w-0 lg:basis-0 lg:grow-[var(--g)] lg:hover:grow-[calc(var(--g)*1.9)] lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)]";
+const grow = (g: number) => ({ "--g": g }) as React.CSSProperties;
+
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /** A small underlined label followed by a dot. */
@@ -56,25 +65,31 @@ export function ValueStack({
   const last = rest[rest.length - 1];
 
   return (
-    <section className="bg-sand px-(--gutter) section-y">
+    <section className="flex min-h-svh flex-col bg-midnight px-(--gutter) pt-[calc(3.5rem+clamp(1.25rem,0.8rem+1.5vw,2.25rem))] pb-(--gutter) text-sand">
+      <div className="border-b border-sand/50 pb-[clamp(1rem,0.6rem+1.2vw,1.75rem)]">
+        <h2
+          data-m-lines
+          className="max-w-[18ch] font-display text-display-md uppercase"
+        >
+          {eyebrow}
+        </h2>
+      </div>
       <div
         data-m-reveal
-        className="relative grid bg-midnight p-[clamp(1rem,0.6rem+1.6vw,1.75rem)] text-sand lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]"
+        className="flex flex-1 flex-col pt-[clamp(1rem,0.6rem+1.6vw,1.75rem)] lg:flex-row"
       >
         {/* Wide first column. */}
-        <article className="flex flex-col pb-8 lg:min-h-[38rem] lg:pe-6 lg:pb-0">
-          <div className="relative">
-            <p className="absolute start-0 top-0 max-w-[16ch] font-label text-[0.6875rem] leading-snug tracking-[0.06em] uppercase">
-              {eyebrow}
-            </p>
-            <Numeral i={0} />
-          </div>
+        <article
+          style={grow(1.7)}
+          className={`flex flex-col pb-8 lg:pe-6 lg:pb-0 ${COL}`}
+        >
+          <Numeral i={0} />
           <div className="mt-5">
             <Tag>{lead.title}</Tag>
           </div>
           <div
             data-m-image
-            className="relative mt-8 aspect-[2/1] w-[min(100%,20rem)] overflow-hidden bg-ink"
+            className="relative mt-6 aspect-[2/1] w-[min(100%,20rem)] overflow-hidden bg-ink"
           >
             <Image
               src={images.strip.src}
@@ -84,13 +99,13 @@ export function ValueStack({
               className="object-cover brightness-75 grayscale-[0.6]"
             />
           </div>
-          <h3 className="mt-8 max-w-[18ch] font-sans text-[clamp(1.75rem,1.3rem+1.5vw,2.75rem)] leading-[1.1] font-light">
+          <h3 className="mt-6 max-w-[18ch] font-sans text-[clamp(1.75rem,1.3rem+1.5vw,2.75rem)] leading-[1.1] font-light">
             {lead.statement}
           </h3>
           <p className="mt-6 max-w-[46ch] font-label text-[0.75rem] leading-relaxed tracking-[0.04em] uppercase">
             {mission} —
           </p>
-          <div className="mt-auto flex justify-end border-sand/50 pt-10 lg:border-b lg:pb-4">
+          <div className="mt-auto flex justify-end pt-10">
             <Link href={link.href} className="hover:opacity-70">
               <Tag>{link.label}</Tag>
             </Link>
@@ -101,7 +116,8 @@ export function ValueStack({
         {middle.map((v, k) => (
           <article
             key={v.key}
-            className="flex flex-col border-t border-sand/50 py-8 lg:border-s lg:border-t-0 lg:px-6 lg:py-0"
+            style={grow(1)}
+            className={`flex flex-col border-t border-sand/50 py-8 lg:border-s lg:border-t-0 lg:px-6 lg:py-0 ${COL}`}
           >
             <Numeral i={k + 1} />
             <div className="mt-5">
@@ -121,7 +137,10 @@ export function ValueStack({
         ))}
 
         {/* Light photo card, inset after a last rule. */}
-        <div className="border-t border-sand/50 pt-6 lg:border-s lg:border-t-0 lg:ps-3 lg:pt-0">
+        <div
+          style={grow(1.2)}
+          className={`border-t border-sand/50 pt-6 lg:border-s lg:border-t-0 lg:ps-3 lg:pt-0 ${COL}`}
+        >
           <article className="flex h-full flex-col bg-sand p-2 text-midnight">
             <div
               data-m-image
