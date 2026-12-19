@@ -53,11 +53,24 @@ export default async function HomePage() {
         link={{ href: routes.leadership, label: t("chairman.link") }}
       />
       <ValueStack
+        eyebrow={t("values.eyebrow")}
+        mission={values.find((v) => v.key === "mission")?.statement ?? ""}
         values={values.filter((v) =>
           ["integrity", "excellence", "innovation", "accountability"].includes(
             v.key,
           ),
         )}
+        link={{ href: routes.about, label: t("values.link") }}
+        images={{
+          strip: {
+            src: "/images/home/partners-handshake.jpg",
+            alt: t("values.stripAlt"),
+          },
+          card: {
+            src: "/images/home/careers-flag-dubai.jpg",
+            alt: t("values.cardAlt"),
+          },
+        }}
       />
       <IndustriesGrid
         title={t("industries.heading")}
