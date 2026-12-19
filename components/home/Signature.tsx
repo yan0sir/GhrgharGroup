@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { cn } from "@/lib/cn";
 import {
   signatureFill,
@@ -13,11 +13,14 @@ import {
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+/** Seconds to write the whole signature. */
+const WRITE_TIME = 4.2;
+
 /**
- * The chairman's signature, written in front of the reader. A pen glides
- * along the route a hand would take at a steady pace: the letters join up,
- * it lifts and pauses between strokes, and the i is dotted after the word.
- * Once signed, the pen line settles into the exact ink of the original.
+ * The chairman's signature, written in front of the reader in one unbroken
+ * movement. A fine pen tip travels the route a hand would take and the real
+ * ink, with its own thick and thin strokes, appears behind it. The pace is
+ * even throughout, easing only as the hand sets off and comes to rest.
  */
 export function Signature({
   label,
@@ -27,54 +30,40 @@ export function Signature({
   className?: string;
 }) {
   const root = useRef<SVGSVGElement>(null);
+  const maskId = `sig-${useId().replace(/:/g, "")}`;
 
   useGSAP(
     () => {
       if (!document.documentElement.classList.contains("motion")) return;
       const el = root.current!;
-      const lines = gsap.utils.toArray<SVGPathElement>("[data-pen]", el);
-      const ink = el.querySelector("[data-ink]");
-      gsap.set(lines, { strokeDashoffset: 1, opacity: 1 });
-      gsap.set(ink, { opacity: 0 });
+      const pens = gsap.utils.toArray<SVGPathElement>("[data-pen]", el);
+      // Hidden until the pen reaches them: a round tip would otherwise show
+      // a speck of ink at the start of every stroke ahead of time.
+      gsap.set(pens, { strokeDashoffset: 1, autoAlpha: 0 });
 
-      const tl = gsap.timeline({
-        paused: true,
+      // Lay every stroke end to end, each taking time in proportion to its
+      // length, so the tip moves at one steady speed with no gaps...
+      const write = gsap.timeline({ paused: true });
+      for (const pen of pens) {
+        write.set(pen, { autoAlpha: 1 }).to(pen, {
+          strokeDashoffset: 0,
+          duration: pen.getTotalLength(),
+          ease: "none",
+        });
+      }
+
+      // ...then play that whole run with one gentle ease, like a hand that
+      // starts and finishes softly.
+      gsap.to(write, {
+        progress: 1,
+        duration: WRITE_TIME,
+        ease: "sine.inOut",
         scrollTrigger: {
           trigger: el,
           start: "top 85%",
           once: true,
-          onEnter: () => {
-            tl.play();
-          },
         },
       });
-
-      const SPEED = 950; // path units per second while laying ink
-      const GLIDE = 2800; // faster when moving back over laid ink
-      lines.forEach((line, i) => {
-        const seg = signaturePen[i];
-        const prevLift = i === 0 || signaturePen[i - 1].lift > 0;
-        if (seg.travel) tl.to({}, { duration: seg.travel / GLIDE });
-        tl.to(line, {
-          strokeDashoffset: 0,
-          duration: Math.max(0.08, line.getTotalLength() / SPEED),
-          // Ease only where the pen lands or lifts; glide in between.
-          ease:
-            prevLift && seg.lift
-              ? "sine.inOut"
-              : prevLift
-                ? "sine.in"
-                : seg.lift
-                  ? "sine.out"
-                  : "none",
-        });
-        if (seg.lift) tl.to({}, { duration: seg.lift });
-      });
-      tl.to(
-        ink,
-        { opacity: 1, duration: 0.8, ease: "power1.inOut" },
-        "+=0.1",
-      ).to(lines, { opacity: 0, duration: 0.8, ease: "power1.inOut" }, "<");
     },
     { scope: root },
   );
@@ -87,24 +76,33 @@ export function Signature({
       viewBox={signatureViewBox}
       className={cn("text-navy", className)}
     >
-      {/* The exact ink: shown as is without motion, faded in once signed. */}
-      <path data-ink d={signatureFill} fill="currentColor" />
-      {signaturePen.map(({ d }) => (
-        <path
-          key={d.slice(0, 32)}
-          data-pen
-          d={d}
-          pathLength={1}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={5.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="1 1"
-          strokeDashoffset={1}
-          opacity={0}
-        />
-      ))}
+      {/* Explicit bounds: a userSpaceOnUse mask otherwise defaults to a box
+          measured from 0,0 that cuts off the lower part of the signature. */}
+      <mask
+        id={maskId}
+        maskUnits="userSpaceOnUse"
+        x={0}
+        y={0}
+        width={1365}
+        height={768}
+      >
+        {signaturePen.map((d) => (
+          <path
+            key={d.slice(0, 32)}
+            data-pen
+            d={d}
+            pathLength={1}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={18}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray="1 1"
+            strokeDashoffset={0}
+          />
+        ))}
+      </mask>
+      <path d={signatureFill} fill="currentColor" mask={`url(#${maskId})`} />
     </svg>
   );
 }
