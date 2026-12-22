@@ -13,7 +13,8 @@ const date = new Intl.DateTimeFormat("en-GB", {
 
 /**
  * The latest story as a full-height photo with its headline on a colour
- * block, and earlier ones as blocks stacked beside it that flood on hover.
+ * block, and earlier ones as blocks stacked beside it that flood on hover. Fills the
+ * screen under the header on desktop.
  */
 export function NewsLedger({
   title,
@@ -31,10 +32,10 @@ export function NewsLedger({
     [a.source ?? typeLabel(a.type), date.format(new Date(a.date))].join(", ");
 
   return (
-    <section className="grid bg-paper lg:grid-cols-[7fr_5fr]">
+    <section className="grid bg-paper lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-[7fr_5fr]">
       <Link
         href={`/news/${lead.slug}`}
-        className="group/lead relative flex min-h-[34rem] items-end overflow-hidden bg-ink focus-visible:-outline-offset-4 lg:min-h-[44rem]"
+        className="group/lead relative flex min-h-[calc(100svh-var(--header-h))] items-end overflow-hidden bg-ink focus-visible:-outline-offset-4"
       >
         <Image
           src={lead.image.src}
@@ -58,7 +59,7 @@ export function NewsLedger({
       </Link>
 
       <div className="flex flex-col">
-        <div className="flex flex-wrap items-end justify-between gap-6 px-(--gutter) pt-16 pb-10 lg:pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-6 px-(--gutter) pt-16 pb-10 lg:pt-[clamp(1.5rem,5svh,3.5rem)] lg:pb-[clamp(1.25rem,4svh,2.5rem)]">
           <h2
             data-m-lines=""
             className="font-display text-display-md uppercase"
@@ -76,7 +77,7 @@ export function NewsLedger({
               <li key={a.slug} className="flex flex-1 border-t border-line">
                 <Link
                   href={`/news/${a.slug}`}
-                  className="group/item relative isolate grid w-full grid-cols-[1fr_7rem] gap-6 px-(--gutter) py-8 transition-colors duration-300 hover:text-(--fg) focus-visible:text-(--fg) focus-visible:-outline-offset-4 md:grid-cols-[1fr_10rem]"
+                  className="group/item relative isolate grid w-full grid-cols-[1fr_7rem] gap-6 px-(--gutter) py-8 transition-colors duration-300 hover:text-(--fg) focus-visible:text-(--fg) focus-visible:-outline-offset-4 md:grid-cols-[1fr_10rem] lg:py-[clamp(1rem,3svh,2rem)]"
                   style={{ "--fg": s.fg } as React.CSSProperties}
                 >
                   <span

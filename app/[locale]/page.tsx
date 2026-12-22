@@ -2,12 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { ChairmanMessage } from "@/components/home/ChairmanMessage";
 import { CompanyReel } from "@/components/home/CompanyReel";
 import { ExploreBand } from "@/components/home/ExploreBand";
+import { GroupPurpose } from "@/components/home/GroupPurpose";
 import { HeroSequence } from "@/components/home/HeroSequence";
 import { IndustriesGrid } from "@/components/home/IndustriesGrid";
 import { Manifesto } from "@/components/home/Manifesto";
 import { NewsletterBand } from "@/components/home/NewsletterBand";
 import { NewsLedger } from "@/components/home/NewsLedger";
-import { ValueStack } from "@/components/home/ValueStack";
 import { MotionScope } from "@/components/layout";
 import {
   companies,
@@ -23,6 +23,7 @@ import { routes } from "@/lib/site";
 const featuredIndustries = [
   "hospitality",
   "real-estate",
+  "logistics",
   "agriculture",
   "construction-cement",
 ];
@@ -71,24 +72,18 @@ export default async function HomePage() {
         }}
         link={{ href: routes.leadership, label: t("chairman.link") }}
       />
-      <ValueStack
-        eyebrow={t("values.eyebrow")}
-        mission={values.find((v) => v.key === "mission")?.statement ?? ""}
+      <GroupPurpose
+        title={t("values.eyebrow")}
+        statements={values.filter((v) => ["mission", "vision"].includes(v.key))}
         values={values.filter((v) =>
           ["integrity", "excellence", "innovation", "accountability"].includes(
             v.key,
           ),
         )}
         link={{ href: routes.about, label: t("values.link") }}
-        images={{
-          strip: {
-            src: "/images/home/partners-handshake.jpg",
-            alt: t("values.stripAlt"),
-          },
-          card: {
-            src: "/images/home/careers-flag-dubai.jpg",
-            alt: t("values.cardAlt"),
-          },
+        image={{
+          src: "/images/home/careers-flag-dubai.jpg",
+          alt: t("values.cardAlt"),
         }}
       />
       <IndustriesGrid

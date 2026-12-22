@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { swatch } from "@/lib/palette";
 
 export type IndustryTile = {
@@ -10,8 +11,8 @@ export type IndustryTile = {
 };
 
 /**
- * The title in its own cell at the top of the first column, a plain gold
- * cell under it, and four industries as a 2×2 block of photos beside them.
+ * The title in the first cell of a 3×2 grid, with five industries as photos
+ * filling the rest.
  * Each photo is labelled bottom-left with its name; on hover it floods with
  * its own brand colour, a rule draws across and an arrow appears.
  */
@@ -43,13 +44,17 @@ export function IndustriesGrid({
           </Link>
         </li>
 
-        {tiles.slice(0, 4).map((tile, i) => {
+        {tiles.slice(0, 5).map((tile, i) => {
           const s = swatch(i);
           return (
-            <li key={tile.slug}>
+            <li
+              key={tile.slug}
+              // On two columns the fifth photo takes the whole last row.
+              className={cn(i === 4 && "sm:max-lg:col-span-2")}
+            >
               <Link
                 href={`/industries/${tile.slug}`}
-                className="group/tile relative isolate flex aspect-[3/2] flex-col justify-end overflow-hidden bg-ink p-3 text-paper transition-colors duration-500 hover:text-(--tile-fg) focus-visible:text-(--tile-fg) md:p-4"
+                className="group/tile relative isolate flex aspect-[3/2] h-full w-full flex-col justify-end overflow-hidden bg-ink p-3 text-paper transition-colors duration-500 hover:text-(--tile-fg) focus-visible:text-(--tile-fg) md:p-4"
                 style={{ "--tile-fg": s.fg } as React.CSSProperties}
               >
                 <Image
@@ -83,11 +88,6 @@ export function IndustriesGrid({
             </li>
           );
         })}
-
-        <li
-          aria-hidden
-          className="hidden bg-gold lg:col-start-1 lg:row-start-2 lg:block"
-        />
       </ul>
     </section>
   );

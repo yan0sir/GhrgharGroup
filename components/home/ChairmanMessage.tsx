@@ -28,7 +28,7 @@ type ChairmanMessageProps = {
  * The chairman's message in two columns: the stacked title with the
  * sign-off below it on one side, and on the other the quote, in short
  * paragraphs that darken from pale grey as they scroll through the screen,
- * signed underneath.
+ * signed underneath at the far edge.
  */
 export function ChairmanMessage({
   eyebrow,
@@ -135,7 +135,7 @@ export function ChairmanMessage({
 
             <Signature
               label={signOff.signatureLabel}
-              className="mt-10 h-auto w-[min(26rem,90%)]"
+              className="ms-auto mt-10 h-auto w-[min(20.8rem,72%)]"
             />
           </div>
         </figure>

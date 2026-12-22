@@ -11,7 +11,8 @@ import type { CompanyCard } from "@/lib/content";
 /**
  * A full-bleed reel of photo panels, wide and narrow by turns, that scrolls
  * sideways by touch, trackpad, keyboard or the arrow buttons. The colour
- * plate under each photo rises to cover it on hover.
+ * plate under each photo rises to cover it on hover. The section fills the
+ * screen under the header, so names and arrows are visible together.
  */
 export function CompanyReel({
   title,
@@ -58,8 +59,8 @@ export function CompanyReel({
     "grid size-12 place-items-center bg-navy text-paper transition-colors duration-200 hover:bg-ink disabled:bg-stone disabled:text-ink/40";
 
   return (
-    <section className="bg-paper pt-16">
-      <div className="mb-10 flex items-end justify-between gap-6 px-(--gutter)">
+    <section className="flex h-[calc(100svh-var(--header-h))] min-h-[30rem] flex-col bg-paper pt-[clamp(1.5rem,5svh,3.5rem)]">
+      <div className="mb-[clamp(1.25rem,4svh,2.5rem)] flex items-end justify-between gap-6 px-(--gutter)">
         <h2
           data-m-lines=""
           className="max-w-[16ch] font-display text-display-md uppercase"
@@ -92,7 +93,7 @@ export function CompanyReel({
         ref={track}
         onScroll={measure}
         aria-label={labels.reel}
-        className="flex snap-x snap-proximity [scrollbar-width:none] overflow-x-auto overscroll-x-contain"
+        className="flex min-h-0 flex-1 snap-x snap-proximity [scrollbar-width:none] overflow-x-auto overscroll-x-contain"
       >
         {companies.map((c, i) => {
           const s = swatch(i);
@@ -106,7 +107,7 @@ export function CompanyReel({
             >
               <Link
                 href={`/companies/${c.slug}`}
-                className="group/panel relative isolate block h-[30rem] overflow-hidden bg-ink focus-visible:-outline-offset-4 md:h-[33rem]"
+                className="group/panel relative isolate block h-full overflow-hidden bg-ink focus-visible:-outline-offset-4"
                 style={{ color: s.fg }}
               >
                 <Image
