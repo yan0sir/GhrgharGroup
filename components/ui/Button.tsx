@@ -10,7 +10,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   // Navy fill (Varsity's lime "Contact" button, in our palette)
-  primary: "rounded-xs bg-navy px-5 py-3.5 text-paper hover:bg-ink",
+  primary:
+    "rounded-xs bg-navy px-5 py-3.5 text-paper hover:bg-gold hover:text-ink",
   // 1px outline in the current text colour; works on light and dark tones
   secondary:
     "rounded-xs border border-current px-5 py-3.5 hover:bg-ink hover:text-paper hover:border-ink",

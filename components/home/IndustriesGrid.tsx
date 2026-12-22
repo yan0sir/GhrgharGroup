@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Icon } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
 import { swatch } from "@/lib/palette";
 
 export type IndustryTile = {
@@ -10,26 +9,11 @@ export type IndustryTile = {
   image: { src: string; alt: string };
 };
 
-// Desktop placement on a 3×3 grid: four photo tiles in a cross round the
-// title in the centre, with plain cards in the corners.
-const SPOTS = [
-  "lg:col-start-2 lg:row-start-1",
-  "lg:col-start-1 lg:row-start-2",
-  "lg:col-start-3 lg:row-start-2",
-  "lg:col-start-2 lg:row-start-3",
-];
-const CORNERS = [
-  "lg:col-start-1 lg:row-start-1",
-  "lg:col-start-3 lg:row-start-1",
-  "lg:col-start-1 lg:row-start-3",
-  "lg:col-start-3 lg:row-start-3",
-];
-
 /**
- * Four industries as photo tiles in a cross round a centred title, with
- * plain cards in the corners. Each tile
- * is labelled bottom-left with its name; on hover it floods with its own
- * brand colour, a rule draws across and an arrow appears.
+ * The title in its own cell at the top of the first column, a plain gold
+ * cell under it, and four industries as a 2×2 block of photos beside them.
+ * Each photo is labelled bottom-left with its name; on hover it floods with
+ * its own brand colour, a rule draws across and an arrow appears.
  */
 export function IndustriesGrid({
   title,
@@ -41,9 +25,9 @@ export function IndustriesGrid({
   all: { href: string; label: string };
 }) {
   return (
-    <section className="bg-mist">
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        <li className="flex flex-col items-center justify-center gap-6 px-6 py-20 text-center sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:py-0">
+    <section className="bg-paper">
+      <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
+        <li className="flex flex-col items-center justify-center gap-6 bg-mist px-6 py-20 text-center sm:col-span-2 lg:col-span-1 lg:py-0">
           <h2
             data-m-lines=""
             className="max-w-[10ch] font-display text-display-lg uppercase"
@@ -59,10 +43,10 @@ export function IndustriesGrid({
           </Link>
         </li>
 
-        {tiles.slice(0, SPOTS.length).map((tile, i) => {
+        {tiles.slice(0, 4).map((tile, i) => {
           const s = swatch(i);
           return (
-            <li key={tile.slug} className={SPOTS[i]}>
+            <li key={tile.slug}>
               <Link
                 href={`/industries/${tile.slug}`}
                 className="group/tile relative isolate flex aspect-[3/2] flex-col justify-end overflow-hidden bg-ink p-3 text-paper transition-colors duration-500 hover:text-(--tile-fg) focus-visible:text-(--tile-fg) md:p-4"
@@ -100,9 +84,10 @@ export function IndustriesGrid({
           );
         })}
 
-        {CORNERS.map((spot) => (
-          <li key={spot} aria-hidden className={cn("hidden lg:block", spot)} />
-        ))}
+        <li
+          aria-hidden
+          className="hidden bg-gold lg:col-start-1 lg:row-start-2 lg:block"
+        />
       </ul>
     </section>
   );

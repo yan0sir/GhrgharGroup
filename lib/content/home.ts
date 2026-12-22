@@ -2,12 +2,12 @@ import type { Stat, Value } from "./types";
 
 export const stats: Stat[] = [
   {
-    value: "5",
+    value: "6",
     label: "Countries",
-    caption: "UAE, Libya, Egypt, the UK and France",
+    caption: "Across the Middle East, North Africa and Europe",
   },
   {
-    value: "18",
+    value: "32",
     label: "Companies",
     caption: "Operating businesses across the group",
   },
@@ -26,12 +26,12 @@ export const stats: Stat[] = [
 // The three figures in the hero's coloured blocks.
 export const heroStats: Stat[] = [
   {
-    value: "5",
+    value: "6",
     label: "Countries",
-    caption: "The UAE, Libya, Egypt, the UK and France",
+    caption: "Across the Middle East, North Africa and Europe",
   },
   {
-    value: "18",
+    value: "32",
     label: "Companies",
     caption: "Operating businesses across nine industries",
   },
@@ -84,9 +84,9 @@ export const values: Value[] = [
  * where the six menu tiles land as they shrink.
  */
 export const heroKeywords = [
-  "5 countries",
+  "6 countries",
   "Real estate",
-  "18 companies",
+  "32 companies",
   "Agriculture",
   "30+ years",
   "Logistics",
@@ -107,5 +107,5 @@ export const heroKeywords = [
   "Accountability",
   "Scotland",
   "Long term",
-  "Five countries",
+  "Six countries",
 ];

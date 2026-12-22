@@ -1,22 +1,41 @@
 import { getTranslations } from "next-intl/server";
 import { ChairmanMessage } from "@/components/home/ChairmanMessage";
+import { CompanyReel } from "@/components/home/CompanyReel";
 import { ExploreBand } from "@/components/home/ExploreBand";
 import { HeroSequence } from "@/components/home/HeroSequence";
 import { IndustriesGrid } from "@/components/home/IndustriesGrid";
 import { Manifesto } from "@/components/home/Manifesto";
 import { NewsletterBand } from "@/components/home/NewsletterBand";
-import { NewsScatter } from "@/components/home/NewsScatter";
+import { NewsLedger } from "@/components/home/NewsLedger";
 import { ValueStack } from "@/components/home/ValueStack";
 import { MotionScope } from "@/components/layout";
 import {
   companies,
+  companyCards,
   heroKeywords,
   heroStats,
-  industriesWithCompanies,
+  industries,
   latestArticles,
   values,
 } from "@/lib/content";
 import { routes } from "@/lib/site";
+
+const featuredIndustries = [
+  "hospitality",
+  "real-estate",
+  "agriculture",
+  "construction-cement",
+];
+const featuredCompanies = [
+  "tripoli-hills",
+  "ghrghar-towers",
+  "ghrghar-construction",
+  "acacus-restaurant",
+  "ghargrow-agro-industries",
+  "firststay",
+  "ghrghar-logistics",
+  "chateau-de-bouillon",
+];
 
 // Home page, laid out after varsity.vc. Content comes from lib/content and
 // messages/en.json until Sanity (phase 4).
@@ -75,15 +94,18 @@ export default async function HomePage() {
       <IndustriesGrid
         title={t("industries.heading")}
         all={{ href: routes.industries, label: t("industries.allIndustries") }}
-        // The four industries with the most companies.
-        tiles={industriesWithCompanies()
-          .toSorted((a, b) => b.companies.length - a.companies.length)
-          .slice(0, 4)
-          .map((i) => ({
-            slug: i.slug,
-            name: i.name,
-            image: i.image,
-          }))}
+        tiles={featuredIndustries.flatMap(
+          (slug) => industries.find((i) => i.slug === slug) ?? [],
+        )}
+      />
+      <CompanyReel
+        title={t("reel.title")}
+        companies={companyCards(featuredCompanies)}
+        labels={{
+          reel: t("reel.label"),
+          previous: t("reel.previous"),
+          next: t("reel.next"),
+        }}
       />
       <ExploreBand
         title={t("explore.title")}
@@ -105,7 +127,7 @@ export default async function HomePage() {
           },
         ]}
       />
-      <NewsScatter
+      <NewsLedger
         title={t("news.title")}
         articles={latestArticles(3)}
         typeLabel={(type) => t(`news.types.${type}`)}

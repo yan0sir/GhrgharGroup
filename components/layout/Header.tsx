@@ -34,7 +34,7 @@ export function Header() {
           </div>
           <Link
             href={routes.contact}
-            className="hidden h-8 items-center bg-navy px-3 font-label text-label text-paper uppercase transition-colors duration-200 hover:bg-powder hover:text-ink active:scale-[0.97] sm:inline-flex"
+            className="hidden h-8 items-center bg-navy px-3 font-label text-label text-paper uppercase transition-colors duration-200 hover:bg-gold hover:text-ink active:scale-[0.97] sm:inline-flex"
           >
             {nav("contact")}
           </Link>
@@ -49,7 +49,7 @@ export function Header() {
             <li key={key}>
               <NavLink
                 href={routes[key]}
-                className="relative inline-flex h-10 items-center font-label text-label uppercase opacity-70 transition-opacity duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-[0_50%] after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 rtl:after:origin-[100%_50%]"
+                className="relative inline-flex h-10 items-center font-label text-label uppercase opacity-70 transition-opacity duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-[0_50%] after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 rtl:after:origin-[100%_50%]"
                 activeClassName="opacity-100 after:scale-x-100"
               >
                 {nav(key)}

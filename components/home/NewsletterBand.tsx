@@ -31,7 +31,7 @@ export function NewsletterBand({
           className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-3 grid-rows-2"
         >
           {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} className="border-e border-b border-paper/35" />
+            <span key={i} className="border-e border-b border-gold/60" />
           ))}
         </div>
         <div className="flex w-full flex-col items-center gap-8 px-6 text-center">

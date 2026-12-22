@@ -13,7 +13,7 @@ export async function Footer() {
   const nav = await getTranslations("Nav");
 
   return (
-    <footer className="bg-paper text-ink">
+    <footer className="bg-midnight text-paper">
       <div className="grid gap-10 px-(--gutter) pt-10 pb-8 md:grid-cols-3">
         <nav aria-label={t("footerNav")}>
           <ul className="flex flex-col gap-1.5">
@@ -66,7 +66,7 @@ export async function Footer() {
         </ul>
       </div>
 
-      <div className="px-(--gutter)">
+      <div className="px-(--gutter) text-gold">
         <FooterWordmark text="Ghrghar" />
       </div>
 

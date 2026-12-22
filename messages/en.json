@@ -21,7 +21,7 @@
     "industries": {
       "eyebrow": "Industries",
       "heading": "Our diversified industries",
-      "intro": "Nine industries, eighteen companies, five countries. Each business is run for the long term.",
+      "intro": "Nine industries, thirty-two companies, six countries. Each business is run for the long term.",
       "viewAll": "View all companies",
       "companies": "{count, plural, one {# company} other {# companies}}",
       "allIndustries": "All industries"
@@ -72,12 +72,12 @@
         "partnership": "Partnership",
         "announcement": "Announcement"
       },
-      "title": "Stories and progress from across the group"
+      "title": "Newsroom"
     },
     "careers": {
       "eyebrow": "Discover more",
       "heading": "Explore global opportunities",
-      "body": "Careers across five countries and nine industries.",
+      "body": "Careers across six countries and nine industries.",
       "cta": "Explore careers",
       "imageAlt": "Ghrghar Group flag in front of the Dubai skyline",
       "newsletter": "Subscribe to our newsletter",
@@ -89,10 +89,16 @@
       "left": "Family-led\nsince 1992",
       "right": "Built for\nthe long term"
     },
+    "reel": {
+      "title": "A closer look at our companies",
+      "label": "Group companies",
+      "previous": "Previous companies",
+      "next": "Next companies"
+    },
     "explore": {
       "title": "There is more to the group than its companies",
       "partners": "From distribution agreements to co-investment, we build long-term partnerships across our industries and markets.",
-      "careers": "Careers across five countries and nine industries.",
+      "careers": "Careers across six countries and nine industries.",
       "sustainability": "How we look after the people, communities and places where we work.",
       "partnersLabel": "Partners & Investors",
       "careersLabel": "Careers",
@@ -132,16 +138,16 @@
     "viewMap": "View on map",
     "getInTouch": "Get in touch",
     "follow": "Follow",
-    "tagline": "A diversified holding company building lasting value across five countries and nine industries since 1992.",
+    "tagline": "A diversified holding company building lasting value across six countries and nine industries since 1992.",
     "rights": "Ghrghar Group. All rights reserved.",
     "footerNav": "Footer"
   },
   "Industries": {
     "metaTitle": "Industries & Companies",
-    "metaDescription": "Nine industries and eighteen companies across the UAE, Libya, Egypt, the UK and France. Filter Ghrghar Group companies by industry and country.",
+    "metaDescription": "Nine industries and thirty-two companies across six countries. Filter Ghrghar Group companies by industry and country.",
     "eyebrow": "Industries",
     "title": "Our diversified industries",
-    "intro": "Eighteen companies across nine industries and five countries. Filter by industry or country to find the business you are looking for.",
+    "intro": "Thirty-two companies across nine industries and six countries. Filter by industry or country to find the business you are looking for.",
     "heroAlt": "Farm workers harvesting a green field",
     "view": {
       "label": "View",

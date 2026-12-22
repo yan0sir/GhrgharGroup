@@ -1,6 +1,7 @@
 import { companies } from "./companies";
 import { countryBySlug } from "./countries";
 import { industries } from "./industries";
+import type { ImageRef } from "./types";
 
 export * from "./companies";
 export * from "./countries";
@@ -21,6 +22,31 @@ export function industriesWithCompanies() {
       ),
     ];
     return { ...industry, companies: list, countries: countryNames };
+  });
+}
+
+export type CompanyCard = {
+  slug: string;
+  name: string;
+  summary: string;
+  industry: string;
+  place?: string;
+  image: ImageRef;
+};
+
+/** The given companies, in that order, with what a photo card needs. */
+export function companyCards(slugs: string[]): CompanyCard[] {
+  return slugs.flatMap((slug) => {
+    const c = companies.find((company) => company.slug === slug);
+    if (!c) return [];
+    return {
+      slug: c.slug,
+      name: c.name,
+      summary: c.summary,
+      industry: industries.find((i) => i.slug === c.industry)?.name ?? "",
+      place: c.city ?? (c.country ? countryBySlug[c.country].name : undefined),
+      image: c.images[0],
+    };
   });
 }
 

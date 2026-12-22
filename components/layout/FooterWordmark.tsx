@@ -32,7 +32,7 @@ export function FooterWordmark({ text }: { text: string }) {
     <p
       ref={root}
       aria-label={text}
-      className="flex justify-between overflow-hidden font-display text-[19.2vw] leading-[0.78] uppercase"
+      className="flex justify-between overflow-hidden font-display text-[calc((100vw-2*var(--gutter))*0.196)] leading-[0.78] uppercase"
     >
       {Array.from(text).map((letter, i) => (
         <span

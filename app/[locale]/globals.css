@@ -24,7 +24,9 @@
   --color-steel: #5a7fb8;
   --color-powder: #b4cbe6;
   --color-ice: #e3ebf5;
-  --color-clay: #b89b6e;
+  /* Brand gold, matched to the logo on the group flag. Use it for blocks,
+     rules and large type on dark; it is too light for text on white. */
+  --color-gold: #b89b6e;
   --color-overlay: rgb(2 2 3 / 0.37);
   --color-glass: rgb(255 255 255 / 0.16);
   --color-transparent: transparent;
@@ -143,8 +145,8 @@
   }
 
   ::selection {
-    background-color: var(--color-navy);
-    color: var(--color-paper);
+    background-color: var(--color-gold);
+    color: var(--color-ink);
   }
 
   :focus-visible {

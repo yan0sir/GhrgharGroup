@@ -101,7 +101,7 @@ export function SiteMenu() {
                       onClick={close}
                       onMouseEnter={() => setHovered(key)}
                       onFocus={() => setHovered(key)}
-                      className="group/link flex items-center gap-4 py-1.5 font-display text-[clamp(2.25rem,1.75rem+2.2vw,3.625rem)] leading-[1.05] uppercase transition-colors duration-300 hover:text-powder aria-[current=page]:text-powder"
+                      className="group/link flex items-center gap-4 py-1.5 font-display text-[clamp(2.25rem,1.75rem+2.2vw,3.625rem)] leading-[1.05] uppercase transition-colors duration-300 hover:text-gold aria-[current=page]:text-gold"
                     >
                       <span className="transition-transform duration-500 ease-out-expo group-hover/link:translate-x-3 rtl:group-hover/link:-translate-x-3">
                         {nav(key)}
@@ -127,7 +127,7 @@ export function SiteMenu() {
                   <Link
                     href={routes.contact}
                     onClick={close}
-                    className="bg-powder px-3 py-2 font-label text-label text-ink uppercase transition-colors hover:bg-paper"
+                    className="bg-gold px-3 py-2 font-label text-label text-ink uppercase transition-colors hover:bg-paper"
                   >
                     {nav("contact")}
                   </Link>

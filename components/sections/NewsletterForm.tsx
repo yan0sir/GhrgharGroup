@@ -38,7 +38,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         />
         <button
           type="submit"
-          className="bg-paper px-3 font-label text-label text-ink uppercase transition-colors hover:bg-powder active:scale-[0.97]"
+          className="bg-gold px-3 font-label text-label text-ink uppercase transition-colors hover:bg-paper active:scale-[0.97]"
         >
           {t("subscribe")}
         </button>

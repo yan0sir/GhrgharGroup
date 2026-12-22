@@ -141,7 +141,7 @@ export function ValueStack({
           style={grow(1.2)}
           className={`border-t border-ink/20 pt-6 lg:border-s lg:border-t-0 lg:ps-3 lg:pt-0 ${COL}`}
         >
-          <article className="flex h-full flex-col bg-navy p-2 text-paper">
+          <article className="flex h-full flex-col bg-gold p-2 text-ink">
             <div
               data-m-image
               className="relative aspect-[4/3] overflow-hidden bg-ink lg:aspect-auto lg:min-h-[16rem] lg:flex-[1_1_0]"
