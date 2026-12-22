@@ -59,7 +59,7 @@ export function CompanyReel({
     "grid size-12 place-items-center bg-navy text-paper transition-colors duration-200 hover:bg-ink disabled:bg-stone disabled:text-ink/40";
 
   return (
-    <section className="flex h-[calc(100svh-var(--header-h))] min-h-[30rem] flex-col bg-paper pt-[clamp(1.5rem,5svh,3.5rem)]">
+    <section className="flex h-[calc(100svh-var(--header-h))] min-h-[34rem] flex-col bg-paper py-[clamp(3.5rem,9svh,7rem)]">
       <div className="mb-[clamp(1.25rem,4svh,2.5rem)] flex items-end justify-between gap-6 px-(--gutter)">
         <h2
           data-m-lines=""

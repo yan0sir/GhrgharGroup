@@ -26,7 +26,7 @@ export function IndustriesGrid({
   all: { href: string; label: string };
 }) {
   return (
-    <section className="bg-paper">
+    <section className="bg-paper py-[clamp(3.5rem,9svh,7rem)]">
       <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
         <li className="flex flex-col items-center justify-center gap-6 bg-mist px-6 py-20 text-center sm:col-span-2 lg:col-span-1 lg:py-0">
           <h2
