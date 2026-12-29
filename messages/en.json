@@ -94,6 +94,17 @@
       "previous": "Previous companies",
       "next": "Next companies"
     },
+    "timeZones": {
+      "lead": "Where we are.",
+      "title": "We work across different time zones.",
+      "cities": {
+        "edinburgh": "Edinburgh, UK",
+        "paris": "Paris, France",
+        "tripoli": "Tripoli, Libya",
+        "cairo": "Cairo, Egypt",
+        "dubai": "Dubai, UAE (HQ)"
+      }
+    },
     "explore": {
       "title": "There is more to the group than its companies",
       "partners": "From distribution agreements to co-investment, we build long-term partnerships across our industries and markets.",

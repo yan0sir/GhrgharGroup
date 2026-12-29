@@ -8,6 +8,7 @@ import { IndustriesGrid } from "@/components/home/IndustriesGrid";
 import { Manifesto } from "@/components/home/Manifesto";
 import { NewsletterBand } from "@/components/home/NewsletterBand";
 import { NewsLedger } from "@/components/home/NewsLedger";
+import { TimeZones } from "@/components/home/TimeZones";
 import { MotionScope } from "@/components/layout";
 import {
   companies,
@@ -101,6 +102,20 @@ export default async function HomePage() {
           previous: t("reel.previous"),
           next: t("reel.next"),
         }}
+      />
+      <TimeZones
+        lead={t("timeZones.lead")}
+        title={t("timeZones.title")}
+        cities={[
+          {
+            label: t("timeZones.cities.edinburgh"),
+            timeZone: "Europe/London",
+          },
+          { label: t("timeZones.cities.paris"), timeZone: "Europe/Paris" },
+          { label: t("timeZones.cities.tripoli"), timeZone: "Africa/Tripoli" },
+          { label: t("timeZones.cities.cairo"), timeZone: "Africa/Cairo" },
+          { label: t("timeZones.cities.dubai"), timeZone: "Asia/Dubai" },
+        ]}
       />
       <ExploreBand
         title={t("explore.title")}
