@@ -85,7 +85,7 @@ export function DetailHero({
         <div className="flex flex-col gap-6 px-(--gutter) pb-6 md:flex-row md:items-end md:justify-between">
           <h1
             {...motion.lines}
-            className="max-w-[12ch] font-display text-display-xl text-balance uppercase"
+            className="max-w-[14ch] font-display text-display-xl text-balance uppercase max-sm:text-[10.4vw]"
           >
             {title}
           </h1>

@@ -131,7 +131,7 @@ const typeScale = [
   },
   {
     token: "label",
-    size: "11 → 13px · Google Sans",
+    size: "12px · Inter",
     sample: "Who we are · Dubai 14:34",
     cls: "font-label text-label uppercase",
   },
@@ -257,10 +257,7 @@ export default function StyleguidePage() {
           </Text>
         </Block>
 
-        <Block
-          id="type"
-          title="Typography · Inter Display / Inter / Google Sans"
-        >
+        <Block id="type" title="Typography · Google Sans / Inter">
           <div className="flex flex-col">
             {typeScale.map((t) => (
               <div

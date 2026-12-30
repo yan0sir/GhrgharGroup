@@ -400,7 +400,7 @@ export function HeroSequence({
       >
         <h2
           data-statement
-          className="hero-statement absolute inset-x-0 top-1/2 mx-auto w-[min(14ch,80vw)] -translate-y-1/2 text-center font-display text-display-lg uppercase"
+          className="hero-statement absolute inset-x-0 top-1/2 mx-auto w-[min(17ch,84vw)] -translate-y-1/2 text-center font-display text-display-lg uppercase"
         >
           {statement}
         </h2>

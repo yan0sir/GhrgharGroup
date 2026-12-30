@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Marcellus } from "next/font/google";
+import { Google_Sans, Inter } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -17,11 +17,10 @@ const inter = Inter({
   display: "swap",
 });
 
-// Marcellus: a flared serif for all-caps display type.
-const marcellus = Marcellus({
-  variable: "--font-marcellus",
-  subsets: ["latin"],
-  weight: "400",
+// Google Sans: every heading. Inter sets the rest.
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -47,7 +46,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={localeDirection[locale] ?? "ltr"}
-      className={`${inter.variable} ${marcellus.variable} h-full antialiased`}
+      className={`${inter.variable} ${googleSans.variable} h-full antialiased`}
       // The boot script adds a `motion` class before hydration.
       suppressHydrationWarning
     >

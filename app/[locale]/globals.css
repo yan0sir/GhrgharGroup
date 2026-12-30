@@ -36,28 +36,28 @@
   /* Display sizes follow Varsity's: tight, all caps, a flared serif. */
   --text-display-xl: clamp(3rem, 2.167rem + 3.704vw, 6rem); /* 48 → 96 */
   --text-display-xl--line-height: 0.9;
-  --text-display-xl--letter-spacing: 0;
+  --text-display-xl--letter-spacing: -0.02em;
   --text-display-xl--font-weight: 400;
 
   --text-display-lg: clamp(2.5rem, 1.833rem + 2.963vw, 5rem); /* 40 → 80 */
   --text-display-lg--line-height: 0.9;
-  --text-display-lg--letter-spacing: 0;
+  --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 400;
 
   --text-display-md: clamp(2rem, 1.667rem + 1.481vw, 3.25rem); /* 32 → 52 */
   --text-display-md--line-height: 0.92;
-  --text-display-md--letter-spacing: 0;
+  --text-display-md--letter-spacing: -0.02em;
   --text-display-md--font-weight: 400;
 
   /* Giant words on the value cards */
   --text-display-2xl: clamp(4.5rem, 2.5rem + 8.889vw, 12rem); /* 72 → 192 */
   --text-display-2xl--line-height: 0.85;
-  --text-display-2xl--letter-spacing: -0.01em;
+  --text-display-2xl--letter-spacing: -0.03em;
   --text-display-2xl--font-weight: 400;
 
   --text-h3: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem); /* 20 → 24 */
   --text-h3--line-height: 0.95;
-  --text-h3--letter-spacing: 0.04em;
+  --text-h3--letter-spacing: 0;
   --text-h3--font-weight: 400;
 
   --text-body-lg: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20 */
@@ -85,7 +85,7 @@
 /* Fonts are loaded by next/font in app/[locale]/layout.tsx */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-display: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -142,6 +142,15 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
   }
 
   ::selection {
