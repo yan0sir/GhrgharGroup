@@ -22,9 +22,8 @@ export default async function NewsPage() {
         articles={latestArticles(articles.length)}
         typeLabel={(type) => tHome(`news.types.${type}`)}
       />
-      <div className="bg-paper pt-(--gutter) pb-(--gutter)">
+      <div className="bg-paper pb-(--gutter)">
         <NewsletterBand
-          grid={false}
           title={tHome("newsletter.title")}
           image={{
             src: "/images/home/hero-port.jpg",

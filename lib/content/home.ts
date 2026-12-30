@@ -79,6 +79,22 @@ export const values: Value[] = [
   },
 ];
 
+/** The photo that stands for each value on the home page. */
+const purposeImages: Record<string, string> = {
+  mission: "/images/home/careers-flag-dubai.jpg",
+  vision: "/images/home/value-vision.jpg",
+  integrity: "/images/companies/general-trading-3.jpg",
+  excellence: "/images/industries/manufacturing.jpg",
+  innovation: "/images/home/value-innovation.jpg",
+  accountability: "/images/companies/ghrghar-construction-1.jpg",
+};
+export const purpose = values.map((v) => ({
+  ...v,
+  image: { src: purposeImages[v.key], alt: "" },
+  // Keeps the logo on the flag above the statement.
+  raised: v.key === "mission",
+}));
+
 /**
  * Words on the hero chips (industries, places, values). The first six are
  * where the six menu tiles land as they shrink.

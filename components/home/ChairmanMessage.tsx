@@ -93,12 +93,12 @@ export function ChairmanMessage({
               data-signoff
               className="flex items-center gap-5 max-md:order-3 md:mt-auto md:pt-16"
             >
-              <span className="relative size-16 shrink-0 overflow-hidden bg-mist md:size-20">
+              <span className="relative size-[5.2rem] shrink-0 overflow-hidden bg-mist md:size-[6.5rem]">
                 <Image
                   src={signOff.portrait.src}
                   alt={signOff.portrait.alt}
                   fill
-                  sizes="80px"
+                  sizes="104px"
                   className="object-cover object-top"
                 />
               </span>

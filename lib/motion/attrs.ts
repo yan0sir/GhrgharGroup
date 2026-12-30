@@ -21,6 +21,8 @@ export const motion = {
   parallax: { "data-m-parallax": "" },
   /** Oversized photo layer: pans gently inside its frame while on screen. */
   pan: { "data-m-pan": "" },
+  /** Photo layer that starts large and settles back inside its frame. */
+  zoom: { "data-m-zoom": "" },
   /** Uncovers from the bottom edge up, in step with its neighbours. */
   wipe: { "data-m-wipe": "" },
   /** Thin line that draws itself as the section scrolls through. */

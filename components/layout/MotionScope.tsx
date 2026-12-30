@@ -174,6 +174,24 @@ export function MotionScope({ children }: { children: ReactNode }) {
           );
         }
 
+        // Photos that start large and settle back inside a fixed frame.
+        for (const el of q("[data-m-zoom]")) {
+          gsap.fromTo(
+            el,
+            { scale: 1.7 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el.parentElement,
+                start: "top bottom",
+                end: "clamp(center 45%)",
+                scrub: 0.5,
+              },
+            },
+          );
+        }
+
         // Tiles uncover upwards, neighbours one after another.
         const tiles = q("[data-m-wipe]");
         if (tiles.length > 0) {

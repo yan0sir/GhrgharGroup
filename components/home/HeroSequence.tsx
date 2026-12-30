@@ -61,7 +61,7 @@ const CHIP_POSITIONS: [number, number][] = [
  * splitting it into six blocks. Three flood with colour while the others
  * turn the colour of the page; the photo fades, and the coloured blocks
  * shrink into chips that scatter round the group's statement as more chips
- * join and drift.
+ * join and drift. Leaving the section, the statement shrinks out of focus.
  *
  * Without JS or with reduced motion it is two plain blocks: the photo under
  * its grid, then the statement among its chips.
@@ -233,6 +233,39 @@ export function HeroSequence({
         )
         .to({}, { duration: 0.2 });
 
+      // 5. As the opening scrolls away the statement recedes: smaller, out
+      // of focus and lagging behind the page, while the chips fade.
+      const leaving = () => ({
+        trigger: el,
+        start: () => tl.scrollTrigger!.end,
+        end: () => tl.scrollTrigger!.end + stage.offsetHeight * 0.85,
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+      });
+      gsap.fromTo(
+        q("[data-statement]"),
+        { scale: 1, y: 0, opacity: 1, filter: "blur(0px)" },
+        {
+          scale: 0.45,
+          y: () => stage.offsetHeight * 0.28,
+          opacity: 0,
+          filter: "blur(18px)",
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: leaving(),
+        },
+      );
+      gsap.fromTo(
+        q("[data-chips]"),
+        { opacity: 1 },
+        {
+          opacity: 0,
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: leaving(),
+        },
+      );
+
       return () => {
         split.revert();
         splitStatement.revert();
@@ -371,7 +404,7 @@ export function HeroSequence({
         >
           {statement}
         </h2>
-        <ul aria-hidden>
+        <ul aria-hidden data-chips>
           {words.slice(0, CHIP_POSITIONS.length).map((word, i) => {
             const s = swatch(i);
             return (
