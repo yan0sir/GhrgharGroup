@@ -24,6 +24,7 @@ export default async function NewsPage() {
       />
       <div className="bg-paper pt-(--gutter) pb-(--gutter)">
         <NewsletterBand
+          grid={false}
           title={tHome("newsletter.title")}
           image={{
             src: "/images/home/hero-port.jpg",

@@ -25,7 +25,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.1, anchors: true });
+    const lenis = new Lenis({ lerp: 0.085, anchors: true });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -39,9 +39,11 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // New page: start at the top without easing from the old position.
+  // New page: start at the top, or at the linked section, without easing from
+  // the old position.
   useEffect(() => {
-    window.__lenis?.scrollTo(0, { immediate: true, force: true });
+    const section = document.getElementById(window.location.hash.slice(1));
+    window.__lenis?.scrollTo(section ?? 0, { immediate: true, force: true });
   }, [pathname]);
 
   return null;

@@ -1,6 +1,5 @@
 export { CareersCard } from "./CareersCard";
 export { ChairmanFeature } from "./ChairmanFeature";
-export { GlobalPresence } from "./GlobalPresence";
 export { HomeHero } from "./HomeHero";
 export { IndustriesList } from "./IndustriesList";
 export { LatestNews } from "./LatestNews";
@@ -23,4 +22,6 @@ export { StoryBand } from "./StoryBand";
 export { FigureBand } from "./FigureBand";
 export { PillarList } from "./PillarList";
 export { LocalTime } from "./LocalTime";
-export { PresenceMap } from "./PresenceMap";
+export { cardSizes, CompanyPhotoCard } from "./CompanyPhotoCard";
+export { GlobeHero } from "./GlobeHero";
+export { IndustryMosaic, tileSizes } from "./IndustryMosaic";

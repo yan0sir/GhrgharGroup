@@ -29,13 +29,15 @@ export function StoryBand({
         {...motion.image}
         className="relative min-h-[22rem] overflow-hidden bg-mist lg:min-h-[38rem]"
       >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 1024px) 58vw, 100vw"
-          className="object-cover"
-        />
+        <div {...motion.pan} className="absolute inset-x-0 -inset-y-[9%]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
       <div
         className={cn(

@@ -108,7 +108,7 @@ export function SiteMenu() {
                       </span>
                       <Icon
                         name="arrow-up-right"
-                        className="size-6 -translate-x-2 opacity-0 transition-[opacity,transform] duration-300 ease-out-expo group-hover/link:translate-x-0 group-hover/link:opacity-100 rtl:-scale-x-100"
+                        className="size-6 -translate-x-2 opacity-0 transition-[opacity,translate] duration-300 ease-out-expo group-hover/link:translate-x-0 group-hover/link:opacity-100 rtl:-scale-x-100"
                       />
                     </NavLink>
                   </li>
@@ -138,7 +138,7 @@ export function SiteMenu() {
                           href={s.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-70"
+                          className="inline-flex transition-[opacity,translate] duration-200 hover:-translate-y-0.5 hover:opacity-70"
                         >
                           <Icon
                             name={s.icon}

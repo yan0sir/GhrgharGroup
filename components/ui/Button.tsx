@@ -6,7 +6,7 @@ import { Icon, type IconName } from "./Icon";
 type Variant = "primary" | "secondary" | "inverse" | "text";
 
 const base =
-  "group/button inline-flex items-center gap-2 font-label text-label uppercase transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40";
+  "group/button inline-flex items-center gap-2 font-label text-label uppercase transition-[color,background-color,border-color,scale] duration-300 ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
   // Navy fill (Varsity's lime "Contact" button, in our palette)

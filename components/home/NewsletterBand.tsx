@@ -8,9 +8,12 @@ import { NewsletterForm } from "@/components/sections/NewsletterForm";
 export function NewsletterBand({
   title,
   image,
+  grid = true,
 }: {
   title: string;
   image: { src: string; alt: string };
+  /** Thin gold grid lines over the photo (home page). */
+  grid?: boolean;
 }) {
   return (
     <section className="bg-paper px-(--gutter)">
@@ -26,14 +29,16 @@ export function NewsletterBand({
           className="-z-20 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-ink/35" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-3 grid-rows-2"
-        >
-          {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} className="border-e border-b border-gold/60" />
-          ))}
-        </div>
+        {grid && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-3 grid-rows-2"
+          >
+            {Array.from({ length: 6 }, (_, i) => (
+              <span key={i} className="border-e border-b border-gold/60" />
+            ))}
+          </div>
+        )}
         <div className="flex w-full flex-col items-center gap-8 px-6 text-center">
           <h2
             data-m-lines=""

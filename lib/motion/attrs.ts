@@ -17,6 +17,14 @@ export const motion = {
   image: { "data-m-image": "" },
   /** Hero: plays on load instead of on scroll. */
   hero: { "data-m-hero": "" },
+  /** Hero photo layer: moves slower than the page as it scrolls away. */
+  parallax: { "data-m-parallax": "" },
+  /** Oversized photo layer: pans gently inside its frame while on screen. */
+  pan: { "data-m-pan": "" },
+  /** Uncovers from the bottom edge up, in step with its neighbours. */
+  wipe: { "data-m-wipe": "" },
+  /** Thin line that draws itself as the section scrolls through. */
+  draw: { "data-m-draw": "" },
   /** Hero keyword that drifts and fades in and out. */
   drift: { "data-m-drift": "" },
 } as const;

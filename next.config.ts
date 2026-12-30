@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
       // Pages that moved from the current site.
       {
         source: "/companies",
-        destination: "/industries?view=companies",
+        destination: "/industries#companies",
         permanent: true,
       },
       { source: "/blogs", destination: "/news", permanent: true },

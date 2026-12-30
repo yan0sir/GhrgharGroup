@@ -213,6 +213,86 @@
   }
 }
 
+/*
+ * Page openings. CSS, so they play from the first paint without waiting for
+ * scripts. `scale` and `clip-path` stay clear of the transforms GSAP uses.
+ */
+@layer components {
+  .hero-settle {
+    animation: hero-settle 2.6s var(--ease-out-expo) both;
+  }
+  .hero-wipe {
+    animation: hero-wipe 1.5s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  .globe-in {
+    animation: globe-in 2.2s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes hero-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes globe-in {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+}
+
+/* Moving between pages: the old one fades, the new one settles in, and a
+   photo that was clicked grows into the next page's hero. */
+::view-transition-old(.page-out) {
+  animation: page-out 0.28s ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.7s 0.12s var(--ease-out-expo) both;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+::view-transition-image-pair(.morph) {
+  overflow: hidden;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 /* Site menu: links rise in one after another when it opens. */
 @layer components {
   .menu-dialog[open] .menu-item {

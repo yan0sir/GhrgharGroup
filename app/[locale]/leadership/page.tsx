@@ -14,6 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
+const portraitSizes =
+  "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw";
+
 export default async function LeadershipPage() {
   const t = await getTranslations("Leadership");
   const tHome = await getTranslations("Home");
@@ -52,23 +55,34 @@ export default async function LeadershipPage() {
         >
           {t("board")}
         </h2>
-        <ul
-          {...motion.stagger}
-          className="mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
-        >
+        <ul className="mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {board.map((p) => (
             <li
               key={p.slug}
-              className="group/person relative isolate flex flex-col border-line sm:border-e lg:last:border-e-0"
+              className="group/person relative isolate flex flex-col border-line sm:border-e lg:last:border-transparent"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-ink">
-                <Image
-                  src={p.image.src}
-                  alt={p.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-top transition-[filter,transform] duration-700 ease-out-expo group-hover/person:scale-[1.03] group-hover/person:grayscale-0 [@media(hover:hover)]:grayscale"
-                />
+              <div
+                {...motion.wipe}
+                className="relative aspect-[4/5] overflow-hidden bg-ink"
+              >
+                {/* Two copies, so the colour fades in over the grey one:
+                    only opacity and scale change, which stays smooth. */}
+                <div className="absolute inset-0 transition-transform duration-[1.2s] ease-out-expo group-hover/person:scale-[1.04]">
+                  <Image
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    fill
+                    sizes={portraitSizes}
+                    className="object-cover object-top grayscale"
+                  />
+                  <Image
+                    src={p.image.src}
+                    alt=""
+                    fill
+                    sizes={portraitSizes}
+                    className="object-cover object-top transition-opacity duration-700 ease-out [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/person:opacity-100"
+                  />
+                </div>
               </div>
               <div className="relative flex flex-1 flex-col px-(--gutter) pt-6 pb-10 lg:px-6">
                 <span

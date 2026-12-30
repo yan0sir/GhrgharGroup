@@ -8,6 +8,7 @@ import {
   Gallery,
   PartnersCta,
   SectionIntro,
+  cardSizes,
 } from "@/components/sections";
 import {
   Button,
@@ -62,11 +63,12 @@ export default async function CompanyPage({
   return (
     <MotionScope>
       <DetailHero
-        backHref="/industries?view=companies"
+        backHref="/industries#companies"
         backLabel={tNav("industries")}
         title={company.name}
         intro={company.summary}
         image={hero}
+        morph={{ name: `company-${company.slug}`, sizes: cardSizes }}
         tags={
           <>
             <Link href={`/industries/${industry.slug}`} className="rounded-xs">

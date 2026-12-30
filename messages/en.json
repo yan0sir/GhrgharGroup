@@ -155,15 +155,9 @@
   "Industries": {
     "metaTitle": "Industries & Companies",
     "metaDescription": "Nine industries and thirty-two companies across six countries. Filter Ghrghar Group companies by industry and country.",
-    "eyebrow": "Industries",
     "title": "Our diversified industries",
-    "intro": "Thirty-two companies across nine industries and six countries. Filter by industry or country to find the business you are looking for.",
-    "heroAlt": "Farm workers harvesting a green field",
-    "view": {
-      "label": "View",
-      "industries": "By industry",
-      "companies": "All companies"
-    },
+    "intro": "Nine industries, each run by specialists and held to the same standard. Together they give the group its balance and its reach.",
+    "heroAlt": "A container ship crossing deep blue water, seen from above",
     "filters": {
       "label": "Filter companies",
       "industry": "Industry",
@@ -173,7 +167,8 @@
     },
     "results": "{count, plural, =0 {No companies} one {# company} other {# companies}}",
     "empty": "No companies match these filters.",
-    "viewIndustry": "View industry"
+    "companies": "Our companies",
+    "count": "{count, plural, one {# company} other {# companies}}"
   },
   "Industry": {
     "eyebrow": "Industry",
@@ -218,7 +213,7 @@
     "title": "Leadership",
     "description": "Meet the chairman and board of Ghrghar Group.",
     "heading": "A family that leads together",
-    "intro": "The founder's sons each run a part of the business, with clear roles and shared values.",
+    "intro": "The board brings together the second generation of the Ghrghar family. Each member holds a defined mandate, united by sound governance, disciplined stewardship and a long-term view.",
     "board": "Board of directors",
     "aboutLink": "About the group",
     "press": "In the press",
@@ -230,10 +225,11 @@
     "heading": "Our global jurisdiction",
     "intro": "We are headquartered in Dubai, with companies across North Africa, the Gulf and Europe.",
     "countries": "Where to find us",
-    "localTime": "Local time",
     "headOffice": "Head office",
     "map": "View on map",
-    "flagAlt": "A Ghrghar Group flag flying over the Dubai skyline"
+    "flagAlt": "A Ghrghar Group flag flying over the Dubai skyline",
+    "globe": "A spinning globe with the group's countries lit in gold: the United Arab Emirates, Libya, Egypt, the United Kingdom and France",
+    "pick": "Choose a country to see it on the globe"
   },
   "Sustainability": {
     "title": "Sustainability",

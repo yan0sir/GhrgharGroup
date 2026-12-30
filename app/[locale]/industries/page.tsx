@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { MotionScope } from "@/components/layout";
 import {
   DetailHero,
   IndustriesExplorer,
   IndustriesExplorerFallback,
+  IndustryMosaic,
 } from "@/components/sections";
-import { Container } from "@/components/ui";
 import {
   companies,
   countries,
   countryBySlug,
   industries,
+  industriesWithCompanies,
   industryBySlug,
 } from "@/lib/content";
-import { MotionScope } from "@/components/layout";
+import { motion } from "@/lib/motion/attrs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Industries");
@@ -28,12 +30,15 @@ const explorerData = {
   companies: companies.map((c) => ({
     slug: c.slug,
     name: c.name,
-    summary: c.summary,
     industry: c.industry,
-    industryName: industryBySlug[c.industry].name,
     country: c.country,
-    countryShort: c.country ? countryBySlug[c.country].short : undefined,
-    city: c.city,
+    meta: [
+      industryBySlug[c.industry].name,
+      c.city ?? (c.country && countryBySlug[c.country].short),
+    ]
+      .filter(Boolean)
+      .join(", "),
+    image: c.images[0],
   })),
 };
 
@@ -45,14 +50,37 @@ export default async function IndustriesPage() {
       <DetailHero
         title={t("title")}
         intro={t("intro")}
-        image={{ src: "/images/industries/hero.jpg", alt: t("heroAlt") }}
+        image={{
+          src: "/images/companies/ghrghar-logistics-1.jpg",
+          alt: t("heroAlt"),
+        }}
       />
-      <section className="bg-paper section-y-sm">
-        <Container>
-          <Suspense fallback={<IndustriesExplorerFallback {...explorerData} />}>
-            <IndustriesExplorer {...explorerData} />
-          </Suspense>
-        </Container>
+
+      <section aria-label={t("title")} className="bg-paper px-2 pb-2">
+        <IndustryMosaic
+          items={industriesWithCompanies().map((i) => ({
+            slug: i.slug,
+            name: i.name,
+            summary: i.summary,
+            count: t("count", { count: i.companies.length }),
+            image: i.image,
+          }))}
+        />
+      </section>
+
+      <section
+        id="companies"
+        className="scroll-mt-(--header-h) bg-paper px-(--gutter) section-y-sm"
+      >
+        <h2
+          {...motion.lines}
+          className="mb-10 font-display text-display-md uppercase lg:mb-14"
+        >
+          {t("companies")}
+        </h2>
+        <Suspense fallback={<IndustriesExplorerFallback {...explorerData} />}>
+          <IndustriesExplorer {...explorerData} />
+        </Suspense>
       </section>
     </MotionScope>
   );

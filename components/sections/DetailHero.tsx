@@ -1,12 +1,12 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { type ReactNode, ViewTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import type { ImageRef } from "@/lib/content";
 import { motion } from "@/lib/motion/attrs";
 
 /**
- * Hero for inner pages, after the home page opening: a full-bleed photo split
- * by thin grid lines, an optional back link top-left, the title bottom-left
+ * Hero for inner pages, after the home page opening: a full-bleed photo with
+ * an optional back link top-left, the title bottom-left
  * and tags bottom-right. An intro, if given, follows in a narrow column.
  */
 export function DetailHero({
@@ -16,6 +16,7 @@ export function DetailHero({
   intro,
   tags,
   image,
+  morph,
 }: {
   backHref?: string;
   backLabel?: string;
@@ -23,34 +24,46 @@ export function DetailHero({
   intro?: string;
   tags?: ReactNode;
   image: ImageRef;
+  /** Matches the photo that opened this page, so it grows into the hero. */
+  morph?: { name: string; sizes: string };
 }) {
   return (
     <>
       <section
         {...motion.hero}
-        className="relative isolate flex h-[min(calc(100svh-var(--header-h)),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden bg-ink text-paper"
+        className="relative isolate flex h-[min(calc(100svh-var(--header-h)),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden text-paper"
       >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/60 via-ink/10 to-ink/25" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-2 grid-rows-2 md:grid-cols-3"
-        >
-          {Array.from({ length: 6 }, (_, i) => (
-            <span
-              key={i}
-              className="border-e border-b border-paper/50 max-md:[&:nth-child(n+5)]:hidden"
-            />
-          ))}
-        </div>
-
+        <MaybeMorph name={morph?.name}>
+          {/* The dark backing sits with the photo: on the section it would cover
+              the photo while that grows in from the previous page. */}
+          <div className="absolute inset-0 -z-20 overflow-hidden bg-ink">
+            <div {...motion.parallax} className="absolute inset-0">
+              <div className="hero-settle absolute inset-0">
+                {morph && (
+                  // The file the clicked photo already loaded, so there is
+                  // something to show while the full size arrives.
+                  <Image
+                    src={image.src}
+                    alt=""
+                    fill
+                    loading="eager"
+                    sizes={morph.sizes}
+                    className="object-cover"
+                  />
+                )}
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </MaybeMorph>
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/70 via-ink/15 to-ink/25" />
         <div className="p-3 md:p-4">
           {backHref && backLabel && (
             <Link
@@ -100,5 +113,20 @@ export function DetailHero({
         </section>
       )}
     </>
+  );
+}
+
+function MaybeMorph({
+  name,
+  children,
+}: {
+  name?: string;
+  children: ReactNode;
+}) {
+  if (!name) return children;
+  return (
+    <ViewTransition name={name} share="morph" default="none">
+      {children}
+    </ViewTransition>
   );
 }

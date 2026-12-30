@@ -48,12 +48,20 @@ export default async function AboutPage() {
         >
           {t("timeline")}
         </h2>
+        <div
+          {...motion.draw}
+          aria-hidden
+          className="mt-14 h-0.5 origin-left bg-gold max-lg:hidden lg:mt-24 rtl:origin-right"
+        />
         <ol
           {...motion.stagger}
-          className="mt-14 grid gap-y-12 md:grid-cols-2 lg:mt-24 lg:grid-cols-4"
+          className="grid gap-y-12 max-lg:mt-14 md:grid-cols-2 lg:grid-cols-4"
         >
           {milestones.map((m) => (
-            <li key={m.year} className="border-t-2 border-gold pe-8 pt-6">
+            <li
+              key={m.year}
+              className="border-gold pe-8 pt-6 max-lg:border-t-2"
+            >
               <p className="font-display text-[clamp(3.25rem,2.4rem+2.6vw,5rem)] leading-none text-navy">
                 {m.year}
               </p>

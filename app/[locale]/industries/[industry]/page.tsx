@@ -6,6 +6,7 @@ import {
   DetailHero,
   Gallery,
   SectionIntro,
+  tileSizes,
 } from "@/components/sections";
 import {
   Container,
@@ -65,6 +66,7 @@ export default async function IndustryPage({
         title={industry.name}
         intro={industry.intro}
         image={industry.image}
+        morph={{ name: `industry-${industry.slug}`, sizes: tileSizes }}
         tags={
           <>
             <Tag active>{t("count", { count: list.length })}</Tag>
@@ -148,7 +150,7 @@ export default async function IndustryPage({
             <p className="mb-4 font-label text-label uppercase opacity-70">
               {t("next")}
             </p>
-            <p className="font-display text-display-lg uppercase">
+            <p className="font-display text-display-lg uppercase max-sm:text-[2.125rem]">
               {next.name}
             </p>
           </div>

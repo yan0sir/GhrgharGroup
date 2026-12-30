@@ -49,15 +49,17 @@ export function SplitHero({
           {children}
         </div>
       </div>
-      <div className="relative min-h-[26rem] overflow-hidden bg-mist">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className={cn("object-cover", imageClassName)}
-        />
+      <div className="hero-wipe relative min-h-[26rem] overflow-hidden bg-mist">
+        <div {...motion.parallax} className="absolute inset-0">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={cn("hero-settle object-cover", imageClassName)}
+          />
+        </div>
       </div>
     </section>
   );

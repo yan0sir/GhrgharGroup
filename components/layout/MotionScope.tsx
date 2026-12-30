@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useRef, ViewTransition } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -142,6 +142,74 @@ export function MotionScope({ children }: { children: ReactNode }) {
           );
         }
 
+        // Hero photos hang back as the page scrolls on.
+        for (const el of q("[data-m-parallax]")) {
+          gsap.to(el, {
+            yPercent: 14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.closest("section") ?? el,
+              start: "clamp(top top+=96)",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        // Photos pan inside their frame.
+        for (const el of q("[data-m-pan]")) {
+          gsap.fromTo(
+            el,
+            { yPercent: -6 },
+            {
+              yPercent: 6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        // Tiles uncover upwards, neighbours one after another.
+        const tiles = q("[data-m-wipe]");
+        if (tiles.length > 0) {
+          gsap.set(tiles, { clipPath: "inset(100% 0% 0% 0%)" });
+          ScrollTrigger.batch(tiles, {
+            start: "top 90%",
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 1.3,
+                stagger: 0.12,
+                ease: "expo.inOut",
+                clearProps: "clipPath",
+              }),
+          });
+        }
+
+        // Lines that draw with the scroll.
+        for (const el of q("[data-m-draw]")) {
+          gsap.fromTo(
+            el,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                end: "top 40%",
+                scrub: 0.6,
+              },
+            },
+          );
+        }
+
         // Stats: count up once.
         for (const el of q("[data-m-count]")) {
           const target = Number(el.dataset.mCount);
@@ -219,8 +287,10 @@ export function MotionScope({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={scope} data-m-scope="" className="flex flex-1 flex-col">
-      {children}
-    </div>
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <div ref={scope} data-m-scope="" className="flex flex-1 flex-col">
+        {children}
+      </div>
+    </ViewTransition>
   );
 }
