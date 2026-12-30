@@ -7,7 +7,8 @@ const img = (slug: string, n: number, alt: string): ImageRef => ({
 
 // From ghrghar.com/companies (copy lightly edited for typos and length).
 // country: null where the current site doesn't say. Facts are only the
-// fields the current site lists.
+// fields the current site lists, plus the contact details and social pages
+// the companies publish on their own sites.
 export const companies: Company[] = [
   {
     slug: "ghargrow-agro-industries",
@@ -22,9 +23,27 @@ export const companies: Company[] = [
       "As one of Libya's largest distributors of CLAAS tractors and Western irrigation systems, Ghargrow supports farmers with innovative technology, product training, maintenance and after-sales service that improve productivity, sustainability and long-term growth.",
     ],
     hq: "Benghazi, Libya",
-    phone: "+218 92 606 0194",
+    phones: [
+      { number: "+218 92 606 0194", label: "Benghazi" },
+      { number: "+218 92 606 0197", label: "Sabha" },
+      { number: "+218 92 606 0195", label: "Jalu" },
+    ],
     email: "info@ghargrow.com",
     website: "https://www.ghargrow.com/",
+    social: [
+      {
+        platform: "facebook",
+        url: "https://www.facebook.com/profile.php?id=61550705035262",
+      },
+      {
+        platform: "instagram",
+        url: "https://www.instagram.com/ghargrow_official/",
+      },
+      {
+        platform: "linkedin",
+        url: "https://www.linkedin.com/company/ghargrow-agro-industries/",
+      },
+    ],
     images: [
       img(
         "ghargrow-agro-industries",
@@ -109,9 +128,8 @@ export const companies: Company[] = [
       "Popular with Libyan expats and locals alike, Acacus is a unique destination in Cairo for genuine Libyan hospitality.",
     ],
     hq: "Cairo, Egypt",
-    phone: "+20 11 11729864",
+    phones: [{ number: "+20 11 11729864" }],
     email: "acacuseg@gmail.com",
-    website: "https://acacuseg.com/",
     images: [
       img("acacus-restaurant", 1, "Dessert served at Acacus Restaurant"),
       img("acacus-restaurant", 3, "Spread of traditional Libyan dishes"),
@@ -151,9 +169,20 @@ export const companies: Company[] = [
       "With an emphasis on personal service from booking to check-out, FirstStay combines convenience, quality and hospitality for a refined stay in Dubai.",
     ],
     hq: "Dubai, United Arab Emirates",
-    phone: "+971 56 526 3886",
+    phones: [{ number: "+971 56 526 3886" }, { number: "+971 56 526 2120" }],
     email: "reservations@firststay.ae",
     website: "https://firststay.ae/",
+    social: [
+      {
+        platform: "facebook",
+        url: "https://www.facebook.com/people/FirstStay/61551492111944/",
+      },
+      {
+        platform: "instagram",
+        url: "https://www.instagram.com/firststay_dubai/",
+      },
+      { platform: "tiktok", url: "https://www.tiktok.com/@firststay_dubai" },
+    ],
     images: [
       img("firststay", 1, "Balcony overlooking the Dubai skyline"),
       img("firststay", 3, "Bedroom with floor-to-ceiling city views"),
@@ -173,9 +202,13 @@ export const companies: Company[] = [
       "Its focus is the hospitality sector, providing coffee beans, capsules and espresso products for professional use, bringing traditional Italian espresso to food and beverage outlets.",
     ],
     hq: "Dubai, United Arab Emirates",
-    phone: "+971 4 252 2544",
+    phones: [{ number: "+971 4 252 2544" }, { number: "+971 56 728 7621" }],
     email: "inquiry@sadeenuae.com",
     website: "https://www.kimbo.ae/",
+    whatsapp: "+971 56 728 7621",
+    social: [
+      { platform: "instagram", url: "https://www.instagram.com/kimbouaedxb/" },
+    ],
     images: [
       img("kimbo-coffee", 1, "Cup of Kimbo espresso"),
       img("kimbo-coffee", 3, "Barista serving coffee and pastries"),
@@ -217,7 +250,7 @@ export const companies: Company[] = [
       "Advanced techniques, a skilled team and a commitment to quality and safety mean timely delivery, fine craftsmanship and long-term value.",
     ],
     hq: "Libya",
-    phone: "+218 91 982 1900",
+    phones: [{ number: "+218 91 982 1900" }],
     images: [
       img(
         "ghrghar-construction",
@@ -240,7 +273,7 @@ export const companies: Company[] = [
     ],
     hq: "Libya",
     // TODO(client): the current site lists an Egyptian number for a Libyan company.
-    phone: "+20 10 16110352",
+    phones: [{ number: "+20 10 16110352" }],
     images: [
       img("ghrghar-readymix", 1, "Concrete being poured at sunrise"),
       img("ghrghar-readymix", 2, "Fleet of Ghrghar concrete mixer trucks"),
@@ -295,7 +328,7 @@ export const companies: Company[] = [
       "Fitness centres, rooftop lounges, fine dining and a 24/7 concierge serve long-term residents and short-stay guests alike.",
     ],
     hq: "Cairo, Egypt",
-    phone: "+20 10 19403994",
+    phones: [{ number: "+20 10 19403994" }],
     images: [
       img("ghrghar-towers", 1, "Ghrghar Towers against a blue sky"),
       img("ghrghar-towers", 3, "Ornate tower façade with balconies"),
@@ -314,7 +347,7 @@ export const companies: Company[] = [
       "Located in the growing Tajura area, it offers a peaceful lifestyle with easy access to the heart of Tripoli.",
     ],
     hq: "Tripoli, Libya",
-    phone: "+218 91 982 1900",
+    phones: [{ number: "+218 91 982 1900" }],
     images: [
       img("tajura-compound", 1, "Aerial view of villas at Tajura Compound"),
       img("tajura-compound", 3, "Modern white villas at Tajura Compound"),
@@ -334,7 +367,7 @@ export const companies: Company[] = [
       "A range of contemporary villa models, landscaped surroundings and shared spaces combine privacy and comfort with easy connections to the city.",
     ],
     hq: "Tripoli, Libya",
-    phone: "+218 91 982 1900",
+    phones: [{ number: "+218 91 982 1900" }],
     images: [
       img("tripoli-hills", 1, "Row of villas at Tripoli Hills"),
       img("tripoli-hills", 3, "Street of white villas under a blue sky"),
@@ -375,9 +408,22 @@ export const companies: Company[] = [
       "Its services span branding, website design and development, SEO and SEM, social media, advertising, influencer marketing, content, photography, video and email and SMS marketing, always focused on measurable results.",
     ],
     hq: "O14 Tower, Marasi Drive, Dubai, United Arab Emirates",
-    phone: "+971 50 377 0523",
+    phones: [{ number: "+971 50 377 0523" }],
     email: "sales@9inesolutions.com",
     website: "https://9inesolutions.com/",
+    whatsapp: "+971 50 377 0523",
+    social: [
+      {
+        platform: "facebook",
+        url: "https://www.facebook.com/people/9ine-Marketing-Solutions/61586723916956/",
+      },
+      { platform: "instagram", url: "https://www.instagram.com/9inesolutions" },
+      {
+        platform: "linkedin",
+        url: "https://www.linkedin.com/company/9ine-marketing-solutions",
+      },
+      { platform: "tiktok", url: "https://www.tiktok.com/@9inesolutions" },
+    ],
     images: [
       img(
         "9inesolutions",

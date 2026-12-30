@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage() {
   const t = await getTranslations("Contact");
   const tForm = await getTranslations("Form.topics");
-  const reachable = companies.filter((c) => c.phone || c.email);
+  const reachable = companies.filter((c) => c.phones || c.email);
 
   return (
     <MotionScope>
@@ -114,13 +114,13 @@ export default async function ContactPage() {
                 </Link>
               </h3>
               <p>
-                {c.phone && (
+                {c.phones && (
                   <a
-                    href={`tel:${c.phone.replace(/\s/g, "")}`}
+                    href={`tel:${c.phones[0].number.replace(/\s/g, "")}`}
                     className="link-underline"
                     dir="ltr"
                   >
-                    {c.phone}
+                    {c.phones[0].number}
                   </a>
                 )}
               </p>

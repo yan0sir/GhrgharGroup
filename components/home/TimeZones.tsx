@@ -4,11 +4,17 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type City = { label: string; timeZone: string };
+type City = {
+  label: string;
+  timeZone: string;
+  /** Head office: the clock the section opens on. Goes in the middle. */
+  hq?: boolean;
+};
 
 /** Local time on a 12-hour face, and the angle of its hour hand. */
 const read = (now: Date, timeZone: string) => {
@@ -31,9 +37,10 @@ const read = (now: Date, timeZone: string) => {
 
 /**
  * One clock face per city, each with a single gold hour hand on its live
- * local time. On desktop the section holds under the header while the hands
- * sweep once round to the hour and the times appear; on small screens they
- * sweep in as the section arrives.
+ * local time. The head office opens the section on its own, filling the
+ * screen, and shrinks into the middle of the row as the page scrolls while
+ * the other cities come out from behind it. The section holds under the
+ * header on desktop; on small screens the same happens in passing.
  */
 export function TimeZones({
   lead,
@@ -53,46 +60,151 @@ export function TimeZones({
       if (!document.documentElement.classList.contains("motion")) return;
       const el = root.current!;
       const q = gsap.utils.selector(el);
+      const hq = q("[data-hq]")[0] as HTMLElement;
+      const others = q("[data-clock]:not([data-hq])") as HTMLElement[];
+      const outward = { each: 0.06, from: "center" } as const;
 
-      gsap.from(q("[data-clock]"), {
-        y: 90,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.09,
-        ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 60%", once: true },
+      /** How far a clock sits from the middle of the section. */
+      const toMiddle = (li: HTMLElement) => ({
+        x: el.clientWidth / 2 - li.offsetLeft - li.offsetWidth / 2,
+        y: el.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2,
       });
 
-      const sweep = (scrollTrigger: ScrollTrigger.Vars, ease: string) =>
-        gsap
-          .timeline({ scrollTrigger })
-          .from(q("[data-hand]"), {
+      /** The head office from `scale` down to its place in the row. */
+      const shrink = (tl: gsap.core.Timeline, scale: () => number) => {
+        tl.fromTo(
+          hq,
+          { scale },
+          // Not promoted to its own layer, so the face stays sharp.
+          { scale: 1, duration: 1, ease: "power2.inOut", force3D: false },
+          0,
+        ).from(
+          hq.querySelector("[data-hand]"),
+          {
             rotation: -360,
             svgOrigin: "167 167",
             duration: 1,
-            stagger: 0.08,
-            ease,
-          })
-          .from(q("[data-time]"), { opacity: 0, duration: 0.25 }, ">-0.35");
+            ease: "power1.inOut",
+          },
+          0,
+        );
+        // Lines keep their weight while the face is large.
+        for (const line of hq.querySelectorAll("circle[stroke-width], line")) {
+          const width = Number(line.getAttribute("stroke-width"));
+          tl.fromTo(
+            line,
+            { attr: { "stroke-width": () => width / scale() } },
+            {
+              attr: { "stroke-width": width },
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            0,
+          );
+        }
+        return tl;
+      };
+
+      /** The other hands sweep once round to the hour. */
+      const arrive = (tl: gsap.core.Timeline, at: number) =>
+        tl
+          .from(
+            others.map((li) => li.querySelector("[data-hand]")),
+            {
+              rotation: -360,
+              svgOrigin: "167 167",
+              duration: 0.8,
+              stagger: outward,
+              ease: "power2.out",
+            },
+            at,
+          )
+          .from(
+            others.map((li) => li.querySelector("[data-time]")),
+            { opacity: 0, duration: 0.25 },
+            at + 0.6,
+          );
 
       const mm = gsap.matchMedia();
       mm.add("(min-width: 64rem)", () => {
-        sweep(
-          {
+        const tl = gsap.timeline({
+          scrollTrigger: {
             trigger: el,
             start: () =>
               `top top+=${document.querySelector("header")?.offsetHeight ?? 96}`,
-            end: () => `+=${window.innerHeight * 0.7}`,
+            end: () => `+=${window.innerHeight * 1.3}`,
             pin: true,
             pinSpacing: true,
             scrub: 0.8,
             invalidateOnRefresh: true,
           },
-          "power1.out",
+        });
+        shrink(
+          tl,
+          () =>
+            (Math.min(el.clientHeight, el.clientWidth) * 0.9) / hq.offsetWidth,
         );
+        tl.fromTo(
+          hq,
+          { y: () => toMiddle(hq).y },
+          { y: 0, duration: 1, ease: "power2.inOut", force3D: false },
+          0,
+        )
+          .fromTo(
+            q("[data-title]"),
+            { opacity: 0, y: 60 },
+            { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+            0.55,
+          )
+          .fromTo(
+            others,
+            {
+              opacity: 0,
+              scale: 0.7,
+              x: (_, li) => toMiddle(li).x * 0.55,
+            },
+            {
+              opacity: 1,
+              scale: 1,
+              x: 0,
+              duration: 0.7,
+              stagger: outward,
+              ease: "power2.out",
+            },
+            0.6,
+          );
+        // A moment at rest before the page moves on.
+        arrive(tl, 0.65).to({}, { duration: 0.2 });
       });
+
       mm.add("(max-width: 63.99rem)", () => {
-        sweep({ trigger: el, start: "top 55%", once: true }, "expo.out");
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: hq,
+            start: "top 70%",
+            end: () => `+=${window.innerHeight * 0.55}`,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        });
+        gsap.set(hq, { transformOrigin: "50% 0%" });
+        // Hidden from the start, not only once each one's turn comes.
+        gsap.set(others, { opacity: 0 });
+        shrink(tl, () => (el.clientWidth * 0.92) / hq.offsetWidth);
+        tl.fromTo(
+          others,
+          { opacity: 0, y: 70, scale: 0.85 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+          0.6,
+        );
+        arrive(tl, 0.65);
       });
     },
     { scope: root },
@@ -101,23 +213,30 @@ export function TimeZones({
   return (
     <section
       ref={root}
-      className="flex flex-col justify-between gap-14 bg-midnight px-(--gutter) py-[clamp(3.5rem,9svh,7rem)] text-paper lg:min-h-[calc(100svh-var(--header-h))]"
+      className="relative flex flex-col justify-between gap-14 overflow-hidden bg-midnight px-(--gutter) py-[clamp(3.5rem,9svh,7rem)] text-paper lg:min-h-[calc(100svh-var(--header-h))]"
     >
-      <h2
-        data-m-lines=""
-        className="max-w-[20ch] font-display text-display-lg uppercase"
-      >
-        <span className="text-steel">{lead}</span> {title}
-      </h2>
+      <div data-title>
+        <h2
+          data-m-lines=""
+          className="max-w-[20ch] font-display text-display-lg uppercase"
+        >
+          <span className="text-steel">{lead}</span> {title}
+        </h2>
+      </div>
 
-      <ul className="flex flex-wrap justify-center gap-4 lg:flex-nowrap lg:gap-5">
-        {cities.map(({ label, timeZone }) => {
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5 lg:gap-5">
+        {cities.map(({ label, timeZone, hq }) => {
           const local = now && read(now, timeZone);
           return (
             <li
               key={label}
               data-clock
-              className="relative aspect-square w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] lg:w-auto lg:flex-1"
+              data-hq={hq || undefined}
+              className={cn(
+                "relative aspect-square",
+                hq &&
+                  "max-lg:order-first max-lg:col-span-full max-lg:w-[62%] max-lg:justify-self-center sm:max-lg:w-[42%]",
+              )}
             >
               <svg
                 viewBox="0 0 334 334"

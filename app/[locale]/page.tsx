@@ -112,9 +112,13 @@ export default async function HomePage() {
             timeZone: "Europe/London",
           },
           { label: t("timeZones.cities.paris"), timeZone: "Europe/Paris" },
+          {
+            label: t("timeZones.cities.dubai"),
+            timeZone: "Asia/Dubai",
+            hq: true,
+          },
           { label: t("timeZones.cities.tripoli"), timeZone: "Africa/Tripoli" },
           { label: t("timeZones.cities.cairo"), timeZone: "Africa/Cairo" },
-          { label: t("timeZones.cities.dubai"), timeZone: "Asia/Dubai" },
         ]}
       />
       <ExploreBand

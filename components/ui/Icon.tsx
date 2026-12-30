@@ -24,6 +24,7 @@ const paths = {
       <path d="M16.5 7.5v.01" />
     </>
   ),
+  tiktok: <path d="M13 4v11.5a3.5 3.5 0 1 1-3.5-3.5M13 4a5 5 0 0 0 5 5" />,
   facebook: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />,
 } as const;
 

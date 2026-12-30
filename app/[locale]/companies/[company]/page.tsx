@@ -15,6 +15,7 @@ import {
   Container,
   Grid,
   Heading,
+  Icon,
   Section,
   Tag,
   Text,
@@ -120,13 +121,34 @@ export default async function CompanyPage({
                   { label: t("hq"), value: company.hq },
                   {
                     label: t("phone"),
-                    value: company.phone && (
+                    value: company.phones && (
+                      <ul className="flex flex-col gap-1.5">
+                        {company.phones.map(({ number, label }) => (
+                          <li key={number}>
+                            {label && `${label}: `}
+                            <a
+                              href={`tel:${number.replace(/\s/g, "")}`}
+                              className={linkClass}
+                              dir="ltr"
+                            >
+                              {number}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                  {
+                    label: t("whatsapp"),
+                    value: company.whatsapp && (
                       <a
-                        href={`tel:${company.phone.replace(/\s/g, "")}`}
+                        href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className={linkClass}
                         dir="ltr"
                       >
-                        {company.phone}
+                        {company.whatsapp}
                       </a>
                     ),
                   },
@@ -149,6 +171,31 @@ export default async function CompanyPage({
                       >
                         {displayUrl(company.website)}
                       </a>
+                    ),
+                  },
+                  {
+                    label: t("social"),
+                    value: company.social && (
+                      <ul className="flex flex-wrap gap-x-6">
+                        {company.social.map(({ platform, url }) => (
+                          <li key={platform}>
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group/social inline-flex items-center gap-2 py-2"
+                            >
+                              <Icon
+                                name={platform}
+                                className="size-5 transition-transform duration-500 ease-out-expo group-hover/social:-translate-y-0.5"
+                              />
+                              <span className="link-underline">
+                                {t(`platforms.${platform}`)}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     ),
                   },
                 ]}

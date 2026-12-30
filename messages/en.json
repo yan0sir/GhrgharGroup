@@ -191,7 +191,15 @@
     "visit": "Visit website",
     "gallery": "Gallery",
     "more": "More from {industry}",
-    "viewIndustry": "View {industry}"
+    "viewIndustry": "View {industry}",
+    "whatsapp": "WhatsApp",
+    "social": "Social media",
+    "platforms": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok"
+    }
   },
   "About": {
     "title": "About",

@@ -38,6 +38,8 @@ export type Industry = {
   pillars: { title: string; body: string }[];
 };
 
+export type SocialPlatform = "facebook" | "instagram" | "linkedin" | "tiktok";
+
 export type Company = {
   slug: string;
   name: string;
@@ -51,9 +53,13 @@ export type Company = {
   description: string[];
   /** Head office as written on the current site. */
   hq?: string;
-  phone?: string;
+  /** Main number first; the label says which office it reaches. */
+  phones?: { number: string; label?: string }[];
   email?: string;
   website?: string;
+  /** Number that takes WhatsApp messages. */
+  whatsapp?: string;
+  social?: { platform: SocialPlatform; url: string }[];
   /** First image is the hero; the rest form the gallery. */
   images: ImageRef[];
 };
