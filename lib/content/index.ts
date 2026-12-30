@@ -3,11 +3,15 @@ import { countryBySlug } from "./countries";
 import { industries } from "./industries";
 import type { ImageRef } from "./types";
 
+export * from "./about";
 export * from "./companies";
 export * from "./countries";
 export * from "./home";
 export * from "./industries";
+export * from "./leadership";
 export * from "./news";
+export * from "./privacy";
+export * from "./sustainability";
 export * from "./types";
 
 /** Industries with their companies and the countries they operate in. */

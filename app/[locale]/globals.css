@@ -203,10 +203,13 @@
   html.motion [data-m-scope] [data-m-image] img {
     opacity: 0;
   }
-  /* SplitText line masks: room for accents above capitals. */
+  /* SplitText line masks: room for accents above capitals and for the tails
+     of letters like g and y below. */
   .m-line-mask {
     padding-block-start: 0.08em;
     margin-block-start: -0.08em;
+    padding-block-end: 0.2em;
+    margin-block-end: -0.2em;
   }
 }
 

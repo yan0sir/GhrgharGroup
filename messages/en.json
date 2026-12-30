@@ -197,5 +197,174 @@
     "gallery": "Gallery",
     "more": "More from {industry}",
     "viewIndustry": "View {industry}"
+  },
+  "About": {
+    "title": "About",
+    "description": "Ghrghar Group is a family-led holding company founded in 1992, with companies across nine industries.",
+    "heading": "Built on structure, substance and trust",
+    "imageAlt": "Cranes at a port at dusk",
+    "story": "What began in 1992 as one family's plan to build a diversified enterprise is now a group of companies working across nine industries.",
+    "storyMore": "As markets have changed, we have kept expanding: strengthening what we do well, entering new countries, and building businesses meant to last for generations.",
+    "timeline": "How we got here",
+    "purpose": "What we stand for",
+    "leadershipLink": "Meet our leadership",
+    "figures": "The group in figures",
+    "next": "Get to know the group",
+    "leadershipBody": "The family members who lead the group, and what each of them looks after.",
+    "presenceBody": "Where we work, and the companies you will find in each country.",
+    "partnersBody": "How we work with distributors, investors, suppliers and governments."
+  },
+  "Leadership": {
+    "title": "Leadership",
+    "description": "Meet the chairman and board of Ghrghar Group.",
+    "heading": "A family that leads together",
+    "intro": "The founder's sons each run a part of the business, with clear roles and shared values.",
+    "board": "Board of directors",
+    "aboutLink": "About the group",
+    "press": "In the press",
+    "allNews": "All news"
+  },
+  "Presence": {
+    "title": "Global Presence",
+    "description": "Where Ghrghar Group works: the UAE, Libya, Egypt, the UK and France.",
+    "heading": "Our global jurisdiction",
+    "intro": "We are headquartered in Dubai, with companies across North Africa, the Gulf and Europe.",
+    "countries": "Where to find us",
+    "localTime": "Local time",
+    "headOffice": "Head office",
+    "map": "View on map",
+    "flagAlt": "A Ghrghar Group flag flying over the Dubai skyline"
+  },
+  "Sustainability": {
+    "title": "Sustainability",
+    "description": "How Ghrghar Group looks after the people, communities and places where it works.",
+    "heading": "Growing with care",
+    "intro": "Sustainability and innovation are the foundation of how we grow, partner and lead. Five values guide the work.",
+    "imageAlt": "A single tree in a field of long grass",
+    "pillars": "Five values in practice",
+    "caseFigure": "45%",
+    "caseUpTo": "Up to",
+    "caseTitle": "Less water in the field",
+    "caseBody": "Ghargrow's automated irrigation can cut water use by up to 45%, Badr Ghrghar told Forbes in November 2025. Farmers control it from a phone or tablet.",
+    "caseLink": "Read the story",
+    "caseAlt": "Pivot irrigation system over a green field",
+    "next": "Take part",
+    "partnersBody": "Work with us on projects that last.",
+    "careersBody": "Build your career in one of our companies.",
+    "agricultureBody": "See how our farms and agriculture companies work.",
+    "agricultureLabel": "Agriculture"
+  },
+  "Partners": {
+    "title": "Partners & Investors",
+    "description": "Partner with Ghrghar Group on distribution, co-investment, supply and infrastructure.",
+    "heading": "Partner with Ghrghar",
+    "intro": "We build long-term partnerships across our industries and markets, from distribution agreements to co-investment.",
+    "cta": "Start a conversation",
+    "why": "Why partner with us",
+    "ways": "Ways to work together",
+    "waysList": [
+      {
+        "title": "Distribution",
+        "body": "Bring your products to our markets through companies that already know them."
+      },
+      {
+        "title": "Co-investment",
+        "body": "Invest alongside us in real estate, agriculture, manufacturing and more."
+      },
+      {
+        "title": "Supply",
+        "body": "Supply materials, equipment and services to our businesses."
+      },
+      {
+        "title": "Government and infrastructure",
+        "body": "Work with us on housing, construction and food security projects."
+      }
+    ],
+    "caseLabel": "A partnership in practice",
+    "caseTitle": "Bringing pivot irrigation to Libya",
+    "caseBody": "In 2023, Ghargrow became the exclusive distributor of Aisco Solutions irrigation systems in Libya. Aisco is part of Alkorayef Group. The systems help farmers grow more with less water.",
+    "caseLink": "Read the story",
+    "enquiry": "Tell us about your proposal",
+    "enquiryBody": "Share who you are and what you have in mind. The more specific you are, the easier it is to reach the right person.",
+    "next": "Learn more about us",
+    "aboutBody": "Our history, mission and values.",
+    "leadershipBody": "The people who lead the group.",
+    "newsBody": "Press coverage and announcements."
+  },
+  "News": {
+    "title": "Newsroom",
+    "description": "Press coverage, partnerships and announcements from Ghrghar Group.",
+    "back": "Newsroom",
+    "source": "This is a summary of an article published by {source}.",
+    "more": "More news"
+  },
+  "Careers": {
+    "title": "Careers",
+    "description": "Work with Ghrghar Group across nine industries.",
+    "heading": "Join pioneers in shaping the future",
+    "intro": "We work across very different industries, so there are many ways to learn, lead and make an impact here.",
+    "cta": "Send your CV",
+    "where": "Where you could work",
+    "count": "{count, plural, one {# company} other {# companies}}",
+    "roles": "Open roles",
+    "empty": "There are no open roles listed right now.",
+    "emptyBody": "You can still send us your CV. Tell us which industry interests you and what you do best.",
+    "apply": "Send us your CV",
+    "applyBody": "Attach your CV as a PDF, up to 4 MB."
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "Contact Ghrghar Group in Dubai, or reach one of our companies directly.",
+    "heading": "Get in touch",
+    "headOffice": "Head office",
+    "map": "View on map",
+    "follow": "Follow us",
+    "form": "Send us a message",
+    "companies": "Contact a company directly",
+    "companiesBody": "For bookings, orders and sales, our companies can help you fastest."
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "description": "How Ghrghar Group collects, uses and protects personal information on this website."
+  },
+  "Form": {
+    "name": "Your name",
+    "email": "Email",
+    "company": "Company",
+    "phone": "Phone",
+    "country": "Country",
+    "topic": "What is it about?",
+    "industry": "Industry you are interested in",
+    "message": "Message",
+    "cv": "CV (PDF, up to 4 MB)",
+    "optional": "optional",
+    "choose": "Choose one",
+    "topics": {
+      "general": "General enquiry",
+      "partnership": "Partnership",
+      "press": "Press",
+      "careers": "Careers",
+      "distribution": "Distribution",
+      "coInvestment": "Co-investment",
+      "supply": "Supply",
+      "government": "Government and infrastructure",
+      "any": "Any industry"
+    },
+    "send": "Send message",
+    "sendCv": "Send CV",
+    "sending": "Sending…",
+    "sent": "Thank you. We have received your message.",
+    "privacy": "We only use your details to answer you. See our <link>privacy policy</link>.",
+    "closed": "This form opens soon. Until then, <link>message us on LinkedIn</link>.",
+    "errors": {
+      "required": "Fill in this field.",
+      "email": "Enter a full email address, like name@company.com.",
+      "long": "This is too long. Please shorten it.",
+      "cvRequired": "Attach your CV.",
+      "cvType": "Attach a PDF file.",
+      "cvSize": "Your file is over 4 MB. Attach a smaller one.",
+      "check": "Check the highlighted fields.",
+      "failed": "Your message was not sent. Please try again in a few minutes."
+    }
   }
 }

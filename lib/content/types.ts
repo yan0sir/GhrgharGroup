@@ -68,6 +68,9 @@ export type Article = {
   date: string;
   source?: string;
   image: ImageRef;
+  /** One or two sentences, set large under the headline. */
+  summary: string;
+  body: string[];
 };
 
 export type Value = {

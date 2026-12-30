@@ -45,7 +45,7 @@ export function PresenceMap({ label }: { label: string }) {
         fontSize={15}
         letterSpacing="0.06em"
       >
-        {meridians.map((lon) => (
+        {meridians.slice(0, -1).map((lon) => (
           <text key={lon} x={x(lon) + 4} y={H - 6}>
             {deg(lon, "E", "W")}
           </text>

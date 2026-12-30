@@ -74,7 +74,7 @@ export function MotionScope({ children }: { children: ReactNode }) {
             onSplit(self) {
               gsap.set(el, { visibility: "visible" });
               return gsap.from(self.lines, {
-                yPercent: 110,
+                yPercent: 135,
                 duration: 1.1,
                 stagger: 0.09,
                 ease: EASE,

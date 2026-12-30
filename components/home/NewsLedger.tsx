@@ -21,11 +21,14 @@ export function NewsLedger({
   articles,
   typeLabel,
   all,
+  as: Title = "h2",
 }: {
   title: string;
   articles: Article[];
   typeLabel: (type: Article["type"]) => string;
-  all: { href: string; label: string };
+  /** Link to the newsroom; leave out on the newsroom itself. */
+  all?: { href: string; label: string };
+  as?: "h1" | "h2";
 }) {
   const [lead, ...rest] = articles;
   const meta = (a: Article) =>
@@ -60,15 +63,17 @@ export function NewsLedger({
 
       <div className="flex flex-col">
         <div className="flex flex-wrap items-end justify-between gap-6 px-(--gutter) pt-16 pb-10 lg:pt-[clamp(1.5rem,5svh,3.5rem)] lg:pb-[clamp(1.25rem,4svh,2.5rem)]">
-          <h2
+          <Title
             data-m-lines=""
             className="font-display text-display-md uppercase"
           >
             {title}
-          </h2>
-          <Button href={all.href} variant="text">
-            {all.label}
-          </Button>
+          </Title>
+          {all && (
+            <Button href={all.href} variant="text">
+              {all.label}
+            </Button>
+          )}
         </div>
         <ul className="flex flex-1 flex-col">
           {rest.map((a, i) => {
