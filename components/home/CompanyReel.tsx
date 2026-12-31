@@ -102,7 +102,9 @@ export function CompanyReel({
               key={c.slug}
               className={cn(
                 "shrink-0 snap-start",
-                i % 2 ? "w-[68vw] md:w-[24vw]" : "w-[82vw] md:w-[40vw]",
+                i % 2
+                  ? "w-[68vw] md:w-[40vw] lg:w-[30vw] xl:w-[24vw]"
+                  : "w-[82vw] md:w-[56vw] lg:w-[40vw]",
               )}
             >
               <Link
@@ -114,19 +116,19 @@ export function CompanyReel({
                   src={c.image.src}
                   alt={c.image.alt}
                   fill
-                  sizes="(min-width: 768px) 40vw, 82vw"
+                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 56vw, 82vw"
                   className="-z-20 object-cover transition-transform duration-[1.2s] ease-out-expo group-hover/panel:scale-[1.04]"
                 />
                 {/* Clip rather than height, so nothing reflows. */}
                 <span
                   aria-hidden
-                  className="absolute inset-0 -z-10 transition-[clip-path] duration-700 ease-out-expo [clip-path:inset(calc(100%-7rem)_0_0_0)] group-hover/panel:[clip-path:inset(0)] group-focus-visible/panel:[clip-path:inset(0)] motion-reduce:transition-none"
+                  className="absolute inset-0 -z-10 transition-[clip-path] duration-700 ease-out-expo [clip-path:inset(calc(100%-8rem)_0_0_0)] group-hover/panel:[clip-path:inset(0)] group-focus-visible/panel:[clip-path:inset(0)] motion-reduce:transition-none"
                   style={{ backgroundColor: s.bg }}
                 />
                 <span className="absolute inset-x-0 top-0 p-5 text-body-lg opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100 group-focus-visible/panel:opacity-100 md:p-6">
                   {c.summary}
                 </span>
-                <span className="absolute inset-x-0 bottom-0 flex h-28 flex-col justify-between p-5 md:px-6">
+                <span className="absolute inset-x-0 bottom-0 flex h-32 flex-col justify-between p-5 md:px-6">
                   <span className="font-display text-h3 leading-tight uppercase">
                     {c.name}
                   </span>

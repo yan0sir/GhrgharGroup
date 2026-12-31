@@ -30,7 +30,8 @@ const featuredIndustries = [
   "agriculture",
   "construction-cement",
 ];
-const featuredCompanies = [
+// The reel shows every company: these first, then the rest.
+const leadingCompanies = [
   "tripoli-hills",
   "ghrghar-towers",
   "ghrghar-construction",
@@ -39,6 +40,9 @@ const featuredCompanies = [
   "firststay",
   "ghrghar-logistics",
   "chateau-de-bouillon",
+];
+const reelCompanies = [
+  ...new Set([...leadingCompanies, ...companies.map((c) => c.slug)]),
 ];
 
 // Home page, laid out after varsity.vc. Content comes from lib/content and
@@ -90,7 +94,7 @@ export default async function HomePage() {
       />
       <CompanyReel
         title={t("reel.title")}
-        companies={companyCards(featuredCompanies)}
+        companies={companyCards(reelCompanies)}
         labels={{
           reel: t("reel.label"),
           previous: t("reel.previous"),
