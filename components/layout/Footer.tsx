@@ -3,24 +3,27 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { headquarters, mainNav, routes, socials } from "@/lib/site";
 import { CurrentYear } from "./CurrentYear";
+import { FooterShell } from "./FooterShell";
 
 const small = "font-label text-label uppercase";
 const link = `${small} transition-opacity duration-200 hover:opacity-55`;
 
 /**
- * Link lists, then the logo across the full width with the legal line. The
- * logo part sticks to the bottom of the screen, under the links, which slide
- * up and uncover it.
+ * Links in short columns, the logo, then the legal line: compact enough to
+ * be seen whole on one screen.
  */
 export async function Footer() {
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
 
   return (
-    <footer className="bg-midnight text-paper">
-      <div className="relative z-10 grid gap-10 bg-midnight px-(--gutter) pt-10 pb-10 md:grid-cols-3 lg:pb-16">
-        <nav aria-label={t("footerNav")}>
-          <ul className="flex flex-col gap-1.5">
+    <FooterShell>
+      <div className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-8 px-(--gutter) pt-8 md:grid-cols-[auto_1fr_auto] lg:grid-cols-3 lg:pt-10">
+        <nav
+          aria-label={t("footerNav")}
+          className="max-md:col-span-2 max-md:grid max-md:grid-cols-subgrid"
+        >
+          <ul className="grid grid-flow-col grid-rows-[repeat(4,auto)] gap-x-6 gap-y-1.5 whitespace-nowrap max-md:col-span-2 max-md:grid-cols-subgrid md:w-fit md:grid-cols-[auto_auto] md:gap-x-10">
             {[...mainNav, "partners" as const].map((key) => (
               <li key={key}>
                 <Link href={routes[key]} className={link}>
@@ -70,14 +73,14 @@ export async function Footer() {
         </ul>
       </div>
 
-      <div className="sticky bottom-0">
-        <div className="px-(--gutter) pt-4">
+      <div>
+        <div className="px-(--gutter) pt-[clamp(2rem,6svh,4rem)] pb-2">
           <Image
             src="/brand/logo-gold.svg"
             alt="Ghrghar Group"
             width={4006}
             height={634}
-            className="h-auto w-full"
+            className="mx-auto h-auto max-h-[20svh] w-full object-contain"
           />
         </div>
 
@@ -93,6 +96,6 @@ export async function Footer() {
           </p>
         </div>
       </div>
-    </footer>
+    </FooterShell>
   );
 }

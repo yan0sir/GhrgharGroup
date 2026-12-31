@@ -14,7 +14,7 @@ export function NewsletterBand({
   image: { src: string; alt: string };
 }) {
   return (
-    <section className="bg-paper px-(--gutter) pt-20 lg:pt-32">
+    <section className="bg-paper pt-20 lg:pt-32">
       <div className="relative isolate flex min-h-[min(80svh,46rem)] items-center justify-center overflow-hidden text-paper">
         <div data-m-zoom="" className="absolute inset-0 -z-20">
           <Image

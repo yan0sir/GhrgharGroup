@@ -22,15 +22,13 @@ export default async function NewsPage() {
         articles={latestArticles(articles.length)}
         typeLabel={(type) => tHome(`news.types.${type}`)}
       />
-      <div className="bg-paper pb-(--gutter)">
-        <NewsletterBand
-          title={tHome("newsletter.title")}
-          image={{
-            src: "/images/home/hero-port.jpg",
-            alt: tHome("newsletter.imageAlt"),
-          }}
-        />
-      </div>
+      <NewsletterBand
+        title={tHome("newsletter.title")}
+        image={{
+          src: "/images/home/hero-port.jpg",
+          alt: tHome("newsletter.imageAlt"),
+        }}
+      />
     </MotionScope>
   );
 }

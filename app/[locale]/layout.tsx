@@ -61,7 +61,7 @@ export default async function RootLayout({
           <main
             id="main"
             tabIndex={-1}
-            className="flex flex-1 flex-col outline-none"
+            className="relative z-10 flex flex-1 flex-col bg-paper outline-none"
           >
             {children}
           </main>
