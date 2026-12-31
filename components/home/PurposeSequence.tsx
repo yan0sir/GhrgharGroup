@@ -21,9 +21,9 @@ const photoBox = (item: Item) =>
   cn("absolute inset-x-0 bottom-0", item.raised ? "h-[128%]" : "h-full");
 
 /**
- * Mission and vision as one screen. Their names stand in a column;
- * the page holds while each lights up in turn and uncovers its own photo and
- * statement beside it. Picking a name goes straight to it. On small screens
+ * Mission and vision as one screen. The page holds while a bar fills under
+ * each word of the title in turn, and that word's photo and statement are
+ * uncovered beside it. Picking a word goes straight to it. On small screens
  * they are photo cards to swipe through.
  */
 export function PurposeSequence({
@@ -43,35 +43,32 @@ export function PurposeSequence({
     () => {
       if (!document.documentElement.classList.contains("motion")) return;
       const el = root.current!;
-      const rail = el.querySelector("[data-rail]");
+      const bars = el.querySelectorAll("[data-bar]");
       const mm = gsap.matchMedia();
       mm.add("(min-width: 64rem)", () => {
-        const tween = gsap.fromTo(
-          rail,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: () =>
-                `top top+=${document.querySelector("header")?.offsetHeight ?? 96}`,
-              end: () => `+=${window.innerHeight * 0.6 * items.length}`,
-              pin: true,
-              pinSpacing: true,
-              scrub: true,
-              invalidateOnRefresh: true,
-              onUpdate: (self) =>
-                setActive(
-                  Math.min(
-                    items.length - 1,
-                    Math.floor(self.progress * items.length),
-                  ),
+        const tl = gsap.timeline({
+          defaults: { ease: "none", duration: 1 },
+          scrollTrigger: {
+            trigger: el,
+            start: () =>
+              `top top+=${document.querySelector("header")?.offsetHeight ?? 96}`,
+            end: () => `+=${window.innerHeight * 0.6 * items.length}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) =>
+              setActive(
+                Math.min(
+                  items.length - 1,
+                  Math.floor(self.progress * items.length),
                 ),
-            },
+              ),
           },
-        );
-        pin.current = tween.scrollTrigger ?? null;
+        });
+        gsap.set(bars, { scaleX: 0 });
+        bars.forEach((bar, i) => tl.to(bar, { scaleX: 1 }, i));
+        pin.current = tl.scrollTrigger ?? null;
         return () => {
           pin.current = null;
         };
@@ -88,47 +85,56 @@ export function PurposeSequence({
     else window.scrollTo(0, y);
   };
 
+  // The title, with each item's own word picked out of it.
+  const parts = title.split(
+    new RegExp(`(${items.map((item) => item.title).join("|")})`, "i"),
+  );
+  const indexOf = (part: string) =>
+    items.findIndex((item) => item.title.toLowerCase() === part.toLowerCase());
+
   return (
     <section ref={root} className="bg-mist text-ink">
       {/* Desktop: names on one side, the photo of the lit one on the other. */}
       <div className="grid h-[calc(100svh-var(--header-h))] min-h-[32rem] grid-cols-[5fr_7fr] max-lg:hidden">
         <div className="flex flex-col justify-between gap-6 px-(--gutter) py-[clamp(1.5rem,6svh,4rem)]">
-          <h2
-            data-m-lines=""
-            className="max-w-[14ch] font-display text-display-md uppercase"
-          >
-            {title}
-          </h2>
-          <div className="relative ps-7">
-            <span
-              aria-hidden
-              className="absolute inset-y-0 start-0 w-px bg-line"
-            />
-            <span
-              data-rail
-              aria-hidden
-              className="absolute inset-y-0 start-0 w-0.5 origin-top bg-gold motion-reduce:hidden"
-            />
-            <ul>
-              {items.map((item, i) => (
-                <li key={item.key}>
+          <div>
+            <h2
+              data-m-reveal=""
+              className="max-w-[14ch] font-display text-display-md leading-[1.3] uppercase"
+            >
+              {parts.map((part, n) => {
+                const i = indexOf(part);
+                if (i < 0) return part;
+                return (
                   <button
+                    key={n}
                     type="button"
                     aria-pressed={active === i}
                     onClick={() => pick(i)}
-                    className={cn(
-                      "block py-[0.55svh] text-start font-display text-[clamp(2rem,min(4.4vw,8svh),4.5rem)] leading-[1.1] uppercase transition-[opacity,translate] duration-700 ease-out-expo",
-                      active === i
-                        ? "translate-x-2 rtl:-translate-x-2"
-                        : "opacity-55 hover:opacity-100",
-                    )}
+                    className="relative inline-block uppercase"
                   >
-                    {item.title}
+                    {part}
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-0 bottom-0 h-[3px] bg-ink/10"
+                    >
+                      <span
+                        data-bar
+                        className={cn(
+                          "absolute inset-0 origin-[0_0] bg-gold rtl:origin-[100%_0]",
+                          active !== i && "motion-reduce:opacity-0",
+                        )}
+                      />
+                    </span>
                   </button>
-                  <p className="sr-only">{item.statement}</p>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </h2>
+            {items.map((item) => (
+              <p key={item.key} className="sr-only">
+                {item.title}: {item.statement}
+              </p>
+            ))}
           </div>
           <Button href={link.href} variant="text" className="self-start">
             {link.label}
