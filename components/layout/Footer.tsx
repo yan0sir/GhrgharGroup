@@ -1,20 +1,24 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { headquarters, mainNav, routes, socials } from "@/lib/site";
 import { CurrentYear } from "./CurrentYear";
-import { FooterWordmark } from "./FooterWordmark";
 
 const small = "font-label text-label uppercase";
 const link = `${small} transition-opacity duration-200 hover:opacity-55`;
 
-/** Varsity-style footer: link lists, the full-width wordmark, legal line. */
+/**
+ * Link lists, then the logo across the full width with the legal line. The
+ * logo part sticks to the bottom of the screen, under the links, which slide
+ * up and uncover it.
+ */
 export async function Footer() {
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
 
   return (
     <footer className="bg-midnight text-paper">
-      <div className="grid gap-10 px-(--gutter) pt-10 pb-8 md:grid-cols-3">
+      <div className="relative z-10 grid gap-10 bg-midnight px-(--gutter) pt-10 pb-10 md:grid-cols-3 lg:pb-16">
         <nav aria-label={t("footerNav")}>
           <ul className="flex flex-col gap-1.5">
             {[...mainNav, "partners" as const].map((key) => (
@@ -66,20 +70,28 @@ export async function Footer() {
         </ul>
       </div>
 
-      <div className="px-(--gutter) text-gold">
-        <FooterWordmark text="Ghrghar" />
-      </div>
+      <div className="sticky bottom-0">
+        <div className="px-(--gutter) pt-4">
+          <Image
+            src="/brand/logo-gold.svg"
+            alt="Ghrghar Group"
+            width={4006}
+            height={634}
+            className="h-auto w-full"
+          />
+        </div>
 
-      <div className="flex flex-col gap-2 px-(--gutter) py-5 text-[0.6875rem] tracking-[0.06em] uppercase opacity-60 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href={routes.privacy}
-          className="transition-opacity hover:opacity-60"
-        >
-          {nav("privacy")}
-        </Link>
-        <p>
-          © <CurrentYear /> {t("rights")}
-        </p>
+        <div className="flex flex-col gap-2 px-(--gutter) py-5 text-[0.6875rem] tracking-[0.06em] uppercase opacity-60 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href={routes.privacy}
+            className="transition-opacity hover:opacity-60"
+          >
+            {nav("privacy")}
+          </Link>
+          <p>
+            © <CurrentYear /> {t("rights")}
+          </p>
+        </div>
       </div>
     </footer>
   );
