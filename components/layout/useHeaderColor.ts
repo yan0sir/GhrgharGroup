@@ -1,0 +1,165 @@
+"use client";
+
+import { type RefObject, useEffect, useState } from "react";
+import { usePathname } from "@/i18n/navigation";
+
+type Rgb = [number, number, number];
+
+const PAPER = "rgb(255, 255, 255)";
+const MIDNIGHT = "rgb(15, 30, 61)";
+const NAVY = "rgb(28, 60, 117)";
+
+/**
+ * Where to look across the width of the screen, just under the header, and
+ * how much each place counts. The logo's side leads: titles sit there too.
+ */
+const COLUMNS = [
+  { at: 0.04, weight: 1.5 },
+  { at: 0.2, weight: 1.5 },
+  { at: 0.36, weight: 1.5 },
+  { at: 0.5, weight: 1 },
+  { at: 0.64, weight: 1 },
+  { at: 0.8, weight: 1 },
+  { at: 0.96, weight: 1 },
+];
+
+/** What each page opens with, so the header is right before it is measured. */
+function openingColor(pathname: string): string {
+  if (pathname === "/news") return PAPER;
+  if (pathname.startsWith("/news/")) return NAVY;
+  if (pathname === "/contact" || pathname === "/leadership") return NAVY;
+  if (pathname === "/careers") return "rgb(180, 203, 230)";
+  if (pathname === "/privacy-policy") return "rgb(233, 225, 207)";
+  return MIDNIGHT;
+}
+
+const parse = (color: string): { rgb: Rgb; alpha: number } | null => {
+  const m = color.match(/^rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).map(Number);
+  return { rgb: [r, g, b], alpha: a };
+};
+
+/** WCAG relative luminance, 0 (black) to 1 (white). */
+const luminance = (rgb: Rgb) => {
+  const [r, g, b] = rgb.map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** White text reads better than ink on anything darker than this. */
+const isDark = (color: string) => {
+  const c = parse(color);
+  return c ? luminance(c.rgb) < 0.22 : false;
+};
+
+/** A photo counts as light or dark; the header then takes our own colour. */
+const photoColors = new Map<string, string>();
+function photoColor(img: HTMLImageElement): string | null {
+  if (!img.naturalWidth) return null;
+  const known = photoColors.get(img.currentSrc);
+  if (known) return known;
+  let color = MIDNIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 8;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (ctx) {
+    ctx.drawImage(img, 0, 0, 8, 8);
+    const { data } = ctx.getImageData(0, 0, 8, 8);
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      sum += luminance([data[i], data[i + 1], data[i + 2]]);
+    }
+    if (sum / 64 > 0.5) color = PAPER;
+  }
+  photoColors.set(img.currentSrc, color);
+  return color;
+}
+
+const isShown = (el: Element | null): boolean => {
+  let opacity = 1;
+  for (let e = el; e && e !== document.body; e = e.parentElement) {
+    opacity *= Number(getComputedStyle(e).opacity);
+    if (opacity < 0.5) return false;
+  }
+  return true;
+};
+
+/** The colour filling the page at a point; small cards and text don't count. */
+function colorAt(x: number, y: number) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (el.closest("body > header")) continue;
+    const box = el.getBoundingClientRect();
+    const wholeWidth = box.width > innerWidth * 0.95;
+    const large =
+      box.width > innerWidth * 0.3 && box.height > innerHeight * 0.35;
+    if (!wholeWidth && !large) continue;
+    if (el instanceof HTMLImageElement) {
+      if (!isShown(el)) continue;
+      if (!el.complete) return "loading";
+      const color = photoColor(el);
+      if (color) return { color, photo: true };
+      continue;
+    }
+    const background = getComputedStyle(el).backgroundColor;
+    const c = parse(background);
+    if (c && c.alpha > 0.9 && isShown(el)) {
+      return { color: `rgb(${c.rgb.join(", ")})`, photo: false };
+    }
+  }
+  return null;
+}
+
+/**
+ * The main colour under the header. Plain colours win over photos. Null when
+ * there is nothing to go on yet, such as a photo that is still loading.
+ */
+function measure(header: HTMLElement): string | null {
+  const y = header.getBoundingClientRect().bottom + 6;
+  const plain = new Map<string, number>();
+  const photo = new Map<string, number>();
+  for (const { at, weight } of COLUMNS) {
+    const found = colorAt(innerWidth * at, y);
+    if (found === "loading") return null;
+    if (!found) continue;
+    const votes = found.photo ? photo : plain;
+    votes.set(found.color, (votes.get(found.color) ?? 0) + weight);
+  }
+  const top = (votes: Map<string, number>) =>
+    [...votes].sort((a, b) => b[1] - a[1])[0];
+  const best = top(plain);
+  if (best && best[1] >= 2) return best[0];
+  return (top(photo) ?? best)?.[0] ?? null;
+}
+
+/**
+ * The colour of whatever is under the header, and whether it is dark. It is
+ * measured on a slow beat rather than on scroll, because pinned scenes keep
+ * changing colour after the scrolling itself has stopped.
+ */
+export function useHeaderColor(ref: RefObject<HTMLElement | null>) {
+  const pathname = usePathname();
+  const [measured, setMeasured] = useState<{ path: string; color: string }>();
+
+  useEffect(() => {
+    const check = () => {
+      if (document.hidden || !ref.current) return;
+      if (document.querySelector("dialog[open]")) return;
+      const color = measure(ref.current);
+      if (!color) return;
+      setMeasured((last) =>
+        last?.path === pathname && last.color === color
+          ? last
+          : { path: pathname, color },
+      );
+    };
+    const timer = window.setInterval(check, 120);
+    return () => window.clearInterval(timer);
+  }, [pathname, ref]);
+
+  const color =
+    measured?.path === pathname ? measured.color : openingColor(pathname);
+  return { color, dark: isDark(color) };
+}

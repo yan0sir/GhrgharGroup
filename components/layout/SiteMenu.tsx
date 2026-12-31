@@ -64,17 +64,14 @@ export function SiteMenu() {
         className="menu-dialog m-0 h-dvh max-h-none w-full max-w-none bg-midnight p-0 text-paper backdrop:bg-transparent"
       >
         <div className="flex min-h-full flex-col">
-          <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center border-b border-paper/15 px-[var(--gutter)]">
-            <span className="font-label text-label uppercase opacity-60">
-              {t("menuLabel")}
-            </span>
+          <div className="flex h-(--header-h) items-center justify-between border-b border-paper/15 px-[var(--gutter)]">
             <Link href="/" onClick={close} aria-label={t("home")}>
               <Logo tone="paper" className="h-6 md:h-7" />
             </Link>
             <button
               type="button"
               onClick={close}
-              className="group/close inline-flex items-center gap-2 justify-self-end p-1 font-label text-label uppercase"
+              className="group/close inline-flex items-center gap-2 p-1 font-label text-label uppercase"
             >
               <span>{t("closeMenu")}</span>
               <Icon

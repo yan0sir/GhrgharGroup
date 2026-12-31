@@ -110,12 +110,12 @@
   :root {
     /* Page gutter, 20px mobile → 40px desktop (also used by container-site) */
     --gutter: clamp(1.25rem, 0.787rem + 2.058vw, 2.5rem);
-    /* Sticky header: the top bar, plus the menu links row on desktop. */
+    /* Sticky header, one row at every size. */
     --header-h: 3.5rem;
   }
   @media (min-width: 64rem) {
     :root {
-      --header-h: 6rem;
+      --header-h: 4.5rem;
     }
   }
 

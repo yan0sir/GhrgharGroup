@@ -137,8 +137,7 @@
     "openMenu": "Menu",
     "closeMenu": "Close",
     "mainNav": "Main",
-    "menuLabel": "Site menu",
-    "clocksLabel": "Local time in our locations"
+    "menuLabel": "Site menu"
   },
   "Footer": {
     "group": "Group",
