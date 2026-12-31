@@ -113,6 +113,8 @@ const isShown = (el: Element | null): boolean => {
 function colorAt(x: number, y: number) {
   for (const el of document.elementsFromPoint(x, y)) {
     if (el.closest("body > header")) continue;
+    // Backgrounds that come and go within a scene.
+    if (el.matches('[data-header-bg="none"]')) continue;
     const box = el.getBoundingClientRect();
     const wholeWidth = box.width > innerWidth * 0.95;
     const large =
@@ -139,7 +141,7 @@ function colorAt(x: number, y: number) {
  * there is nothing to go on yet, such as a photo that is still loading.
  */
 function measure(header: HTMLElement): Surface | null {
-  const y = header.getBoundingClientRect().bottom + 6;
+  const y = header.getBoundingClientRect().bottom + 1;
   const plain = new Map<string, number>();
   const photo = new Map<string, number>();
   for (const { at, weight } of COLUMNS) {
@@ -161,8 +163,8 @@ function measure(header: HTMLElement): Surface | null {
 
 /**
  * How the header should look over whatever is beneath it. The page is
- * measured on a slow beat rather than on scroll, because pinned scenes keep
- * changing colour after the scrolling itself has stopped.
+ * measured on every scrolled frame, and on a slow beat besides, because
+ * pinned scenes keep changing colour after the scrolling has stopped.
  */
 export function useHeaderColor(ref: RefObject<HTMLElement | null>) {
   const pathname = usePathname();
@@ -182,8 +184,23 @@ export function useHeaderColor(ref: RefObject<HTMLElement | null>) {
           : { path: pathname, ...found },
       );
     };
-    const timer = window.setInterval(check, 120);
-    return () => window.clearInterval(timer);
+    // Every frame while the page moves, so the colour changes the moment a
+    // section arrives; a slow beat covers scenes that settle afterwards.
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        check();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const timer = window.setInterval(check, 100);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+    };
   }, [pathname, ref]);
 
   const { color, look } =

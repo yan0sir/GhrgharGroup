@@ -25,7 +25,7 @@ export function Header() {
       ref={ref}
       style={{ backgroundColor: background }}
       className={cn(
-        "sticky top-0 z-40 transition-colors duration-500 ease-out",
+        "sticky top-0 z-40",
         dark ? "text-paper" : "text-ink",
         look === "glass" && "backdrop-blur-lg",
       )}
@@ -34,7 +34,7 @@ export function Header() {
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 -z-10 h-[190%] bg-linear-to-b from-midnight/75 via-midnight/60 via-35% to-transparent transition-opacity duration-500 ease-out",
+          "pointer-events-none absolute inset-x-0 top-0 -z-10 h-[190%] bg-linear-to-b from-midnight/75 via-midnight/60 via-35% to-transparent",
           look !== "clear" && "opacity-0",
         )}
       />
@@ -48,7 +48,7 @@ export function Header() {
           <span
             aria-hidden
             className={cn(
-              "block aspect-[4006/634] h-6 transition-colors duration-500 ease-out [mask:url(/brand/logo-gold.svg)_center/contain_no-repeat] md:h-7 lg:max-xl:h-6",
+              "block aspect-[4006/634] h-6 [mask:url(/brand/logo-gold.svg)_center/contain_no-repeat] md:h-7 lg:max-xl:h-6",
               dark ? "bg-paper" : "bg-navy",
             )}
           />
@@ -75,7 +75,7 @@ export function Header() {
           <Link
             href={routes.contact}
             className={cn(
-              "hidden h-9 items-center px-4 font-label text-label uppercase transition-colors duration-300 active:scale-[0.97] sm:inline-flex",
+              "hidden h-9 items-center px-4 font-label text-label uppercase duration-300 hover:transition-colors active:scale-[0.97] sm:inline-flex",
               dark
                 ? "bg-gold text-ink hover:bg-paper"
                 : "bg-navy text-paper hover:bg-gold hover:text-ink",

@@ -281,6 +281,7 @@ export function HeroSequence({
       >
         <div
           data-stage
+          data-header-bg="none"
           className="relative h-svh overflow-hidden bg-ink text-paper"
         >
           <div data-photo className="absolute inset-0">
@@ -319,8 +320,8 @@ export function HeroSequence({
                 >
                   <span
                     data-fill
-                    // The header turns white along with these blocks.
-                    data-header-bg={tick ? undefined : ""}
+                    // The header follows the white blocks, not the coloured ones.
+                    data-header-bg={tick ? "none" : ""}
                     className="absolute inset-0 opacity-0"
                     style={{ backgroundColor: tick ? s.bg : "#ffffff" }}
                   />
