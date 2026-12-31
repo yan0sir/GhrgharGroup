@@ -9,10 +9,12 @@ import { NewsletterBand } from "@/components/home/NewsletterBand";
 import { NewsLedger } from "@/components/home/NewsLedger";
 import { PurposeSequence } from "@/components/home/PurposeSequence";
 import { TimeZones } from "@/components/home/TimeZones";
+import { ValueStack } from "@/components/home/ValueStack";
 import { MotionScope } from "@/components/layout";
 import {
   companies,
   companyCards,
+  coreValues,
   heroKeywords,
   heroStats,
   industries,
@@ -78,6 +80,7 @@ export default async function HomePage() {
         items={purpose}
         link={{ href: routes.about, label: t("values.link") }}
       />
+      <ValueStack values={coreValues} />
       <IndustriesGrid
         title={t("industries.heading")}
         all={{ href: routes.industries, label: t("industries.allIndustries") }}

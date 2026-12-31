@@ -79,21 +79,22 @@ export const values: Value[] = [
   },
 ];
 
-/** The photo that stands for each value on the home page. */
-const purposeImages: Record<string, string> = {
-  mission: "/images/home/careers-flag-dubai.jpg",
-  vision: "/images/home/value-vision.jpg",
-  integrity: "/images/companies/general-trading-3.jpg",
-  excellence: "/images/industries/manufacturing.jpg",
-  innovation: "/images/home/value-innovation.jpg",
-  accountability: "/images/companies/ghrghar-construction-1.jpg",
-};
-export const purpose = values.map((v) => ({
-  ...v,
-  image: { src: purposeImages[v.key], alt: "" },
-  // Keeps the logo on the flag above the statement.
-  raised: v.key === "mission",
-}));
+/** Mission and vision, each with its photo. */
+export const purpose = [
+  {
+    ...values[0],
+    image: { src: "/images/home/careers-flag-dubai.jpg", alt: "" },
+    // Keeps the logo on the flag above the statement.
+    raised: true,
+  },
+  {
+    ...values[1],
+    image: { src: "/images/home/value-vision.jpg", alt: "" },
+  },
+];
+
+/** The four values themselves. */
+export const coreValues = values.slice(2);
 
 /**
  * Words on the hero chips (industries, places, values). The first six are

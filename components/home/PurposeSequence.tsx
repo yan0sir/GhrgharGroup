@@ -21,10 +21,10 @@ const photoBox = (item: Item) =>
   cn("absolute inset-x-0 bottom-0", item.raised ? "h-[128%]" : "h-full");
 
 /**
- * Mission, vision and values as one screen. Their names stand in a column;
+ * Mission and vision as one screen. Their names stand in a column;
  * the page holds while each lights up in turn and uncovers its own photo and
  * statement beside it. Picking a name goes straight to it. On small screens
- * the same six are photo cards to swipe through.
+ * they are photo cards to swipe through.
  */
 export function PurposeSequence({
   title,
@@ -56,7 +56,7 @@ export function PurposeSequence({
               trigger: el,
               start: () =>
                 `top top+=${document.querySelector("header")?.offsetHeight ?? 96}`,
-              end: () => `+=${window.innerHeight * 2.6}`,
+              end: () => `+=${window.innerHeight * 0.6 * items.length}`,
               pin: true,
               pinSpacing: true,
               scrub: true,
@@ -117,7 +117,7 @@ export function PurposeSequence({
                     aria-pressed={active === i}
                     onClick={() => pick(i)}
                     className={cn(
-                      "block py-[0.55svh] text-start font-display text-[clamp(1.5rem,min(3.3vw,5.6svh),3.5rem)] leading-[1.1] uppercase transition-[opacity,translate] duration-700 ease-out-expo",
+                      "block py-[0.55svh] text-start font-display text-[clamp(2rem,min(4.4vw,8svh),4.5rem)] leading-[1.1] uppercase transition-[opacity,translate] duration-700 ease-out-expo",
                       active === i
                         ? "translate-x-2 rtl:-translate-x-2"
                         : "opacity-55 hover:opacity-100",
