@@ -340,12 +340,12 @@
 }
 /* With motion, the statement layer sits over the pinned stage. */
 html.motion .hero-sequence {
-  height: calc(100svh - var(--header-h));
+  height: 100svh;
   overflow: hidden;
 }
 html.motion .hero-after {
   position: absolute;
-  inset: 0;
+  inset: var(--header-h) 0 0;
   height: auto;
   background: transparent;
   visibility: hidden;

@@ -5,7 +5,8 @@ import type { ImageRef } from "@/lib/content";
 import { motion } from "@/lib/motion/attrs";
 
 /**
- * Hero for inner pages, after the home page opening: a full-bleed photo with
+ * Hero for inner pages, after the home page opening: a full-bleed photo that
+ * runs up behind the see-through header, with
  * an optional back link top-left, the title bottom-left
  * and tags bottom-right. An intro, if given, follows in a narrow column.
  */
@@ -31,7 +32,8 @@ export function DetailHero({
     <>
       <section
         {...motion.hero}
-        className="relative isolate flex h-[min(calc(100svh-var(--header-h)),60rem)] min-h-[32rem] flex-col justify-between overflow-hidden text-paper"
+        data-under-header=""
+        className="relative isolate -mt-(--header-h) flex h-[min(100svh,64rem)] min-h-[36rem] flex-col justify-between overflow-hidden text-paper"
       >
         <MaybeMorph name={morph?.name}>
           {/* The dark backing sits with the photo: on the section it would cover
@@ -64,7 +66,11 @@ export function DetailHero({
           </div>
         </MaybeMorph>
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/70 via-ink/15 to-ink/25" />
-        <div className="p-3 md:p-4">
+        {backHref && (
+          // Keeps the back link readable over bright photos.
+          <div className="absolute inset-x-0 top-0 -z-10 h-[calc(var(--header-h)*2.75)] bg-linear-to-b from-midnight/50 via-midnight/50 via-55% to-transparent" />
+        )}
+        <div className="px-(--gutter) pt-[calc(var(--header-h)+1rem)]">
           {backHref && backLabel && (
             <Link
               {...motion.reveal}

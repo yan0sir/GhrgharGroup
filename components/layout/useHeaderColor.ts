@@ -5,9 +5,17 @@ import { usePathname } from "@/i18n/navigation";
 
 type Rgb = [number, number, number];
 
+/**
+ * solid: the section's own colour. clear: see-through, over a page's opening
+ * photo. glass: semi-transparent and blurred, over photos further down.
+ */
+type Surface = { color: string; look: "solid" | "clear" | "glass" };
+
 const PAPER = "rgb(255, 255, 255)";
 const MIDNIGHT = "rgb(15, 30, 61)";
 const NAVY = "rgb(28, 60, 117)";
+/** Stands for "an opening photo" while votes are counted. */
+const CLEAR = "clear";
 
 /**
  * Where to look across the width of the screen, just under the header, and
@@ -24,14 +32,28 @@ const COLUMNS = [
 ];
 
 /** What each page opens with, so the header is right before it is measured. */
-function openingColor(pathname: string): string {
-  if (pathname === "/news") return PAPER;
-  if (pathname.startsWith("/news/")) return NAVY;
-  if (pathname === "/contact" || pathname === "/leadership") return NAVY;
-  if (pathname === "/careers") return "rgb(180, 203, 230)";
-  if (pathname === "/privacy-policy") return "rgb(233, 225, 207)";
-  return MIDNIGHT;
+function opening(pathname: string): Surface {
+  const solid = (color: string): Surface => ({ color, look: "solid" });
+  if (pathname === "/news") return solid(PAPER);
+  if (pathname.startsWith("/news/")) return solid(NAVY);
+  if (pathname === "/contact" || pathname === "/leadership") return solid(NAVY);
+  if (pathname === "/careers") return solid("rgb(180, 203, 230)");
+  if (pathname === "/privacy-policy") return solid("rgb(233, 225, 207)");
+  if (pathname === "/partners" || pathname === "/global-presence") {
+    return solid(MIDNIGHT);
+  }
+  return { color: MIDNIGHT, look: "clear" };
 }
+
+/**
+ * A photo that opens the page is clear until it starts to scroll, then
+ * frosted, so the words on it never run through the menu.
+ */
+const openingPhoto = (img: Element) => {
+  const hero = img.closest("[data-under-header]");
+  if (!hero) return null;
+  return hero.getBoundingClientRect().top > -24 ? CLEAR : MIDNIGHT;
+};
 
 const parse = (color: string): { rgb: Rgb; alpha: number } | null => {
   const m = color.match(/^rgba?\(([^)]+)\)/);
@@ -95,11 +117,11 @@ function colorAt(x: number, y: number) {
     const wholeWidth = box.width > innerWidth * 0.95;
     const large =
       box.width > innerWidth * 0.3 && box.height > innerHeight * 0.35;
-    if (!wholeWidth && !large) continue;
+    if (!wholeWidth && !large && !el.matches("[data-header-bg]")) continue;
     if (el instanceof HTMLImageElement) {
       if (!isShown(el)) continue;
       if (!el.complete) return "loading";
-      const color = photoColor(el);
+      const color = openingPhoto(el) ?? photoColor(el);
       if (color) return { color, photo: true };
       continue;
     }
@@ -116,7 +138,7 @@ function colorAt(x: number, y: number) {
  * The main colour under the header. Plain colours win over photos. Null when
  * there is nothing to go on yet, such as a photo that is still loading.
  */
-function measure(header: HTMLElement): string | null {
+function measure(header: HTMLElement): Surface | null {
   const y = header.getBoundingClientRect().bottom + 6;
   const plain = new Map<string, number>();
   const photo = new Map<string, number>();
@@ -130,36 +152,46 @@ function measure(header: HTMLElement): string | null {
   const top = (votes: Map<string, number>) =>
     [...votes].sort((a, b) => b[1] - a[1])[0];
   const best = top(plain);
-  if (best && best[1] >= 2) return best[0];
-  return (top(photo) ?? best)?.[0] ?? null;
+  if (best && best[1] >= 2) return { color: best[0], look: "solid" };
+  const picture = top(photo)?.[0];
+  if (picture === CLEAR) return { color: MIDNIGHT, look: "clear" };
+  if (picture) return { color: picture, look: "glass" };
+  return best ? { color: best[0], look: "solid" } : null;
 }
 
 /**
- * The colour of whatever is under the header, and whether it is dark. It is
+ * How the header should look over whatever is beneath it. The page is
  * measured on a slow beat rather than on scroll, because pinned scenes keep
  * changing colour after the scrolling itself has stopped.
  */
 export function useHeaderColor(ref: RefObject<HTMLElement | null>) {
   const pathname = usePathname();
-  const [measured, setMeasured] = useState<{ path: string; color: string }>();
+  const [measured, setMeasured] = useState<Surface & { path: string }>();
 
   useEffect(() => {
     const check = () => {
       if (document.hidden || !ref.current) return;
       if (document.querySelector("dialog[open]")) return;
-      const color = measure(ref.current);
-      if (!color) return;
+      const found = measure(ref.current);
+      if (!found) return;
       setMeasured((last) =>
-        last?.path === pathname && last.color === color
+        last?.path === pathname &&
+        last.color === found.color &&
+        last.look === found.look
           ? last
-          : { path: pathname, color },
+          : { path: pathname, ...found },
       );
     };
     const timer = window.setInterval(check, 120);
     return () => window.clearInterval(timer);
   }, [pathname, ref]);
 
-  const color =
-    measured?.path === pathname ? measured.color : openingColor(pathname);
-  return { color, dark: isDark(color) };
+  const { color, look } =
+    measured?.path === pathname ? measured : opening(pathname);
+  const alpha = { solid: 1, clear: 0, glass: 0.78 }[look];
+  return {
+    background: color.replace(/^rgb\((.+)\)$/, `rgba($1, ${alpha})`),
+    dark: isDark(color),
+    look,
+  };
 }

@@ -11,24 +11,33 @@ import { useHeaderColor } from "./useHeaderColor";
 
 /**
  * One row: the logo, the menu in the middle and a Contact button. It is
- * always visible and takes on the colour of the section beneath it, with
- * light or dark text to suit.
+ * always visible: clear over the photo a page opens with, frosted over later
+ * photos, and otherwise the colour of the section beneath it.
  */
 export function Header() {
   const t = useTranslations("Header");
   const nav = useTranslations("Nav");
   const ref = useRef<HTMLElement>(null);
-  const { color, dark } = useHeaderColor(ref);
+  const { background, dark, look } = useHeaderColor(ref);
 
   return (
     <header
       ref={ref}
-      style={{ backgroundColor: color }}
+      style={{ backgroundColor: background }}
       className={cn(
         "sticky top-0 z-40 transition-colors duration-500 ease-out",
         dark ? "text-paper" : "text-ink",
+        look === "glass" && "backdrop-blur-lg",
       )}
     >
+      {/* Shades the top of an opening photo so the menu stays readable. */}
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 -z-10 h-[190%] bg-linear-to-b from-midnight/75 via-midnight/60 via-35% to-transparent transition-opacity duration-500 ease-out",
+          look !== "clear" && "opacity-0",
+        )}
+      />
       <div className="grid h-(--header-h) grid-cols-[1fr_auto] items-center gap-4 px-(--gutter) lg:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
@@ -50,7 +59,7 @@ export function Header() {
               <li key={key}>
                 <NavLink
                   href={routes[key]}
-                  className="relative inline-flex h-10 items-center font-label text-label whitespace-nowrap uppercase opacity-80 transition-opacity duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-[0_50%] after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 rtl:after:origin-[100%_50%]"
+                  className="relative inline-flex h-10 items-center font-label text-label whitespace-nowrap uppercase opacity-90 transition-opacity duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-[0_50%] after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 rtl:after:origin-[100%_50%]"
                   activeClassName="opacity-100 after:scale-x-100"
                 >
                   {nav(key)}

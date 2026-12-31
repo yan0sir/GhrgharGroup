@@ -125,10 +125,8 @@ export function HeroSequence({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: el,
-          // Pin just under the sticky header, whose height changes with the
-          // screen (the menu links row shows on desktop).
-          start: () =>
-            `top top+=${document.querySelector("header")?.offsetHeight ?? 56}`,
+          // The photo runs up behind the see-through header.
+          start: "top top",
           end: () => `+=${window.innerHeight * 4.2}`,
           pin: true,
           // The parent is a flex column, where pinSpacing defaults to off.
@@ -190,7 +188,7 @@ export function HeroSequence({
           tile,
           {
             left: () => chip.offsetLeft,
-            top: () => chip.offsetTop,
+            top: () => after.offsetTop + chip.offsetTop,
             width: () => chip.offsetWidth,
             height: () => chip.offsetHeight,
             duration: 1,
@@ -275,162 +273,175 @@ export function HeroSequence({
   );
 
   return (
-    <section ref={root} className="hero-sequence relative">
-      <div
-        data-stage
-        className="relative h-[calc(100svh-var(--header-h))] overflow-hidden bg-ink text-paper"
+    <div className="-mt-(--header-h)">
+      <section
+        ref={root}
+        data-under-header=""
+        className="hero-sequence relative"
       >
-        <div data-photo className="absolute inset-0">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-ink/10" />
-        </div>
-        {/* Six blocks: 2×3 on phones, 3×2 from tablets. No borders: the grid
-            is drawn by the lines below. */}
-        <ul aria-hidden className="absolute inset-0">
-          {TICKED.map((tick, i) => {
-            const s = swatch(i);
-            // The n-th ticked block shows the n-th figure.
-            const stat = tick
-              ? stats[TICKED.slice(0, i).filter(Boolean).length]
-              : undefined;
-            return (
-              <li
-                key={i}
-                data-tile
-                className="hero-tile absolute h-1/3 w-1/2 overflow-hidden md:h-1/2 md:w-1/3"
-                style={
-                  {
-                    "--col": i % 3,
-                    "--row": Math.floor(i / 3),
-                    "--mcol": i % 2,
-                    "--mrow": Math.floor(i / 2),
-                  } as React.CSSProperties
-                }
-              >
-                <span
-                  data-fill
-                  className="absolute inset-0 opacity-0"
-                  style={{ backgroundColor: tick ? s.bg : "#ffffff" }}
-                />
-                {stat && (
-                  <span
-                    data-stat
-                    className="absolute inset-0 flex flex-col p-4 opacity-0 md:p-6"
-                    style={{ color: s.fg }}
-                  >
-                    <span className="font-display text-[clamp(2.75rem,1.5rem+4vw,6rem)] leading-none">
-                      {stat.value}
-                    </span>
-                    <span className="mt-auto border-t border-current/30 pt-3 md:pt-4">
-                      <span className="block text-[clamp(1rem,0.8rem+0.8vw,1.75rem)] leading-tight">
-                        {stat.label}
-                      </span>
-                      <span className="mt-1.5 block text-[0.8125rem] leading-snug opacity-80 max-md:hidden">
-                        {stat.caption}
-                      </span>
-                    </span>
-                  </span>
-                )}
-                {tick && (
-                  <span
-                    data-tile-word
-                    className="absolute inset-0 grid place-items-center font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase opacity-0"
-                    style={{ color: s.fg }}
-                  >
-                    {words[i]}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Grid lines, drawn in on scroll */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <span
-            data-gridline
-            className="absolute inset-y-0 start-1/2 w-px origin-top bg-paper/70 md:hidden"
-          />
-          <span
-            data-gridline
-            className="absolute inset-x-0 top-1/3 h-px origin-[0_0] bg-paper/70 md:hidden"
-          />
-          <span
-            data-gridline
-            className="absolute inset-x-0 top-2/3 h-px origin-[0_0] bg-paper/70 md:hidden"
-          />
-          <span
-            data-gridline
-            className="absolute inset-y-0 start-1/3 hidden w-px origin-top bg-paper/70 md:block"
-          />
-          <span
-            data-gridline
-            className="absolute inset-y-0 start-2/3 hidden w-px origin-bottom bg-paper/70 md:block"
-          />
-          <span
-            data-gridline
-            className="absolute inset-x-0 top-1/2 hidden h-px origin-[0_0] bg-paper/70 md:block"
-          />
-        </div>
-
-        {/* The headline fits the bottom-left block; container units size it
-            to the block at every width. */}
-        <div className="@container pointer-events-none absolute start-0 bottom-0 flex h-1/3 w-1/2 items-end p-3 pb-6 md:h-1/2 md:w-1/3 md:p-4 md:pb-8">
-          <h1
-            data-headline
-            className="hero-headline font-display text-[min(13cqw,calc((50svh-1.75rem-5rem)/6))] leading-[0.92] uppercase max-md:text-[min(11.5cqw,calc((33svh-1.2rem-3.5rem)/6))]"
-          >
-            {headline}
-          </h1>
-        </div>
-      </div>
-
-      {/* After-layer: the statement and its chips. In motion mode it sits
-            inside the pinned stage; otherwise it is its own block below. */}
-      <div
-        data-after
-        className="hero-after pointer-events-none relative h-svh overflow-hidden bg-paper text-ink"
-      >
-        <h2
-          data-statement
-          className="hero-statement absolute inset-x-0 top-1/2 mx-auto w-[min(17ch,84vw)] -translate-y-1/2 text-center font-display text-display-lg uppercase"
+        <div
+          data-stage
+          className="relative h-svh overflow-hidden bg-ink text-paper"
         >
-          {statement}
-        </h2>
-        <ul aria-hidden data-chips>
-          {words.slice(0, CHIP_POSITIONS.length).map((word, i) => {
-            const s = swatch(i);
-            return (
-              <li
-                key={word}
-                data-chip
-                className={cn(
-                  "absolute px-2 py-1 font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase",
-                  i >= 16 && "hidden md:block",
-                )}
-                style={{
-                  // Right-hand chips hang from the right so they never clip.
-                  ...(CHIP_POSITIONS[i][0] > 60
-                    ? { right: `${100 - CHIP_POSITIONS[i][0]}%` }
-                    : { left: `${CHIP_POSITIONS[i][0]}%` }),
-                  top: `${CHIP_POSITIONS[i][1]}%`,
-                  backgroundColor: s.bg,
-                  color: s.fg,
-                }}
-              >
-                {word}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
+          <div data-photo className="absolute inset-0">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-ink/10" />
+          </div>
+          {/* Six blocks: 2×3 on phones, 3×2 from tablets. No borders: the grid
+            is drawn by the lines below. */}
+          <ul aria-hidden className="absolute inset-0">
+            {TICKED.map((tick, i) => {
+              const s = swatch(i);
+              // The n-th ticked block shows the n-th figure.
+              const stat = tick
+                ? stats[TICKED.slice(0, i).filter(Boolean).length]
+                : undefined;
+              return (
+                <li
+                  key={i}
+                  data-tile
+                  className="hero-tile absolute h-1/3 w-1/2 overflow-hidden md:h-1/2 md:w-1/3"
+                  style={
+                    {
+                      "--col": i % 3,
+                      "--row": Math.floor(i / 3),
+                      "--mcol": i % 2,
+                      "--mrow": Math.floor(i / 2),
+                    } as React.CSSProperties
+                  }
+                >
+                  <span
+                    data-fill
+                    // The header turns white along with these blocks.
+                    data-header-bg={tick ? undefined : ""}
+                    className="absolute inset-0 opacity-0"
+                    style={{ backgroundColor: tick ? s.bg : "#ffffff" }}
+                  />
+                  {stat && (
+                    <span
+                      data-stat
+                      className={cn(
+                        "absolute inset-0 flex flex-col p-4 opacity-0 md:p-6",
+                        // The top row sits behind the header.
+                        i < 2 && "max-md:pt-[calc(var(--header-h)+1rem)]",
+                        i < 3 && "md:pt-[calc(var(--header-h)+1.5rem)]",
+                      )}
+                      style={{ color: s.fg }}
+                    >
+                      <span className="font-display text-[clamp(2.75rem,1.5rem+4vw,6rem)] leading-none">
+                        {stat.value}
+                      </span>
+                      <span className="mt-auto border-t border-current/30 pt-3 md:pt-4">
+                        <span className="block text-[clamp(1rem,0.8rem+0.8vw,1.75rem)] leading-tight">
+                          {stat.label}
+                        </span>
+                        <span className="mt-1.5 block text-[0.8125rem] leading-snug opacity-80 max-md:hidden">
+                          {stat.caption}
+                        </span>
+                      </span>
+                    </span>
+                  )}
+                  {tick && (
+                    <span
+                      data-tile-word
+                      className="absolute inset-0 grid place-items-center font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase opacity-0"
+                      style={{ color: s.fg }}
+                    >
+                      {words[i]}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Grid lines, drawn in on scroll */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <span
+              data-gridline
+              className="absolute inset-y-0 start-1/2 w-px origin-top bg-paper/70 md:hidden"
+            />
+            <span
+              data-gridline
+              className="absolute inset-x-0 top-1/3 h-px origin-[0_0] bg-paper/70 md:hidden"
+            />
+            <span
+              data-gridline
+              className="absolute inset-x-0 top-2/3 h-px origin-[0_0] bg-paper/70 md:hidden"
+            />
+            <span
+              data-gridline
+              className="absolute inset-y-0 start-1/3 hidden w-px origin-top bg-paper/70 md:block"
+            />
+            <span
+              data-gridline
+              className="absolute inset-y-0 start-2/3 hidden w-px origin-bottom bg-paper/70 md:block"
+            />
+            <span
+              data-gridline
+              className="absolute inset-x-0 top-1/2 hidden h-px origin-[0_0] bg-paper/70 md:block"
+            />
+          </div>
+
+          {/* The headline fits the bottom-left block; container units size it
+            to the block at every width. */}
+          <div className="@container pointer-events-none absolute start-0 bottom-0 flex h-1/3 w-1/2 items-end p-3 pb-6 md:h-1/2 md:w-1/3 md:p-4 md:pb-8">
+            <h1
+              data-headline
+              className="hero-headline font-display text-[min(13cqw,calc((50svh-1.75rem-5rem)/6))] leading-[0.92] uppercase max-md:text-[min(11.5cqw,calc((33svh-1.2rem-3.5rem)/6))]"
+            >
+              {headline}
+            </h1>
+          </div>
+        </div>
+
+        {/* After-layer: the statement and its chips. In motion mode it sits
+            inside the pinned stage; otherwise it is its own block below. */}
+        <div
+          data-after
+          className="hero-after pointer-events-none relative h-svh overflow-hidden bg-paper text-ink"
+        >
+          <h2
+            data-statement
+            className="hero-statement absolute inset-x-0 top-1/2 mx-auto w-[min(17ch,84vw)] -translate-y-1/2 text-center font-display text-display-lg uppercase"
+          >
+            {statement}
+          </h2>
+          <ul aria-hidden data-chips>
+            {words.slice(0, CHIP_POSITIONS.length).map((word, i) => {
+              const s = swatch(i);
+              return (
+                <li
+                  key={word}
+                  data-chip
+                  className={cn(
+                    "absolute px-2 py-1 font-label text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap uppercase",
+                    i >= 16 && "hidden md:block",
+                  )}
+                  style={{
+                    // Right-hand chips hang from the right so they never clip.
+                    ...(CHIP_POSITIONS[i][0] > 60
+                      ? { right: `${100 - CHIP_POSITIONS[i][0]}%` }
+                      : { left: `${CHIP_POSITIONS[i][0]}%` }),
+                    top: `${CHIP_POSITIONS[i][1]}%`,
+                    backgroundColor: s.bg,
+                    color: s.fg,
+                  }}
+                >
+                  {word}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    </div>
   );
 }
